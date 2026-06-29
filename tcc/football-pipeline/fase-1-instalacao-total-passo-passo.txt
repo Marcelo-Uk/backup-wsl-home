@@ -1,0 +1,120 @@
+1 - instalar docker desktop
+2 - instalar wsl e configurar o docker para usá-lo
+3 - criar os containers com docker-compose.yml
+4 - subir os containers, acessar o banco pela web (localhost) para confirmar se está rodando
+
+5. Instalar dependências do Python no WSL
+
+Atualize pacotes e instale ferramentas de compilação (necessárias para alguns pacotes):
+
+sudo apt update
+sudo apt install -y python3-venv python3-dev build-essential libpq-dev
+
+Verifique versão:
+
+python3 --version
+
+Qualquer versão ≥3.10 serve. (Se quiser Python 3.12 depois adicionamos PPA, mas não é obrigatório.)
+
+
+6. Criar o ambiente virtual
+
+Dentro da pasta do projeto:
+
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install --upgrade pip wheel setuptools
+
+7. Instalar bibliotecas do projeto
+
+pip install pandas numpy pyarrow fastparquet statsbombpy psycopg2-binary sqlalchemy python-dotenv tqdm loguru
+pip install pytest pytest-cov black isort flake8 pre-commit
+
+Fixar versões para reprodutibilidade (opcional): depois podemos gerar requirements.txt.
+
+pip freeze > requirements.txt
+
+8. Configurar Git (se ainda não)
+
+git init
+echo -e "venv/\n__pycache__/\n.env\n" > .gitignore
+git add .gitignore docker-compose.yml requirements.txt
+git commit -m "chore: initial infra (docker + requirements)"
+
+9. Criar estrutura de diretórios
+
+mkdir -p etl_pipeline/{extract,transform,load,utils} tests data/{raw,stage,model}
+touch etl_pipeline/__init__.py
+
+Criar um arquivo .env.example (e depois copiar para .env):
+
+cat > .env.example <<'EOF'
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_DB=football
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=football
+
+RAW_DIR=data/raw
+STAGE_DIR=data/stage
+MODEL_DIR=data/model
+EOF
+
+cp .env.example .env
+
+10. Teste rápido de conexão ao banco
+
+Crie etl_pipeline/utils/db_test.py:
+
+nano etl_pipeline/utils/db_test.py
+
+Conteúdo:
+
+import os, psycopg2
+from dotenv import load_dotenv
+load_dotenv()
+
+conn = psycopg2.connect(
+    host=os.getenv("POSTGRES_HOST"),
+    port=os.getenv("POSTGRES_PORT"),
+    dbname=os.getenv("POSTGRES_DB"),
+    user=os.getenv("POSTGRES_USER"),
+    password=os.getenv("POSTGRES_PASSWORD"),
+)
+cur = conn.cursor()
+cur.execute("SELECT version();")
+print("Conectado ao Postgres:", cur.fetchone()[0])
+cur.close()
+conn.close()
+
+Execute:
+
+python etl_pipeline/utils/db_test.py
+
+Se imprimir a versão do PostgreSQL, tudo certo.
+
+
+11. (Opcional) Ativar pre-commit
+
+Crie o arquivo .pre-commit-config.yaml:
+
+cat > .pre-commit-config.yaml <<'EOF'
+repos:
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks: [ { id: black } ]
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks: [ { id: isort } ]
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.0.0
+    hooks: [ { id: flake8 } ]
+EOF
+
+pre-commit install
+
+12. Abrir no VSCode
+
+No WSL, ainda dentro do diretório:
+
+code .

@@ -1,0 +1,235 @@
+[2026-01-28T23:39:59.566+0000] {processor.py:161} INFO - Started process (PID=168) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:39:59.568+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:39:59.572+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:39:59.571+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:39:59.590+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:40:37.708+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:37.707+0000] {override.py:1858} INFO - Created Permission View: can edit on DAG:football_db_check
+[2026-01-28T23:40:37.726+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:37.725+0000] {override.py:1858} INFO - Created Permission View: can delete on DAG:football_db_check
+[2026-01-28T23:40:37.737+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:37.737+0000] {override.py:1858} INFO - Created Permission View: can read on DAG:football_db_check
+[2026-01-28T23:40:37.737+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:37.737+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:40:37.753+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:37.753+0000] {dag.py:3111} INFO - Creating ORM DAG for football_db_check
+[2026-01-28T23:40:37.754+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:37.754+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:39:59.995+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.522 seconds
+[2026-01-28T23:40:57.587+0000] {processor.py:161} INFO - Started process (PID=178) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:40:57.589+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:40:57.592+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:57.591+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:40:57.605+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:40:57.654+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:57.653+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:40:57.671+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:40:57.671+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:40:57.697+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.118 seconds
+[2026-01-28T23:41:36.956+0000] {processor.py:161} INFO - Started process (PID=191) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:41:36.959+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:41:36.964+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:41:36.963+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:41:36.983+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:41:37.049+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:41:37.049+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:41:37.075+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:41:37.074+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:41:37.115+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.178 seconds
+[2026-01-28T23:42:33.238+0000] {processor.py:161} INFO - Started process (PID=202) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:42:33.240+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:42:33.243+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:42:33.243+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:42:33.262+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:42:33.314+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:42:33.314+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:42:33.333+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:42:33.333+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:42:33.361+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.133 seconds
+[2026-01-28T23:43:03.930+0000] {processor.py:161} INFO - Started process (PID=212) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:03.932+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:43:03.935+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:03.934+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:03.947+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:03.992+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:03.992+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:43:04.013+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:04.012+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:43:04.041+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.118 seconds
+[2026-01-28T23:43:42.876+0000] {processor.py:161} INFO - Started process (PID=222) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:42.877+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:43:42.880+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:42.880+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:42.898+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:42.970+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:42.970+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:43:42.998+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:42.998+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:43:05.263+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.180 seconds
+[2026-01-28T23:43:35.465+0000] {processor.py:161} INFO - Started process (PID=232) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:35.468+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:43:35.474+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:35.473+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:35.502+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:43:35.575+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:35.574+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:43:35.594+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:43:35.594+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:43:35.620+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.165 seconds
+[2026-01-28T23:44:37.368+0000] {processor.py:161} INFO - Started process (PID=242) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:44:37.370+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:44:37.373+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:44:37.372+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:44:37.390+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:44:37.439+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:44:37.438+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:44:37.457+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:44:37.457+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:44:37.484+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.124 seconds
+[2026-01-28T23:45:08.096+0000] {processor.py:161} INFO - Started process (PID=252) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:45:08.097+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:45:08.100+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:45:08.100+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:45:08.115+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:45:08.170+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:45:08.170+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:45:08.190+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:45:08.189+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:45:08.222+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.134 seconds
+[2026-01-28T23:46:13.147+0000] {processor.py:161} INFO - Started process (PID=262) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:46:13.150+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:46:13.154+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:46:13.153+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:46:13.173+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:46:13.228+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:46:13.228+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:46:13.253+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:46:13.252+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:46:13.287+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.153 seconds
+[2026-01-28T23:46:48.323+0000] {processor.py:161} INFO - Started process (PID=272) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:46:48.326+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:46:48.328+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:46:48.328+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:46:48.344+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:46:48.390+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:46:48.389+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:46:48.407+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:46:48.407+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:46:48.431+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.115 seconds
+[2026-01-28T23:47:37.687+0000] {processor.py:161} INFO - Started process (PID=282) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:47:37.690+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:47:37.692+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:47:37.692+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:47:37.706+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:47:37.751+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:47:37.750+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:47:37.769+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:47:37.768+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:47:37.797+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.118 seconds
+[2026-01-28T23:48:07.837+0000] {processor.py:161} INFO - Started process (PID=292) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:48:07.838+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:48:07.841+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:48:07.840+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:48:07.854+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:48:07.899+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:48:07.898+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:48:07.917+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:48:07.917+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:48:07.945+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.116 seconds
+[2026-01-28T23:48:38.504+0000] {processor.py:161} INFO - Started process (PID=302) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:48:38.507+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:48:38.511+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:48:38.511+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:48:38.541+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:48:38.647+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:48:38.646+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:48:38.687+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:48:38.686+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:48:38.747+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.253 seconds
+[2026-01-28T23:49:23.374+0000] {processor.py:161} INFO - Started process (PID=312) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:49:23.376+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:49:23.381+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:49:23.380+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:49:23.400+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:49:23.470+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:49:23.469+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:49:23.504+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:49:23.504+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:49:23.557+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.194 seconds
+[2026-01-28T23:50:08.819+0000] {processor.py:161} INFO - Started process (PID=322) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:50:08.821+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:50:08.824+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:50:08.823+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:49:31.114+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:49:31.170+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:49:31.170+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:49:31.190+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:49:31.190+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:49:31.221+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.136 seconds
+[2026-01-28T23:50:33.993+0000] {processor.py:161} INFO - Started process (PID=332) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:50:33.996+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:50:34.001+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:50:34.000+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:50:34.033+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:50:34.130+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:50:34.130+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:50:34.165+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:50:34.165+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:50:34.213+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.236 seconds
+[2026-01-28T23:51:07.462+0000] {processor.py:161} INFO - Started process (PID=342) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:51:07.465+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:51:07.470+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:51:07.469+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:51:07.496+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:51:07.569+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:51:07.569+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:51:07.589+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:51:07.589+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:51:07.618+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.172 seconds
+[2026-01-28T23:51:38.633+0000] {processor.py:161} INFO - Started process (PID=352) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:51:38.634+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:51:38.637+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:51:38.636+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:51:38.648+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:51:38.693+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:51:38.693+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:51:38.711+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:51:38.711+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:51:38.741+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.115 seconds
+[2026-01-28T23:52:34.048+0000] {processor.py:161} INFO - Started process (PID=362) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:52:34.050+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:52:34.053+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:52:34.053+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:52:34.074+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:52:34.153+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:52:34.152+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:52:34.180+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:52:34.179+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:52:34.212+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.178 seconds
+[2026-01-28T23:53:04.596+0000] {processor.py:161} INFO - Started process (PID=372) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:53:04.597+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:53:04.601+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:53:04.601+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:53:04.614+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:53:04.660+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:53:04.660+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:53:04.677+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:53:04.677+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:53:04.702+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.115 seconds
+[2026-01-28T23:53:34.907+0000] {processor.py:161} INFO - Started process (PID=382) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:53:34.910+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:53:34.913+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:53:34.913+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:53:34.927+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:53:34.980+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:53:34.980+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:53:35.001+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:53:35.001+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:53:35.031+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.132 seconds
+[2026-01-28T23:54:13.824+0000] {processor.py:161} INFO - Started process (PID=392) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:13.826+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:54:13.829+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:13.828+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:13.842+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:13.889+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:13.888+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:54:13.906+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:13.905+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:54:13.932+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.116 seconds
+[2026-01-28T23:54:43.975+0000] {processor.py:161} INFO - Started process (PID=402) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:43.977+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:54:43.981+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:43.980+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:43.994+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:44.046+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:44.046+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:54:44.066+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:44.066+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:54:06.309+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.135 seconds
+[2026-01-28T23:54:36.512+0000] {processor.py:161} INFO - Started process (PID=412) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:36.515+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:54:36.519+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:36.518+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:36.538+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:54:36.600+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:36.599+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:54:36.624+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:54:36.624+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:54:36.652+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.159 seconds
+[2026-01-28T23:55:06.807+0000] {processor.py:161} INFO - Started process (PID=422) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:55:06.809+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:55:06.812+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:55:06.812+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:55:06.826+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:55:06.872+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:55:06.871+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:55:06.893+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:55:06.893+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:55:06.921+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.123 seconds
+[2026-01-28T23:55:37.066+0000] {processor.py:161} INFO - Started process (PID=496) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:55:37.069+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:55:37.074+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:55:37.073+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:55:37.092+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:55:37.150+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:55:37.150+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:55:37.179+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:55:37.179+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:55:37.212+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.158 seconds
+[2026-01-28T23:57:44.315+0000] {processor.py:161} INFO - Started process (PID=168) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:57:44.319+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:57:06.539+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:57:06.538+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:57:06.599+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:57:06.739+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:57:06.739+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:57:06.762+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:57:06.762+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:57:06.794+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.281 seconds
+[2026-01-28T23:57:36.933+0000] {processor.py:161} INFO - Started process (PID=178) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:57:36.935+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:57:36.938+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:57:36.937+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:57:36.950+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:57:37.014+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:57:37.013+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:57:37.035+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:57:37.035+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:57:37.073+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.147 seconds
+[2026-01-28T23:58:34.817+0000] {processor.py:161} INFO - Started process (PID=188) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:58:34.821+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:58:34.824+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:58:34.823+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:58:34.836+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:58:34.878+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:58:34.878+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:58:34.896+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:58:34.896+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:58:34.928+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.118 seconds
+[2026-01-28T23:59:07.111+0000] {processor.py:161} INFO - Started process (PID=198) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:07.116+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:59:07.119+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:07.118+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:07.134+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:58:29.399+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:58:29.398+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:58:29.430+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:58:29.429+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:58:29.459+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.153 seconds
+[2026-01-28T23:59:09.290+0000] {processor.py:161} INFO - Started process (PID=208) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:09.291+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:59:09.295+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:09.295+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:09.309+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:09.361+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:09.360+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:59:09.386+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:09.385+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:59:09.419+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.136 seconds
+[2026-01-28T23:59:39.558+0000] {processor.py:161} INFO - Started process (PID=218) to work on /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:39.560+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/football_db_check.py for tasks to queue
+[2026-01-28T23:59:39.562+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:39.562+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:39.574+0000] {processor.py:840} INFO - DAG(s) 'football_db_check' retrieved from /opt/airflow/dags/football_db_check.py
+[2026-01-28T23:59:01.793+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:01.792+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-28T23:59:01.812+0000] {logging_mixin.py:188} INFO - [2026-01-28T23:59:01.812+0000] {dag.py:3947} INFO - Setting next_dagrun for football_db_check to None, run_after=None
+[2026-01-28T23:59:01.839+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/football_db_check.py took 0.112 seconds

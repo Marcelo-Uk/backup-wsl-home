@@ -1,0 +1,30 @@
+[2026-01-29T16:58:05.109+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-29T16:58:05.335+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_football_pipeline_real.load_to_postgres manual__2026-01-29T16:18:29.427060+00:00 [queued]>
+[2026-01-29T16:58:05.364+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_football_pipeline_real.load_to_postgres manual__2026-01-29T16:18:29.427060+00:00 [queued]>
+[2026-01-29T16:58:05.364+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-01-29T16:58:05.401+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): load_to_postgres> on 2026-01-29 16:18:29.427060+00:00
+[2026-01-29T16:58:05.415+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_football_pipeline_real', 'load_to_postgres', 'manual__2026-01-29T16:18:29.427060+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/etl_football_pipeline_real.py', '--cfg-path', '/tmp/tmpuaz8szoh']
+[2026-01-29T16:58:05.420+0000] {standard_task_runner.py:91} INFO - Job 28: Subtask load_to_postgres
+[2026-01-29T16:58:05.423+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=45647) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-01-29T16:58:05.425+0000] {standard_task_runner.py:64} INFO - Started process 45648 to run task
+[2026-01-29T16:58:05.533+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_football_pipeline_real.load_to_postgres manual__2026-01-29T16:18:29.427060+00:00 [running]> on host adc59dd3b5b2
+[2026-01-29T16:58:05.747+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_football_pipeline_real' AIRFLOW_CTX_TASK_ID='load_to_postgres' AIRFLOW_CTX_EXECUTION_DATE='2026-01-29T16:18:29.427060+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-29T16:18:29.427060+00:00'
+[2026-01-29T16:58:05.748+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-29T16:58:05.795+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-29T16:58:05.797+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        set -euo pipefail\n        cd /opt/etl/football-pipeline\n        set -a\n        source /opt/***/config/.env.football\n        set +a\n        python -u -m etl_pipeline.load.load_to_postgres\n        ']
+[2026-01-29T16:58:05.819+0000] {subprocess.py:86} INFO - Output:
+[2026-01-29T16:58:46.000+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:45.999 | INFO     | __main__:main:157 - Conectando ao Postgres: {'host': 'football_postgres', 'port': 5432, 'user': 'postgres', 'password': 'football', 'db': 'football'}
+[2026-01-29T16:58:46.028+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:46.027 | INFO     | __main__:run_schema:114 - Schema aplicado/validado.
+[2026-01-29T16:58:08.658+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.657 | INFO     | __main__:copy_df:87 - football.dim_competition: carregado 21 linhas.
+[2026-01-29T16:58:08.696+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.696 | INFO     | __main__:copy_df:87 - football.dim_season: carregado 75 linhas.
+[2026-01-29T16:58:08.732+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.732 | INFO     | __main__:copy_df:87 - football.dim_team: carregado 312 linhas.
+[2026-01-29T16:58:08.804+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.803 | INFO     | __main__:copy_df:87 - football.dim_player: carregado 10,803 linhas.
+[2026-01-29T16:58:08.819+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.819 | INFO     | __main__:copy_df:87 - football.dim_event_type: carregado 35 linhas.
+[2026-01-29T16:58:08.930+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.930 | INFO     | __main__:copy_df:87 - football.fact_match: carregado 3,464 linhas.
+[2026-01-29T16:58:08.931+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:08.930 | SUCCESS  | __main__:main:165 - Carga concluída.
+[2026-01-29T16:58:09.076+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-01-29T16:58:09.077+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-29T16:58:09.111+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_football_pipeline_real, task_id=load_to_postgres, run_id=manual__2026-01-29T16:18:29.427060+00:00, execution_date=20260129T161829, start_date=20260129T165805, end_date=20260129T165809
+[2026-01-29T16:58:09.139+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-01-29T16:58:09.170+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-01-29T16:58:09.172+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

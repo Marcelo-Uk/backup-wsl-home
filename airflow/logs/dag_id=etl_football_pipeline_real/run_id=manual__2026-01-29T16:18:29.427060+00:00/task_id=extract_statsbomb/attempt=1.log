@@ -1,0 +1,101 @@
+[2026-01-29T16:18:32.542+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-29T16:18:32.695+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T16:18:29.427060+00:00 [queued]>
+[2026-01-29T16:18:32.711+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T16:18:29.427060+00:00 [queued]>
+[2026-01-29T16:18:32.711+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-01-29T16:18:32.741+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): extract_statsbomb> on 2026-01-29 16:18:29.427060+00:00
+[2026-01-29T16:18:32.750+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_football_pipeline_real', 'extract_statsbomb', 'manual__2026-01-29T16:18:29.427060+00:00', '--job-id', '26', '--raw', '--subdir', 'DAGS_FOLDER/etl_football_pipeline_real.py', '--cfg-path', '/tmp/tmppc9cn_q3']
+[2026-01-29T16:18:32.753+0000] {standard_task_runner.py:91} INFO - Job 26: Subtask extract_statsbomb
+[2026-01-29T16:18:32.754+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=42831) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-01-29T16:18:32.754+0000] {standard_task_runner.py:64} INFO - Started process 42832 to run task
+[2026-01-29T16:18:32.820+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T16:18:29.427060+00:00 [running]> on host adc59dd3b5b2
+[2026-01-29T16:18:32.965+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_football_pipeline_real' AIRFLOW_CTX_TASK_ID='extract_statsbomb' AIRFLOW_CTX_EXECUTION_DATE='2026-01-29T16:18:29.427060+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-29T16:18:29.427060+00:00'
+[2026-01-29T16:18:32.967+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-29T16:18:33.007+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-29T16:18:33.009+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        set -euo pipefail\n        cd /opt/etl/football-pipeline\n        set -a\n        source /opt/***/config/.env.football\n        set +a\n        python -u -m etl_pipeline.extract.extract_statsbomb\n        ']
+[2026-01-29T16:18:33.022+0000] {subprocess.py:86} INFO - Output:
+[2026-01-29T16:18:36.074+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:36.073 | INFO     | __main__:extract_competitions:39 - Baixando lista de competições...
+[2026-01-29T16:18:36.883+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:36.882 | INFO     | __main__:extract_matches:48 - Baixando partidas...
+[2026-01-29T16:18:37.186+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:37.186 | DEBUG    | __main__:extract_matches:59 - (9, 281) -> 34 partidas
+[2026-01-29T16:18:37.480+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:37.480 | DEBUG    | __main__:extract_matches:59 - (9, 27) -> 306 partidas
+[2026-01-29T16:18:37.758+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:37.757 | DEBUG    | __main__:extract_matches:59 - (1267, 107) -> 52 partidas
+[2026-01-29T16:18:38.029+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:38.029 | DEBUG    | __main__:extract_matches:59 - (16, 4) -> 1 partidas
+[2026-01-29T16:18:38.318+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:38.317 | DEBUG    | __main__:extract_matches:59 - (16, 1) -> 1 partidas
+[2026-01-29T16:18:38.599+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:38.598 | DEBUG    | __main__:extract_matches:59 - (16, 2) -> 1 partidas
+[2026-01-29T16:18:38.869+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:38.868 | DEBUG    | __main__:extract_matches:59 - (16, 27) -> 1 partidas
+[2026-01-29T16:18:39.092+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:39.092 | DEBUG    | __main__:extract_matches:59 - (16, 26) -> 1 partidas
+[2026-01-29T16:18:39.359+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:39.358 | DEBUG    | __main__:extract_matches:59 - (16, 25) -> 1 partidas
+[2026-01-29T16:18:39.606+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:39.606 | DEBUG    | __main__:extract_matches:59 - (16, 24) -> 1 partidas
+[2026-01-29T16:18:39.918+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:39.918 | DEBUG    | __main__:extract_matches:59 - (16, 23) -> 1 partidas
+[2026-01-29T16:18:40.207+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:40.207 | DEBUG    | __main__:extract_matches:59 - (16, 22) -> 1 partidas
+[2026-01-29T16:18:40.491+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:40.490 | DEBUG    | __main__:extract_matches:59 - (16, 21) -> 1 partidas
+[2026-01-29T16:18:40.767+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:40.766 | DEBUG    | __main__:extract_matches:59 - (16, 41) -> 1 partidas
+[2026-01-29T16:18:41.050+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:41.049 | DEBUG    | __main__:extract_matches:59 - (16, 39) -> 1 partidas
+[2026-01-29T16:18:41.345+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:41.344 | DEBUG    | __main__:extract_matches:59 - (16, 37) -> 1 partidas
+[2026-01-29T16:18:41.624+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:41.623 | DEBUG    | __main__:extract_matches:59 - (16, 44) -> 1 partidas
+[2026-01-29T16:18:42.924+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:42.924 | DEBUG    | __main__:extract_matches:59 - (16, 76) -> 1 partidas
+[2026-01-29T16:18:43.211+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:43.211 | DEBUG    | __main__:extract_matches:59 - (16, 277) -> 1 partidas
+[2026-01-29T16:18:43.486+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:43.486 | DEBUG    | __main__:extract_matches:59 - (16, 71) -> 1 partidas
+[2026-01-29T16:18:43.770+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:43.770 | DEBUG    | __main__:extract_matches:59 - (16, 276) -> 1 partidas
+[2026-01-29T16:18:44.066+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:44.066 | DEBUG    | __main__:extract_matches:59 - (223, 282) -> 32 partidas
+[2026-01-29T16:18:44.357+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:44.356 | DEBUG    | __main__:extract_matches:59 - (87, 84) -> 1 partidas
+[2026-01-29T16:18:44.621+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:44.621 | DEBUG    | __main__:extract_matches:59 - (87, 268) -> 1 partidas
+[2026-01-29T16:18:44.915+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:44.914 | DEBUG    | __main__:extract_matches:59 - (87, 279) -> 1 partidas
+[2026-01-29T16:18:45.199+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:45.199 | DEBUG    | __main__:extract_matches:59 - (37, 90) -> 131 partidas
+[2026-01-29T16:18:45.503+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:45.503 | DEBUG    | __main__:extract_matches:59 - (37, 42) -> 87 partidas
+[2026-01-29T16:18:45.798+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:45.798 | DEBUG    | __main__:extract_matches:59 - (37, 4) -> 108 partidas
+[2026-01-29T16:18:46.087+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:46.087 | DEBUG    | __main__:extract_matches:59 - (1470, 274) -> 1 partidas
+[2026-01-29T16:18:46.334+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:46.334 | DEBUG    | __main__:extract_matches:59 - (43, 106) -> 64 partidas
+[2026-01-29T16:18:46.636+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:46.636 | DEBUG    | __main__:extract_matches:59 - (43, 3) -> 64 partidas
+[2026-01-29T16:18:46.918+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:46.918 | DEBUG    | __main__:extract_matches:59 - (43, 55) -> 1 partidas
+[2026-01-29T16:18:47.385+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:47.385 | DEBUG    | __main__:extract_matches:59 - (43, 54) -> 3 partidas
+[2026-01-29T16:18:47.703+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:47.703 | DEBUG    | __main__:extract_matches:59 - (43, 51) -> 6 partidas
+[2026-01-29T16:18:47.973+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:47.972 | DEBUG    | __main__:extract_matches:59 - (43, 272) -> 6 partidas
+[2026-01-29T16:18:48.254+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:48.253 | DEBUG    | __main__:extract_matches:59 - (43, 270) -> 1 partidas
+[2026-01-29T16:18:48.552+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:48.552 | DEBUG    | __main__:extract_matches:59 - (43, 269) -> 2 partidas
+[2026-01-29T16:19:26.397+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:26.396 | DEBUG    | __main__:extract_matches:59 - (1238, 108) -> 115 partidas
+[2026-01-29T16:18:49.161+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:49.160 | DEBUG    | __main__:extract_matches:59 - (11, 90) -> 35 partidas
+[2026-01-29T16:18:49.459+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:49.459 | DEBUG    | __main__:extract_matches:59 - (11, 42) -> 33 partidas
+[2026-01-29T16:18:49.733+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:49.733 | DEBUG    | __main__:extract_matches:59 - (11, 4) -> 34 partidas
+[2026-01-29T16:18:50.049+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:50.048 | DEBUG    | __main__:extract_matches:59 - (11, 1) -> 36 partidas
+[2026-01-29T16:18:50.343+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:50.343 | DEBUG    | __main__:extract_matches:59 - (11, 2) -> 34 partidas
+[2026-01-29T16:18:50.717+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:50.716 | DEBUG    | __main__:extract_matches:59 - (11, 27) -> 380 partidas
+[2026-01-29T16:18:50.973+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:50.972 | DEBUG    | __main__:extract_matches:59 - (11, 26) -> 38 partidas
+[2026-01-29T16:18:51.264+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:51.264 | DEBUG    | __main__:extract_matches:59 - (11, 25) -> 31 partidas
+[2026-01-29T16:18:51.559+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:51.559 | DEBUG    | __main__:extract_matches:59 - (11, 24) -> 32 partidas
+[2026-01-29T16:18:51.865+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:51.865 | DEBUG    | __main__:extract_matches:59 - (11, 23) -> 37 partidas
+[2026-01-29T16:18:52.170+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:52.170 | DEBUG    | __main__:extract_matches:59 - (11, 22) -> 33 partidas
+[2026-01-29T16:18:53.407+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:53.407 | DEBUG    | __main__:extract_matches:59 - (11, 21) -> 35 partidas
+[2026-01-29T16:18:53.686+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:53.686 | DEBUG    | __main__:extract_matches:59 - (11, 41) -> 31 partidas
+[2026-01-29T16:19:31.512+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:31.512 | DEBUG    | __main__:extract_matches:59 - (11, 40) -> 28 partidas
+[2026-01-29T16:18:54.275+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:54.274 | DEBUG    | __main__:extract_matches:59 - (11, 39) -> 26 partidas
+[2026-01-29T16:18:54.557+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:54.557 | DEBUG    | __main__:extract_matches:59 - (11, 38) -> 17 partidas
+[2026-01-29T16:18:54.841+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:54.841 | DEBUG    | __main__:extract_matches:59 - (11, 37) -> 7 partidas
+[2026-01-29T16:18:55.108+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:55.107 | DEBUG    | __main__:extract_matches:59 - (11, 278) -> 1 partidas
+[2026-01-29T16:18:55.389+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:55.389 | DEBUG    | __main__:extract_matches:59 - (81, 48) -> 1 partidas
+[2026-01-29T16:18:55.647+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:55.647 | DEBUG    | __main__:extract_matches:59 - (81, 275) -> 1 partidas
+[2026-01-29T16:18:55.933+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:55.932 | DEBUG    | __main__:extract_matches:59 - (7, 235) -> 32 partidas
+[2026-01-29T16:18:56.235+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:56.235 | DEBUG    | __main__:extract_matches:59 - (7, 108) -> 26 partidas
+[2026-01-29T16:18:56.580+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:56.579 | DEBUG    | __main__:extract_matches:59 - (7, 27) -> 377 partidas
+[2026-01-29T16:18:56.842+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:56.842 | DEBUG    | __main__:extract_matches:59 - (44, 107) -> 6 partidas
+[2026-01-29T16:18:57.128+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:57.128 | DEBUG    | __main__:extract_matches:59 - (116, 68) -> 1 partidas
+[2026-01-29T16:18:57.404+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:57.403 | DEBUG    | __main__:extract_matches:59 - (49, 3) -> 36 partidas
+[2026-01-29T16:18:57.780+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:57.780 | DEBUG    | __main__:extract_matches:59 - (2, 27) -> 380 partidas
+[2026-01-29T16:18:58.255+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:58.254 | DEBUG    | __main__:extract_matches:59 - (2, 44) -> 38 partidas
+[2026-01-29T16:18:58.587+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:58.587 | DEBUG    | __main__:extract_matches:59 - (12, 27) -> 380 partidas
+[2026-01-29T16:19:36.455+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:36.455 | DEBUG    | __main__:extract_matches:59 - (12, 86) -> 1 partidas
+[2026-01-29T16:18:59.212+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:59.211 | DEBUG    | __main__:extract_matches:59 - (55, 282) -> 51 partidas
+[2026-01-29T16:18:59.478+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:59.478 | DEBUG    | __main__:extract_matches:59 - (55, 43) -> 51 partidas
+[2026-01-29T16:18:59.764+0000] {subprocess.py:93} INFO - 2026-01-29 16:18:59.763 | DEBUG    | __main__:extract_matches:59 - (35, 75) -> 3 partidas
+[2026-01-29T16:19:00.056+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:00.056 | DEBUG    | __main__:extract_matches:59 - (53, 315) -> 31 partidas
+[2026-01-29T16:19:00.377+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:00.377 | DEBUG    | __main__:extract_matches:59 - (53, 106) -> 31 partidas
+[2026-01-29T16:19:00.623+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:00.623 | DEBUG    | __main__:extract_matches:59 - (72, 107) -> 64 partidas
+[2026-01-29T16:19:00.918+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:00.918 | DEBUG    | __main__:extract_matches:59 - (72, 30) -> 52 partidas
+[2026-01-29T16:19:00.994+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:00.993 | INFO     | __main__:extract_per_match:70 - Extraindo events/lineups/frames por partida...
+[2026-01-29T16:19:01.118+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:01.118 | INFO     | __main__:extract_per_match:136 - Frames 360 desabilitados (ENABLE_FRAMES=0).
+[2026-01-29T16:19:01.118+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:01.118 | SUCCESS  | __main__:main:164 - Extração concluída com sucesso.
+[2026-01-29T16:19:01.356+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-01-29T16:19:01.358+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-29T16:19:01.393+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_football_pipeline_real, task_id=extract_statsbomb, run_id=manual__2026-01-29T16:18:29.427060+00:00, execution_date=20260129T161829, start_date=20260129T161832, end_date=20260129T161901
+[2026-01-29T16:19:01.416+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-01-29T16:19:01.456+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-01-29T16:19:01.458+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

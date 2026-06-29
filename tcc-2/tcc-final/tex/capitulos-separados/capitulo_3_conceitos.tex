@@ -1,0 +1,93 @@
+\chapter{Conceitos e Definições}
+\label{chap:conceitos_definicoes}
+
+Este capítulo apresenta as definições e conceitos essenciais para o entendimento deste trabalho, organizando os principais termos técnicos e metodológicos utilizados ao longo do texto.
+
+% --- Seção 3.1 ---
+\section{Pipeline de Dados}
+\label{sec:pipeline_dados}
+
+Um pipeline de dados refere-se a um conjunto de processos e ferramentas automatizadas que movem dados de um sistema de origem para um sistema de destino, frequentemente realizando transformações ao longo do caminho. Conforme descrito por diversas fontes na área de engenharia de dados (e.g., AWS, n.d.; IBM, n.d.), o objetivo principal de um pipeline é garantir um fluxo contínuo e confiável de dados, desde a ingestão inicial até a disponibilização para análise ou armazenamento. Pipelines bem projetados são fundamentais para a eficiência e escalabilidade no tratamento de dados, permitindo que as organizações processem e analisem informações de forma sistemática.
+
+No contexto deste trabalho, o pipeline de dados é a espinha dorsal do processo de estruturação dos dados táticos de futebol, englobando as etapas de extração de dados brutos da fonte (StatsBomb), sua transformação em um formato analítico e o carregamento em um repositório adequado para consultas e análises posteriores.
+
+% --- Seção 3.2 ---
+\section{ETL (Extração, Transformação e Carga)}
+\label{sec:etl}
+
+ETL é um acrônimo para \textit{Extract, Transform, Load} (Extração, Transformação e Carga), um processo fundamental na engenharia de dados e em projetos de Data Warehouse. Segundo Kimball e Caserta (2004), o ETL representa o conjunto de sistemas responsáveis por extrair dados de múltiplas fontes operacionais, aplicar regras de negócio para limpar, conformar e enriquecer esses dados (transformação) e, finalmente, carregá-los em um Data Warehouse ou Data Mart dimensional para suportar análises e relatórios.
+
+As etapas consistem em:
+\begin{itemize}
+    \item \textbf{Extração (Extract):} Coleta de dados brutos de sistemas de origem variados (bancos de dados, APIs, arquivos planos, etc.).
+    \item \textbf{Transformação (Transform):} Aplicação de regras para limpeza (tratamento de erros, valores nulos), padronização (formatos de data, unidades), integração (combinação de fontes), derivação de novas métricas e estruturação dos dados conforme o modelo de destino (geralmente dimensional).
+    \item \textbf{Carga (Load):} Inserção dos dados transformados no repositório final (Data Warehouse, Data Mart), tornando-os disponíveis para consulta e análise.
+\end{itemize}
+Uma abordagem alternativa, ELT (Extract, Load, Transform), carrega os dados brutos primeiro no destino (geralmente um Data Lake ou DW moderno) e realiza as transformações posteriormente, aproveitando a capacidade de processamento do sistema de destino.
+
+% --- Seção 3.3 ---
+\section{Modelagem Dimensional}
+\label{sec:modelagem_dimensional}
+
+A Modelagem Dimensional é uma técnica de design de banco de dados popularizada por Ralph Kimball, otimizada para Data Warehousing e análise de dados. Seu objetivo é apresentar os dados de forma intuitiva e com alto desempenho para consultas analíticas (Kimball \& Ross, 2013). A estrutura central é o Esquema Estrela (\textit{Star Schema}), que organiza as tabelas em dois tipos principais:
+\begin{itemize}
+    \item \textbf{Tabelas Fato (Fact Tables):} Contêm as medições numéricas e métricas de um processo de negócio (os "fatos"). Geralmente possuem um grande volume de linhas e chaves estrangeiras que as conectam às tabelas de dimensão. Exemplo: uma tabela registrando cada passe em um jogo, com métricas como distância, sucesso/falha.
+    \item \textbf{Tabelas de Dimensão (Dimension Tables):} Contêm os atributos descritivos que fornecem contexto aos fatos (quem, o quê, onde, quando, como, porquê). Possuem menos linhas e descrevem as entidades envolvidas. Exemplo: dimensões para Jogador, Equipe, Tempo, Localização no Campo, Tipo de Evento.
+\end{itemize}
+O Esquema Estrela conecta uma tabela fato central a múltiplas tabelas de dimensão. Uma variação é o Esquema Floco de Neve (\textit{Snowflake Schema}), onde as dimensões são normalizadas em tabelas adicionais, embora o Esquema Estrela seja frequentemente preferido pela simplicidade e desempenho de consulta (Kimball Group, n.d.).
+
+% --- Seção 3.4 ---
+\section{Dados 360}
+\label{sec:dados_360}
+
+No contexto da análise de dados no futebol, o termo "Dados 360" (ou \textit{360 Data}) refere-se a um tipo de dado de evento enriquecido que inclui informações sobre a localização de todos os jogadores (companheiros de equipe e adversários) no momento em que um evento específico ocorre. Conforme descrito pela StatsBomb (n.d.-a), provedora deste tipo de dado, os Dados 360 são capturados durante a coleta manual de dados de eventos e adicionam um "instantâneo" (\textit{freeze frame}) da posição dos jogadores ao redor da bola para cada evento registrado no conjunto de dados principal.
+
+Essa informação contextual sobre a disposição dos jogadores permite análises táticas muito mais profundas do que os dados de evento tradicionais, possibilitando a avaliação de conceitos como pressão sobre o portador da bola, linhas de passe disponíveis, controle de espaço e posicionamento defensivo/ofensivo, sem a necessidade de dados de rastreamento (\textit{tracking data}) completos, que são mais caros e complexos de obter e processar.
+
+% --- Seção 3.5 ---
+\section{StatsBomb Open Data}
+\label{sec:statsbomb_open_data}
+
+StatsBomb Open Data refere-se a um conjunto de dados de eventos detalhados de partidas de futebol, incluindo os Dados 360, que a empresa StatsBomb disponibiliza gratuitamente para a comunidade de análise de dados esportivos, pesquisadores e entusiastas. Conforme a própria StatsBomb (n.d.-b) informa, o objetivo é fomentar a pesquisa, a educação e o desenvolvimento de novas abordagens analíticas no futebol.
+
+Esses dados abertos cobrem diversas competições e temporadas (como a Copa do Mundo da FIFA, UEFA Euro, La Liga, FA WSL, NWSL, entre outras) e são acessíveis através de bibliotecas de programação (como a `statsbombpy` para Python) ou download direto. A riqueza e a granularidade desses dados, especialmente com a inclusão dos Dados 360, tornam-nos uma fonte valiosa para trabalhos acadêmicos e projetos que visam explorar análises táticas avançadas, como é o caso deste TCC.
+
+% --- Seção 3.6 (Opcional, mas recomendada) ---
+\section{Tecnologias Principais}
+\label{sec:tecnologias_principais}
+
+Para a implementação do pipeline ETL e das análises subsequentes neste trabalho, algumas tecnologias de software livre são fundamentais:
+\begin{itemize}
+    \item \textbf{Python:} Linguagem de programação versátil e amplamente utilizada em ciência e engenharia de dados, escolhida por seu robusto ecossistema de bibliotecas para manipulação de dados, análise e automação.
+    \item \textbf{Pandas:} Biblioteca Python essencial para manipulação e análise de dados, oferecendo estruturas de dados flexíveis e eficientes (como DataFrames) e ferramentas para leitura, escrita, limpeza, transformação e agregação de dados.
+    \item \textbf{Apache Airflow:} Plataforma de código aberto para orquestração programática, agendamento e monitoramento de fluxos de trabalho complexos, como pipelines de ETL. Permite definir tarefas e suas dependências como código, garantindo a execução ordenada e a gestão de falhas.
+\end{itemize}
+
+% --- Seção 3.7 (Opcional) ---
+\section{Lista de Siglas e Abreviações}
+\label{sec:siglas}
+
+\begin{itemize}
+    \item BI – Business Intelligence
+    \item CSV – Comma-Separated Values
+    \item DW – Data Warehouse
+    \item ELT – Extract, Load, Transform
+    \item ETL – Extract, Transform, Load
+    \item FIFA - Fédération Internationale de Football Association
+    \item NWSL - National Women's Soccer League
+    \item OLAP - Online Analytical Processing
+    \item OLTP - Online Transaction Processing
+    \item TCC – Trabalho de Conclusão de Curso
+    \item UEFA - Union of European Football Associations
+    \item WSL - Women's Super League
+\end{itemize}
+
+% --- Referências Citadas (Exemplo de formato, idealmente usar .bib) ---
+% AWS. (n.d.). *What is Data Pipeline?* Retrieved from https://aws.amazon.com/what-is/data-pipeline/
+% IBM. (n.d.). *What Is a Data Pipeline?* Retrieved from https://www.ibm.com/think/topics/data-pipeline
+% Kimball, R., & Caserta, J. (2004). *The Data Warehouse ETL Toolkit: Practical Techniques for Extracting, Cleaning, Conforming, and Delivering Data*. Wiley.
+% Kimball, R., & Ross, M. (2013). *The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling* (3rd ed.). Wiley.
+% Kimball Group. (n.d.). *Star Schema OLAP Cube*. Retrieved from https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/star-schema-olap-cube/
+% StatsBomb. (n.d.-a). *Hudl Statsbomb | Os melhores dados avançados do futebol*. Retrieved from https://statsbomb.com/pt-pt/
+% StatsBomb. (n.d.-b). *Free Data | What We Do | Hudl Statsbomb*. Retrieved from https://statsbomb.com/what-we-do/hub/free-data/
+

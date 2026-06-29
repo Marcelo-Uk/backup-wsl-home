@@ -1,0 +1,153 @@
+[2026-01-29T16:19:01.771+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-29T16:19:01.817+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_football_pipeline_real.transform_run manual__2026-01-29T16:18:29.427060+00:00 [queued]>
+[2026-01-29T16:19:01.826+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_football_pipeline_real.transform_run manual__2026-01-29T16:18:29.427060+00:00 [queued]>
+[2026-01-29T16:19:01.826+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-01-29T16:19:01.843+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): transform_run> on 2026-01-29 16:18:29.427060+00:00
+[2026-01-29T16:19:01.851+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_football_pipeline_real', 'transform_run', 'manual__2026-01-29T16:18:29.427060+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/etl_football_pipeline_real.py', '--cfg-path', '/tmp/tmpwaga1u58']
+[2026-01-29T16:19:01.854+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=42877) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-01-29T16:19:01.854+0000] {standard_task_runner.py:91} INFO - Job 27: Subtask transform_run
+[2026-01-29T16:19:01.854+0000] {standard_task_runner.py:64} INFO - Started process 42878 to run task
+[2026-01-29T16:19:01.923+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_football_pipeline_real.transform_run manual__2026-01-29T16:18:29.427060+00:00 [running]> on host adc59dd3b5b2
+[2026-01-29T16:19:02.047+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_football_pipeline_real' AIRFLOW_CTX_TASK_ID='transform_run' AIRFLOW_CTX_EXECUTION_DATE='2026-01-29T16:18:29.427060+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-29T16:18:29.427060+00:00'
+[2026-01-29T16:19:02.048+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-29T16:19:02.066+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-29T16:19:02.067+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        set -euo pipefail\n        cd /opt/etl/football-pipeline\n        set -a\n        source /opt/***/config/.env.football\n        set +a\n        python -u -m etl_pipeline.transform.run_transform\n        ']
+[2026-01-29T16:19:02.080+0000] {subprocess.py:86} INFO - Output:
+[2026-01-29T16:19:03.105+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:03.105 | INFO     | __main__:<module>:10 - == Iniciando Transformação ==
+[2026-01-29T16:19:03.106+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:03.105 | INFO     | etl_pipeline.transform.normalize_events:main:104 - Lendo arquivos de eventos em data/raw/events
+[2026-01-29T16:19:31.876+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:31.875 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 1: +139,061 (acum: 139,061)
+[2026-01-29T16:19:55.897+0000] {subprocess.py:93} INFO - 2026-01-29 16:19:55.895 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 2: +142,724 (acum: 281,785)
+[2026-01-29T16:20:19.350+0000] {subprocess.py:93} INFO - 2026-01-29 16:20:19.344 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 3: +140,348 (acum: 422,133)
+[2026-01-29T16:20:43.606+0000] {subprocess.py:93} INFO - 2026-01-29 16:20:43.605 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 4: +143,345 (acum: 565,478)
+[2026-01-29T16:21:05.990+0000] {subprocess.py:93} INFO - 2026-01-29 16:21:05.989 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 5: +138,609 (acum: 704,087)
+[2026-01-29T16:22:06.749+0000] {subprocess.py:93} INFO - 2026-01-29 16:22:06.749 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 6: +139,555 (acum: 843,642)
+[2026-01-29T16:22:31.006+0000] {subprocess.py:93} INFO - 2026-01-29 16:22:31.006 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 7: +143,078 (acum: 986,720)
+[2026-01-29T16:22:17.914+0000] {subprocess.py:93} INFO - 2026-01-29 16:22:17.913 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 8: +141,903 (acum: 1,128,623)
+[2026-01-29T16:22:42.359+0000] {subprocess.py:93} INFO - 2026-01-29 16:22:42.358 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 9: +148,103 (acum: 1,276,726)
+[2026-01-29T16:23:06.316+0000] {subprocess.py:93} INFO - 2026-01-29 16:23:06.316 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 10: +142,447 (acum: 1,419,173)
+[2026-01-29T16:23:30.539+0000] {subprocess.py:93} INFO - 2026-01-29 16:23:30.538 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 11: +140,850 (acum: 1,560,023)
+[2026-01-29T16:23:53.874+0000] {subprocess.py:93} INFO - 2026-01-29 16:23:53.872 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 12: +140,986 (acum: 1,701,009)
+[2026-01-29T16:24:17.929+0000] {subprocess.py:93} INFO - 2026-01-29 16:24:17.928 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 13: +141,114 (acum: 1,842,123)
+[2026-01-29T16:25:18.846+0000] {subprocess.py:93} INFO - 2026-01-29 16:25:18.845 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 14: +141,504 (acum: 1,983,627)
+[2026-01-29T16:25:05.417+0000] {subprocess.py:93} INFO - 2026-01-29 16:25:05.417 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 15: +141,960 (acum: 2,125,587)
+[2026-01-29T16:25:28.615+0000] {subprocess.py:93} INFO - 2026-01-29 16:25:28.614 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 16: +140,317 (acum: 2,265,904)
+[2026-01-29T16:26:30.086+0000] {subprocess.py:93} INFO - 2026-01-29 16:26:30.085 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 17: +134,387 (acum: 2,400,291)
+[2026-01-29T16:26:18.604+0000] {subprocess.py:93} INFO - 2026-01-29 16:26:18.603 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 18: +137,750 (acum: 2,538,041)
+[2026-01-29T16:26:43.604+0000] {subprocess.py:93} INFO - 2026-01-29 16:26:43.602 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 19: +143,510 (acum: 2,681,551)
+[2026-01-29T16:27:08.566+0000] {subprocess.py:93} INFO - 2026-01-29 16:27:08.565 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 20: +140,571 (acum: 2,822,122)
+[2026-01-29T16:27:31.727+0000] {subprocess.py:93} INFO - 2026-01-29 16:27:31.726 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 21: +137,986 (acum: 2,960,108)
+[2026-01-29T16:27:56.413+0000] {subprocess.py:93} INFO - 2026-01-29 16:27:56.413 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 22: +145,042 (acum: 3,105,150)
+[2026-01-29T16:28:21.259+0000] {subprocess.py:93} INFO - 2026-01-29 16:28:21.258 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 23: +140,636 (acum: 3,245,786)
+[2026-01-29T16:28:44.672+0000] {subprocess.py:93} INFO - 2026-01-29 16:28:44.671 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 24: +137,970 (acum: 3,383,756)
+[2026-01-29T16:29:46.473+0000] {subprocess.py:93} INFO - 2026-01-29 16:29:46.471 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 25: +139,341 (acum: 3,523,097)
+[2026-01-29T16:30:11.316+0000] {subprocess.py:93} INFO - 2026-01-29 16:30:11.315 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 26: +143,101 (acum: 3,666,198)
+[2026-01-29T16:30:35.398+0000] {subprocess.py:93} INFO - 2026-01-29 16:30:35.397 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 27: +140,043 (acum: 3,806,241)
+[2026-01-29T16:30:21.738+0000] {subprocess.py:93} INFO - 2026-01-29 16:30:21.737 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 28: +142,789 (acum: 3,949,030)
+[2026-01-29T16:30:51.085+0000] {subprocess.py:93} INFO - 2026-01-29 16:30:51.085 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 29: +143,598 (acum: 4,092,628)
+[2026-01-29T16:31:15.742+0000] {subprocess.py:93} INFO - 2026-01-29 16:31:15.741 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 30: +144,984 (acum: 4,237,612)
+[2026-01-29T16:31:40.185+0000] {subprocess.py:93} INFO - 2026-01-29 16:31:40.184 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 31: +139,726 (acum: 4,377,338)
+[2026-01-29T16:32:05.309+0000] {subprocess.py:93} INFO - 2026-01-29 16:32:05.308 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 32: +144,552 (acum: 4,521,890)
+[2026-01-29T16:32:30.007+0000] {subprocess.py:93} INFO - 2026-01-29 16:32:29.983 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 33: +142,512 (acum: 4,664,402)
+[2026-01-29T16:32:55.236+0000] {subprocess.py:93} INFO - 2026-01-29 16:32:55.236 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 34: +143,479 (acum: 4,807,881)
+[2026-01-29T16:33:19.731+0000] {subprocess.py:93} INFO - 2026-01-29 16:33:19.730 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 35: +143,298 (acum: 4,951,179)
+[2026-01-29T16:34:21.193+0000] {subprocess.py:93} INFO - 2026-01-29 16:34:21.192 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 36: +140,803 (acum: 5,091,982)
+[2026-01-29T16:34:09.359+0000] {subprocess.py:93} INFO - 2026-01-29 16:34:09.358 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 37: +140,141 (acum: 5,232,123)
+[2026-01-29T16:34:33.723+0000] {subprocess.py:93} INFO - 2026-01-29 16:34:33.721 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 38: +138,714 (acum: 5,370,837)
+[2026-01-29T16:34:57.278+0000] {subprocess.py:93} INFO - 2026-01-29 16:34:57.277 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 39: +138,983 (acum: 5,509,820)
+[2026-01-29T16:35:22.330+0000] {subprocess.py:93} INFO - 2026-01-29 16:35:22.329 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 40: +143,333 (acum: 5,653,153)
+[2026-01-29T16:35:47.557+0000] {subprocess.py:93} INFO - 2026-01-29 16:35:47.556 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 41: +144,357 (acum: 5,797,510)
+[2026-01-29T16:36:13.456+0000] {subprocess.py:93} INFO - 2026-01-29 16:36:13.455 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 42: +142,633 (acum: 5,940,143)
+[2026-01-29T16:36:38.055+0000] {subprocess.py:93} INFO - 2026-01-29 16:36:38.054 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 43: +139,501 (acum: 6,079,644)
+[2026-01-29T16:37:00.951+0000] {subprocess.py:93} INFO - 2026-01-29 16:37:00.950 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 44: +134,259 (acum: 6,213,903)
+[2026-01-29T16:38:03.619+0000] {subprocess.py:93} INFO - 2026-01-29 16:38:03.618 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 45: +141,751 (acum: 6,355,654)
+[2026-01-29T16:38:28.660+0000] {subprocess.py:93} INFO - 2026-01-29 16:38:28.659 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 46: +142,525 (acum: 6,498,179)
+[2026-01-29T16:38:16.785+0000] {subprocess.py:93} INFO - 2026-01-29 16:38:16.784 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 47: +141,922 (acum: 6,640,101)
+[2026-01-29T16:38:40.383+0000] {subprocess.py:93} INFO - 2026-01-29 16:38:40.382 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 48: +137,126 (acum: 6,777,227)
+[2026-01-29T16:39:05.804+0000] {subprocess.py:93} INFO - 2026-01-29 16:39:05.803 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 49: +143,761 (acum: 6,920,988)
+[2026-01-29T16:39:31.849+0000] {subprocess.py:93} INFO - 2026-01-29 16:39:31.848 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 50: +144,358 (acum: 7,065,346)
+[2026-01-29T16:39:55.774+0000] {subprocess.py:93} INFO - 2026-01-29 16:39:55.772 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 51: +135,566 (acum: 7,200,912)
+[2026-01-29T16:40:57.828+0000] {subprocess.py:93} INFO - 2026-01-29 16:40:57.827 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 52: +144,453 (acum: 7,345,365)
+[2026-01-29T16:41:22.514+0000] {subprocess.py:93} INFO - 2026-01-29 16:41:22.514 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 53: +142,444 (acum: 7,487,809)
+[2026-01-29T16:41:09.830+0000] {subprocess.py:93} INFO - 2026-01-29 16:41:09.829 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 54: +142,110 (acum: 7,629,919)
+[2026-01-29T16:41:34.164+0000] {subprocess.py:93} INFO - 2026-01-29 16:41:34.163 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 55: +138,183 (acum: 7,768,102)
+[2026-01-29T16:41:59.871+0000] {subprocess.py:93} INFO - 2026-01-29 16:41:59.870 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 56: +139,303 (acum: 7,907,405)
+[2026-01-29T16:42:25.997+0000] {subprocess.py:93} INFO - 2026-01-29 16:42:25.995 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 57: +139,874 (acum: 8,047,279)
+[2026-01-29T16:43:28.432+0000] {subprocess.py:93} INFO - 2026-01-29 16:43:28.430 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 58: +138,465 (acum: 8,185,744)
+[2026-01-29T16:43:16.042+0000] {subprocess.py:93} INFO - 2026-01-29 16:43:16.041 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 59: +140,214 (acum: 8,325,958)
+[2026-01-29T16:43:41.233+0000] {subprocess.py:93} INFO - 2026-01-29 16:43:41.232 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 60: +141,989 (acum: 8,467,947)
+[2026-01-29T16:44:06.332+0000] {subprocess.py:93} INFO - 2026-01-29 16:44:06.331 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 61: +140,277 (acum: 8,608,224)
+[2026-01-29T16:44:31.688+0000] {subprocess.py:93} INFO - 2026-01-29 16:44:31.687 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 62: +140,687 (acum: 8,748,911)
+[2026-01-29T16:44:55.012+0000] {subprocess.py:93} INFO - 2026-01-29 16:44:55.011 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 63: +138,574 (acum: 8,887,485)
+[2026-01-29T16:45:57.487+0000] {subprocess.py:93} INFO - 2026-01-29 16:45:57.487 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 64: +143,174 (acum: 9,030,659)
+[2026-01-29T16:46:21.537+0000] {subprocess.py:93} INFO - 2026-01-29 16:46:21.536 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 65: +134,979 (acum: 9,165,638)
+[2026-01-29T16:46:09.825+0000] {subprocess.py:93} INFO - 2026-01-29 16:46:09.823 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 66: +139,444 (acum: 9,305,082)
+[2026-01-29T16:46:34.696+0000] {subprocess.py:93} INFO - 2026-01-29 16:46:34.695 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 67: +137,097 (acum: 9,442,179)
+[2026-01-29T16:47:37.749+0000] {subprocess.py:93} INFO - 2026-01-29 16:47:37.749 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 68: +140,371 (acum: 9,582,550)
+[2026-01-29T16:47:24.221+0000] {subprocess.py:93} INFO - 2026-01-29 16:47:24.219 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 69: +137,658 (acum: 9,720,208)
+[2026-01-29T16:47:49.342+0000] {subprocess.py:93} INFO - 2026-01-29 16:47:49.341 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 70: +138,802 (acum: 9,859,010)
+[2026-01-29T16:48:14.583+0000] {subprocess.py:93} INFO - 2026-01-29 16:48:14.581 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 71: +140,923 (acum: 9,999,933)
+[2026-01-29T16:48:39.433+0000] {subprocess.py:93} INFO - 2026-01-29 16:48:39.433 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 72: +135,506 (acum: 10,135,439)
+[2026-01-29T16:49:04.492+0000] {subprocess.py:93} INFO - 2026-01-29 16:49:04.491 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 73: +141,270 (acum: 10,276,709)
+[2026-01-29T16:49:30.987+0000] {subprocess.py:93} INFO - 2026-01-29 16:49:30.986 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 74: +144,048 (acum: 10,420,757)
+[2026-01-29T16:49:57.346+0000] {subprocess.py:93} INFO - 2026-01-29 16:49:57.345 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 75: +145,104 (acum: 10,565,861)
+[2026-01-29T16:50:21.926+0000] {subprocess.py:93} INFO - 2026-01-29 16:50:21.925 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 76: +138,769 (acum: 10,704,630)
+[2026-01-29T16:50:47.396+0000] {subprocess.py:93} INFO - 2026-01-29 16:50:47.396 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 77: +143,391 (acum: 10,848,021)
+[2026-01-29T16:51:12.187+0000] {subprocess.py:93} INFO - 2026-01-29 16:51:12.186 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 78: +143,067 (acum: 10,991,088)
+[2026-01-29T16:51:38.545+0000] {subprocess.py:93} INFO - 2026-01-29 16:51:38.544 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 79: +142,179 (acum: 11,133,267)
+[2026-01-29T16:52:40.909+0000] {subprocess.py:93} INFO - 2026-01-29 16:52:40.907 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 80: +138,498 (acum: 11,271,765)
+[2026-01-29T16:52:29.137+0000] {subprocess.py:93} INFO - 2026-01-29 16:52:29.136 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 81: +138,379 (acum: 11,410,144)
+[2026-01-29T16:52:52.632+0000] {subprocess.py:93} INFO - 2026-01-29 16:52:52.631 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 82: +137,755 (acum: 11,547,899)
+[2026-01-29T16:53:16.879+0000] {subprocess.py:93} INFO - 2026-01-29 16:53:16.878 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 83: +141,124 (acum: 11,689,023)
+[2026-01-29T16:53:42.667+0000] {subprocess.py:93} INFO - 2026-01-29 16:53:42.666 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 84: +143,383 (acum: 11,832,406)
+[2026-01-29T16:54:07.503+0000] {subprocess.py:93} INFO - 2026-01-29 16:54:07.502 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 85: +140,919 (acum: 11,973,325)
+[2026-01-29T16:54:32.312+0000] {subprocess.py:93} INFO - 2026-01-29 16:54:32.311 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 86: +136,418 (acum: 12,109,743)
+[2026-01-29T16:54:46.841+0000] {subprocess.py:93} INFO - 2026-01-29 16:54:46.841 | INFO     | etl_pipeline.transform.normalize_events:main:148 - Lote 87: +79,206 (acum: 12,188,949)
+[2026-01-29T16:54:46.926+0000] {subprocess.py:93} INFO - 2026-01-29 16:54:46.925 | SUCCESS  | etl_pipeline.transform.normalize_events:main:154 - Dataset de eventos gravado em data/stage/facts/fact_event_ds (total ~12,188,949 linhas)
+[2026-01-29T16:54:46.946+0000] {subprocess.py:93} INFO - 2026-01-29 16:54:46.946 | INFO     | etl_pipeline.transform.build_dimensions:dim_competition:62 - dim_competition -> 21 linhas
+[2026-01-29T16:54:46.963+0000] {subprocess.py:93} INFO - 2026-01-29 16:54:46.962 | INFO     | etl_pipeline.transform.build_dimensions:dim_season:76 - dim_season -> 75 linhas
+[2026-01-29T16:55:09.970+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:09.970 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 200/3464 arquivos de eventos...
+[2026-01-29T16:55:15.239+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:15.238 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 400/3464 arquivos de eventos...
+[2026-01-29T16:55:20.594+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:20.594 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 600/3464 arquivos de eventos...
+[2026-01-29T16:55:25.375+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:25.374 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 800/3464 arquivos de eventos...
+[2026-01-29T16:55:30.460+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:30.460 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 1000/3464 arquivos de eventos...
+[2026-01-29T16:55:35.676+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:35.667 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 1200/3464 arquivos de eventos...
+[2026-01-29T16:55:41.301+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:41.301 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 1400/3464 arquivos de eventos...
+[2026-01-29T16:55:48.857+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:48.856 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 1600/3464 arquivos de eventos...
+[2026-01-29T16:55:55.213+0000] {subprocess.py:93} INFO - 2026-01-29 16:55:55.212 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 1800/3464 arquivos de eventos...
+[2026-01-29T16:56:01.623+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:01.622 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 2000/3464 arquivos de eventos...
+[2026-01-29T16:56:06.358+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:06.357 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 2200/3464 arquivos de eventos...
+[2026-01-29T16:56:12.655+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:12.655 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 2400/3464 arquivos de eventos...
+[2026-01-29T16:56:18.007+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:18.007 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 2600/3464 arquivos de eventos...
+[2026-01-29T16:56:22.413+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:22.413 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 2800/3464 arquivos de eventos...
+[2026-01-29T16:56:27.622+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:27.621 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 3000/3464 arquivos de eventos...
+[2026-01-29T16:56:32.544+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:32.544 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 3200/3464 arquivos de eventos...
+[2026-01-29T16:56:37.714+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:37.714 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:196 - [dim_team] varridos 3400/3464 arquivos de eventos...
+[2026-01-29T16:56:39.183+0000] {subprocess.py:93} INFO - 2026-01-29 16:56:39.183 | INFO     | etl_pipeline.transform.build_dimensions:dim_team:209 - dim_team -> 312 linhas
+[2026-01-29T16:57:39.884+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:39.884 | INFO     | etl_pipeline.transform.build_dimensions:dim_player:388 - dim_player -> 10803 linhas
+[2026-01-29T16:57:06.277+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:06.276 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 200/3464 arquivos de eventos...
+[2026-01-29T16:57:09.382+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:09.381 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 400/3464 arquivos de eventos...
+[2026-01-29T16:57:12.361+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:12.361 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 600/3464 arquivos de eventos...
+[2026-01-29T16:57:15.771+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:15.770 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 800/3464 arquivos de eventos...
+[2026-01-29T16:57:19.213+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:19.212 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 1000/3464 arquivos de eventos...
+[2026-01-29T16:57:22.559+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:22.558 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 1200/3464 arquivos de eventos...
+[2026-01-29T16:57:26.304+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:26.303 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 1400/3464 arquivos de eventos...
+[2026-01-29T16:58:07.056+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:07.056 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 1600/3464 arquivos de eventos...
+[2026-01-29T16:58:10.538+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:10.537 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 1800/3464 arquivos de eventos...
+[2026-01-29T16:57:36.187+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:36.186 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 2000/3464 arquivos de eventos...
+[2026-01-29T16:57:39.250+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:39.250 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 2200/3464 arquivos de eventos...
+[2026-01-29T16:57:42.376+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:42.376 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 2400/3464 arquivos de eventos...
+[2026-01-29T16:57:45.318+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:45.318 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 2600/3464 arquivos de eventos...
+[2026-01-29T16:57:48.777+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:48.776 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 2800/3464 arquivos de eventos...
+[2026-01-29T16:57:52.188+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:52.188 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 3000/3464 arquivos de eventos...
+[2026-01-29T16:57:55.178+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:55.177 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 3200/3464 arquivos de eventos...
+[2026-01-29T16:57:58.701+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:58.700 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:268 - [dim_event_type] varridos 3400/3464 arquivos de eventos...
+[2026-01-29T16:57:59.561+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:59.561 | INFO     | etl_pipeline.transform.build_dimensions:dim_event_type:311 - dim_event_type -> 35 linhas
+[2026-01-29T16:57:59.587+0000] {subprocess.py:93} INFO - 2026-01-29 16:57:59.587 | INFO     | etl_pipeline.transform.build_facts:fact_match:36 - fact_match -> 3464 linhas
+[2026-01-29T16:58:01.702+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:01.700 | INFO     | etl_pipeline.transform.build_facts:fact_event_count_log:47 - fact_event_ds -> 48,755,796 linhas (dataset particionado)
+[2026-01-29T16:58:02.069+0000] {subprocess.py:93} INFO - 2026-01-29 16:58:02.068 | SUCCESS  | __main__:<module>:17 - == Transformação concluída com sucesso ==
+[2026-01-29T16:58:02.593+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-01-29T16:58:02.624+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-29T16:58:02.898+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_football_pipeline_real, task_id=transform_run, run_id=manual__2026-01-29T16:18:29.427060+00:00, execution_date=20260129T161829, start_date=20260129T161901, end_date=20260129T165802
+[2026-01-29T16:58:03.020+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-01-29T16:58:03.223+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-01-29T16:58:03.226+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

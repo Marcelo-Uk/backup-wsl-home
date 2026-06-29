@@ -1,0 +1,3 @@
+Qualquer script .sql ou .sh colocado em docker/postgres/init será executado
+automaticamente na primeira vez que o banco subir
+(podemos usar depois para criar schema)

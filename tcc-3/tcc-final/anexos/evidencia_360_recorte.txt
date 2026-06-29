@@ -1,0 +1,4 @@
+Recorte (Tabela 4.1):
+Total de partidas: 784
+Partidas com dados 360 (frames): 98
+Percentual com 360: 12.50%

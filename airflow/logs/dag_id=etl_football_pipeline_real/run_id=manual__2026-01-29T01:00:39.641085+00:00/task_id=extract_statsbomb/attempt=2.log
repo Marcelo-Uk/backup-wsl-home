@@ -1,0 +1,239 @@
+[2026-01-29T01:11:40.233+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-29T01:11:40.353+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T01:00:39.641085+00:00 [queued]>
+[2026-01-29T01:11:40.380+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T01:00:39.641085+00:00 [queued]>
+[2026-01-29T01:11:40.381+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2026-01-29T01:11:40.429+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): extract_statsbomb> on 2026-01-29 01:00:39.641085+00:00
+[2026-01-29T01:11:40.448+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_football_pipeline_real', 'extract_statsbomb', 'manual__2026-01-29T01:00:39.641085+00:00', '--job-id', '19', '--raw', '--subdir', 'DAGS_FOLDER/etl_football_pipeline_real.py', '--cfg-path', '/tmp/tmp7dnxfjz3']
+[2026-01-29T01:11:40.454+0000] {standard_task_runner.py:91} INFO - Job 19: Subtask extract_statsbomb
+[2026-01-29T01:11:40.456+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=284) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-01-29T01:11:40.457+0000] {standard_task_runner.py:64} INFO - Started process 285 to run task
+[2026-01-29T01:11:40.564+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T01:00:39.641085+00:00 [running]> on host adc59dd3b5b2
+[2026-01-29T01:11:40.734+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_football_pipeline_real' AIRFLOW_CTX_TASK_ID='extract_statsbomb' AIRFLOW_CTX_EXECUTION_DATE='2026-01-29T01:00:39.641085+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-29T01:00:39.641085+00:00'
+[2026-01-29T01:11:40.736+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-29T01:11:40.756+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-29T01:11:40.758+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        set -euo pipefail\n        cd /opt/etl/football-pipeline\n        set -a\n        source /opt/***/config/.env.football\n        set +a\n        python -u -m etl_pipeline.extract.extract_statsbomb\n        ']
+[2026-01-29T01:11:40.774+0000] {subprocess.py:86} INFO - Output:
+[2026-01-29T01:11:43.138+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:43.138 | INFO     | __main__:extract_competitions:31 - Baixando lista de competições...
+[2026-01-29T01:11:43.139+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:43.139+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:43.289+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:43.289 | INFO     | __main__:extract_matches:40 - Baixando partidas...
+[2026-01-29T01:11:43.426+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:43.426 | DEBUG    | __main__:extract_matches:51 - (9, 281) -> 34 partidas
+[2026-01-29T01:11:43.427+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:43.427+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:43.584+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:43.583 | DEBUG    | __main__:extract_matches:51 - (9, 27) -> 306 partidas
+[2026-01-29T01:11:43.584+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:43.585+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:43.738+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:43.737 | DEBUG    | __main__:extract_matches:51 - (1267, 107) -> 52 partidas
+[2026-01-29T01:11:43.739+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:43.740+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:21.608+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:21.608 | DEBUG    | __main__:extract_matches:51 - (16, 4) -> 1 partidas
+[2026-01-29T01:12:21.609+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:21.609+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:21.731+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:21.731 | DEBUG    | __main__:extract_matches:51 - (16, 1) -> 1 partidas
+[2026-01-29T01:12:21.732+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:21.732+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.093+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.092 | DEBUG    | __main__:extract_matches:51 - (16, 2) -> 1 partidas
+[2026-01-29T01:11:44.094+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.094+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.222+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.222 | DEBUG    | __main__:extract_matches:51 - (16, 27) -> 1 partidas
+[2026-01-29T01:11:44.223+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.223+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.351+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.350 | DEBUG    | __main__:extract_matches:51 - (16, 26) -> 1 partidas
+[2026-01-29T01:11:44.351+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.351+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.490+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.489 | DEBUG    | __main__:extract_matches:51 - (16, 25) -> 1 partidas
+[2026-01-29T01:11:44.490+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.491+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.630+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.629 | DEBUG    | __main__:extract_matches:51 - (16, 24) -> 1 partidas
+[2026-01-29T01:11:44.630+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.631+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.772+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.771 | DEBUG    | __main__:extract_matches:51 - (16, 23) -> 1 partidas
+[2026-01-29T01:11:44.772+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.773+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:44.887+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:44.887 | DEBUG    | __main__:extract_matches:51 - (16, 22) -> 1 partidas
+[2026-01-29T01:11:44.888+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:44.889+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.012+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.012 | DEBUG    | __main__:extract_matches:51 - (16, 21) -> 1 partidas
+[2026-01-29T01:11:45.012+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.013+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.140+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.140 | DEBUG    | __main__:extract_matches:51 - (16, 41) -> 1 partidas
+[2026-01-29T01:11:45.141+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.141+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.289+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.289 | DEBUG    | __main__:extract_matches:51 - (16, 39) -> 1 partidas
+[2026-01-29T01:11:45.290+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.290+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.432+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.431 | DEBUG    | __main__:extract_matches:51 - (16, 37) -> 1 partidas
+[2026-01-29T01:11:45.433+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.434+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.568+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.567 | DEBUG    | __main__:extract_matches:51 - (16, 44) -> 1 partidas
+[2026-01-29T01:11:45.568+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.569+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.692+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.691 | DEBUG    | __main__:extract_matches:51 - (16, 76) -> 1 partidas
+[2026-01-29T01:11:45.693+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.693+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.822+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.819 | DEBUG    | __main__:extract_matches:51 - (16, 277) -> 1 partidas
+[2026-01-29T01:11:45.823+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.824+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:45.969+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:45.969 | DEBUG    | __main__:extract_matches:51 - (16, 71) -> 1 partidas
+[2026-01-29T01:11:45.970+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:45.971+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:46.102+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:46.101 | DEBUG    | __main__:extract_matches:51 - (16, 276) -> 1 partidas
+[2026-01-29T01:11:46.103+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:46.103+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:46.263+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:46.262 | DEBUG    | __main__:extract_matches:51 - (223, 282) -> 32 partidas
+[2026-01-29T01:11:46.264+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:46.265+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:46.498+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:46.497 | DEBUG    | __main__:extract_matches:51 - (87, 84) -> 1 partidas
+[2026-01-29T01:11:46.499+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:46.500+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:46.821+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:46.821 | DEBUG    | __main__:extract_matches:51 - (87, 268) -> 1 partidas
+[2026-01-29T01:11:46.822+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:46.822+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:47.114+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:47.113 | DEBUG    | __main__:extract_matches:51 - (87, 279) -> 1 partidas
+[2026-01-29T01:11:47.114+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:47.115+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:47.426+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:47.425 | DEBUG    | __main__:extract_matches:51 - (37, 90) -> 131 partidas
+[2026-01-29T01:11:47.426+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:47.426+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:47.721+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:47.720 | DEBUG    | __main__:extract_matches:51 - (37, 42) -> 87 partidas
+[2026-01-29T01:11:47.722+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:47.722+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:48.025+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:48.024 | DEBUG    | __main__:extract_matches:51 - (37, 4) -> 108 partidas
+[2026-01-29T01:11:48.025+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:48.026+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:48.294+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:48.294 | DEBUG    | __main__:extract_matches:51 - (1470, 274) -> 1 partidas
+[2026-01-29T01:11:48.295+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:48.295+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:48.572+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:48.572 | DEBUG    | __main__:extract_matches:51 - (43, 106) -> 64 partidas
+[2026-01-29T01:11:48.572+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:48.573+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:26.617+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:26.617 | DEBUG    | __main__:extract_matches:51 - (43, 3) -> 64 partidas
+[2026-01-29T01:12:26.618+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:26.619+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:49.161+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:49.161 | DEBUG    | __main__:extract_matches:51 - (43, 55) -> 1 partidas
+[2026-01-29T01:11:49.162+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:49.162+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:49.483+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:49.483 | DEBUG    | __main__:extract_matches:51 - (43, 54) -> 3 partidas
+[2026-01-29T01:11:49.484+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:49.484+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:49.796+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:49.795 | DEBUG    | __main__:extract_matches:51 - (43, 51) -> 6 partidas
+[2026-01-29T01:11:49.797+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:49.797+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:50.089+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:50.089 | DEBUG    | __main__:extract_matches:51 - (43, 272) -> 6 partidas
+[2026-01-29T01:11:50.090+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:50.091+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:50.382+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:50.381 | DEBUG    | __main__:extract_matches:51 - (43, 270) -> 1 partidas
+[2026-01-29T01:11:50.382+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:50.383+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:50.669+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:50.668 | DEBUG    | __main__:extract_matches:51 - (43, 269) -> 2 partidas
+[2026-01-29T01:11:50.669+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:50.669+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:50.993+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:50.993 | DEBUG    | __main__:extract_matches:51 - (1238, 108) -> 115 partidas
+[2026-01-29T01:11:50.994+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:50.995+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:51.296+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:51.296 | DEBUG    | __main__:extract_matches:51 - (11, 90) -> 35 partidas
+[2026-01-29T01:11:51.297+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:51.297+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:51.571+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:51.571 | DEBUG    | __main__:extract_matches:51 - (11, 42) -> 33 partidas
+[2026-01-29T01:11:51.572+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:51.572+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:51.869+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:51.869 | DEBUG    | __main__:extract_matches:51 - (11, 4) -> 34 partidas
+[2026-01-29T01:11:51.870+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:51.870+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:52.155+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:52.155 | DEBUG    | __main__:extract_matches:51 - (11, 1) -> 36 partidas
+[2026-01-29T01:11:52.156+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:52.157+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:52.445+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:52.445 | DEBUG    | __main__:extract_matches:51 - (11, 2) -> 34 partidas
+[2026-01-29T01:11:52.446+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:52.446+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:52.863+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:52.863 | DEBUG    | __main__:extract_matches:51 - (11, 27) -> 380 partidas
+[2026-01-29T01:11:52.864+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:52.865+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:53.156+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:53.155 | DEBUG    | __main__:extract_matches:51 - (11, 26) -> 38 partidas
+[2026-01-29T01:11:53.156+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:53.157+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:53.455+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:53.454 | DEBUG    | __main__:extract_matches:51 - (11, 25) -> 31 partidas
+[2026-01-29T01:11:53.455+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:53.456+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:53.733+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:53.733 | DEBUG    | __main__:extract_matches:51 - (11, 24) -> 32 partidas
+[2026-01-29T01:11:53.734+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:53.734+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:54.056+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:54.055 | DEBUG    | __main__:extract_matches:51 - (11, 23) -> 37 partidas
+[2026-01-29T01:11:54.057+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:54.057+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:54.334+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:54.333 | DEBUG    | __main__:extract_matches:51 - (11, 22) -> 33 partidas
+[2026-01-29T01:11:54.334+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:54.335+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:54.618+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:54.618 | DEBUG    | __main__:extract_matches:51 - (11, 21) -> 35 partidas
+[2026-01-29T01:11:54.619+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:54.620+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:54.944+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:54.944 | DEBUG    | __main__:extract_matches:51 - (11, 41) -> 31 partidas
+[2026-01-29T01:11:54.945+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:54.945+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:55.236+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:55.236 | DEBUG    | __main__:extract_matches:51 - (11, 40) -> 28 partidas
+[2026-01-29T01:11:55.237+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:55.238+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:55.496+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:55.495 | DEBUG    | __main__:extract_matches:51 - (11, 39) -> 26 partidas
+[2026-01-29T01:11:55.496+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:55.496+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:55.769+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:55.769 | DEBUG    | __main__:extract_matches:51 - (11, 38) -> 17 partidas
+[2026-01-29T01:11:55.770+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:55.770+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:56.035+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:56.035 | DEBUG    | __main__:extract_matches:51 - (11, 37) -> 7 partidas
+[2026-01-29T01:11:56.036+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:56.036+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:56.297+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:56.297 | DEBUG    | __main__:extract_matches:51 - (11, 278) -> 1 partidas
+[2026-01-29T01:11:56.298+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:56.298+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:56.600+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:56.600 | DEBUG    | __main__:extract_matches:51 - (81, 48) -> 1 partidas
+[2026-01-29T01:11:56.601+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:56.601+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:56.895+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:56.895 | DEBUG    | __main__:extract_matches:51 - (81, 275) -> 1 partidas
+[2026-01-29T01:11:56.895+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:56.896+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:57.182+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:57.182 | DEBUG    | __main__:extract_matches:51 - (7, 235) -> 32 partidas
+[2026-01-29T01:11:57.183+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:57.183+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:57.460+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:57.459 | DEBUG    | __main__:extract_matches:51 - (7, 108) -> 26 partidas
+[2026-01-29T01:11:57.460+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:57.460+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:57.804+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:57.804 | DEBUG    | __main__:extract_matches:51 - (7, 27) -> 377 partidas
+[2026-01-29T01:11:57.805+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:57.805+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:58.122+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:58.121 | DEBUG    | __main__:extract_matches:51 - (44, 107) -> 6 partidas
+[2026-01-29T01:11:58.122+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:58.123+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:58.418+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:58.417 | DEBUG    | __main__:extract_matches:51 - (116, 68) -> 1 partidas
+[2026-01-29T01:11:58.418+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:58.419+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:58.726+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:58.726 | DEBUG    | __main__:extract_matches:51 - (49, 3) -> 36 partidas
+[2026-01-29T01:11:58.727+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:58.727+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:36.811+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:36.810 | DEBUG    | __main__:extract_matches:51 - (2, 27) -> 380 partidas
+[2026-01-29T01:12:36.811+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:36.812+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:59.352+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:59.351 | DEBUG    | __main__:extract_matches:51 - (2, 44) -> 38 partidas
+[2026-01-29T01:11:59.352+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:59.352+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:11:59.719+0000] {subprocess.py:93} INFO - 2026-01-29 01:11:59.719 | DEBUG    | __main__:extract_matches:51 - (12, 27) -> 380 partidas
+[2026-01-29T01:11:59.720+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:11:59.720+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:00.025+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:00.024 | DEBUG    | __main__:extract_matches:51 - (12, 86) -> 1 partidas
+[2026-01-29T01:12:00.025+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:00.026+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:00.344+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:00.344 | DEBUG    | __main__:extract_matches:51 - (55, 282) -> 51 partidas
+[2026-01-29T01:12:00.345+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:00.346+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:00.650+0000] {subprocess.py:93} INFO - 2026-01-29 01:12:00.649 | DEBUG    | __main__:extract_matches:51 - (55, 43) -> 51 partidas
+[2026-01-29T01:12:00.650+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.12/site-packages/statsbombpy/api_client.py:21: NoAuthWarning: credentials were not supplied. open data access only
+[2026-01-29T01:12:00.650+0000] {subprocess.py:93} INFO -   warnings.warn(
+[2026-01-29T01:12:00.727+0000] {local_task_job_runner.py:313} WARNING - State of this instance has been externally set to failed. Terminating instance.
+[2026-01-29T01:12:00.728+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-01-29T01:12:00.731+0000] {process_utils.py:132} INFO - Sending 15 to group 285. PIDs of all processes in the group: [286, 287, 285]
+[2026-01-29T01:12:00.732+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 285
+[2026-01-29T01:12:00.733+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-01-29T01:12:00.734+0000] {subprocess.py:104} INFO - Sending SIGTERM signal to process group
+[2026-01-29T01:12:00.735+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-29T01:12:00.748+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=287, status='terminated', started='01:11:39') (287) terminated with exit code None
+[2026-01-29T01:12:00.801+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=285, status='terminated', exitcode=0, started='01:11:39') (285) terminated with exit code 0
+[2026-01-29T01:12:00.802+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=286, status='terminated', started='01:11:39') (286) terminated with exit code None

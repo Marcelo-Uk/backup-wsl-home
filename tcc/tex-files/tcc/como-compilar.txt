@@ -1,0 +1,6 @@
+Para fazer a build do PDF, devemos:
+
+1. Entrar no WSL do Windows
+2. Navegar até a pasta raíz: ~/tcc/tex-files/tcc/
+3. Executar o comando: latexmk -pdf main-final-tcc.tex
+4. O PDF será criado dentro da pasta: ~/tcc/tex-files/tcc/build

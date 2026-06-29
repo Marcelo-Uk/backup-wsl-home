@@ -1,0 +1,29 @@
+\babel@toc {brazil}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1}{\ignorespaces Diagrama do \textit {pipeline} ETL para dados táticos de futebol}}{29}{figure.89}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2}{\ignorespaces Estrutura da camada \texttt {data/raw} após a etapa de extração.}}{38}{figure.131}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Arquivos Parquet gerados na camada \texttt {stage} (dimensões, fatos e datasets derivados).}}{39}{figure.135}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Diagrama do modelo dimensional implementado.}}{41}{figure.146}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Visualização em grafo da DAG \texttt {etl\_football\_pipeline\_real} no Apache Airflow.}}{43}{figure.151}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Execução do \textit {pipeline} no Airflow, com tarefas concluídas com sucesso.}}{44}{figure.152}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Logs da tarefa \texttt {validate\_dw\_objective}: contagens e checagens básicas pós-carga.}}{45}{figure.157}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Ambiente em contêineres utilizado para o \textit {pipeline} (PostgreSQL e serviços auxiliares).}}{46}{figure.165}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Evidência da carga no PostgreSQL e das contagens obtidas após o carregamento.}}{47}{figure.166}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10}{\ignorespaces Evidência das validações da \texttt {fact\_player\_event}: nulos, órfãos e duplicidade do grão.}}{51}{figure.182}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Evidência de tempo de execução do ETL (extração/transformação/carga).}}{53}{figure.190}%
+\contentsline {figure}{\numberline {12}{\ignorespaces \texttt {EXPLAIN ANALYZE} de consulta agregada sobre \texttt {fact\_match}.}}{54}{figure.193}%
+\contentsline {figure}{\numberline {13}{\ignorespaces \texttt {EXPLAIN ANALYZE} de consulta sobre \texttt {fact\_player\_event} com junções às dimensões.}}{55}{figure.194}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Cenário A: partidas por competição (Top 10).}}{56}{figure.197}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Cenário B: partidas por competição e temporada.}}{57}{figure.199}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Cenário C: ranking de jogadores por volume de eventos (ex.: passes) usando \texttt {fact\_player\_event}.}}{58}{figure.201}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Dashboard no Metabase conectado ao PostgreSQL (schema \texttt {football}).}}{59}{figure.210}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {18}{\ignorespaces Trecho dos termos de uso do repositório StatsBomb Open Data}}{67}{figure.228}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Evidência do commit utilizado no projeto por meio dos comandos \texttt {git rev-parse HEAD} e \texttt {git log -1}}}{68}{figure.230}%
+\contentsfinish 

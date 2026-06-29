@@ -1,0 +1,132 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{1.45.2.1 }
+
+\bibitem[{Apache Software Foundation} 2024]{apache_airflow}
+\abntrefinfo{{Apache Software Foundation}}{{Apache Software Foundation}}{2024a}
+{{Apache Software Foundation}. \textbf{Apache Airflow Documentation}. 2024.
+Dispon{\'\i}vel em: \url{https://airflow.apache.org/docs/}. Acesso em: 02 fev
+  2026.}
+
+
+\bibitem[{Apache Software Foundation} 2024]{parquet_format}
+\abntrefinfo{{Apache Software Foundation}}{{Apache Software Foundation}}{2024b}
+{\underline{\ \ \ \ \ \ \ \ }. \textbf{Apache Parquet}. 2024.
+Dispon{\'\i}vel em: \url{https://parquet.apache.org/}. Acesso em: 02 fev 2026.}
+
+
+\bibitem[Campos 2024]{campos2024}
+\abntrefinfo{Campos}{Campos}{2024}
+{CAMPOS, R.
+\textbf{Análise de Dados do Brasileirão com Power BI}.
+Dissertação (Mestrado) --- Instituto de Tecnologia, 2024.}
+
+
+\bibitem[Carneiro 2024]{carneiro2024}
+\abntrefinfo{Carneiro}{Carneiro}{2024}
+{CARNEIRO, Cassio. \textbf{Engenharia de Dados: Fundamentos e Práticas}. 2024.
+Material didático ou artigo técnico.}
+
+
+\bibitem[{ECMA International} 2017]{json_standard}
+\abntrefinfo{{ECMA International}}{{ECMA International}}{2017}
+{{ECMA International}. \textbf{The JSON Data Interchange Syntax}. 2017.
+Standard ECMA-404.
+Dispon{\'\i}vel em: \url{https://www.json.org/json-en.html}.}
+
+
+\bibitem[Fahmy 2024]{fahmy}
+\abntrefinfo{Fahmy}{Fahmy}{2024}
+{FAHMY, Ahmed. \textbf{Arsenal FC Data Pipeline}. 2024.
+Project Repository or Case Study.
+Dispon{\'\i}vel em: \url{https://github.com/ahmedfahmy/arsenal-pipeline}.}
+
+
+\bibitem[Gudmundsson e Horton 2017]{gudmundsson2017}
+\abntrefinfo{Gudmundsson e Horton}{Gudmundsson; Horton}{2017}
+{GUDMUNDSSON, J.; HORTON, M. Spatio-temporal analysis of team sports – a
+  survey.
+\textbf{IEEE Transactions on Knowledge and Data Engineering}, v.~29, n.~4, p.
+  625--641, 2017.}
+
+
+\bibitem[Gujje 2025]{gujje2025}
+\abntrefinfo{Gujje}{Gujje}{2025}
+{GUJJE, Sandeep. \textbf{Football Insights 360}. 2025.
+Cloud Data Pipeline Project.
+Dispon{\'\i}vel em:
+  \url{https://medium.com/@sandeepgujje/football-insights-360}.}
+
+
+\bibitem[Inmon 2005]{inmon2005}
+\abntrefinfo{Inmon}{Inmon}{2005}
+{INMON, W.~H. \textbf{Building the Data Warehouse}. [S.l.]: John Wiley \& Sons,
+  2005.}
+
+
+\bibitem[Kimball e Ross 2013]{kimball2013}
+\abntrefinfo{Kimball e Ross}{Kimball; Ross}{2013}
+{KIMBALL, Ralph; ROSS, Margy. \textbf{The Data Warehouse Toolkit: The
+  Definitive Guide to Dimensional Modeling}. 3rd. ed. [S.l.]: Wiley, 2013.}
+
+
+\bibitem[Melo, Silva e Oliveira 2018]{melo2018}
+\abntrefinfo{Melo, Silva e Oliveira}{Melo; Silva; Oliveira}{2018}
+{MELO, A.~S.; SILVA, F.~R.; OLIVEIRA, P. A data pipeline framework for sports
+  analytics.
+\textbf{International Journal of Sports Science}, v.~8, n.~2, p. 112--127,
+  2018.}
+
+
+\bibitem[Mortari 2022]{mortari2022}
+\abntrefinfo{Mortari}{Mortari}{2022}
+{MORTARI, L.
+\textbf{Coleta e Visualização de Dados de Futebol via Web Scraping}.
+Dissertação (Mestrado) --- Universidade Federal, 2022.}
+
+
+\bibitem[Rein e Memmert 2016]{rein2016}
+\abntrefinfo{Rein e Memmert}{Rein; Memmert}{2016}
+{REIN, R.; MEMMERT, D. Big data and tactical analysis in elite soccer: future
+  challenges and opportunities for sports science.
+\textbf{SpringerPlus}, v.~5, n.~1, p. 1--13, 2016.}
+
+
+\bibitem[Reis e Housley 2022]{reis_housley}
+\abntrefinfo{Reis e Housley}{Reis; Housley}{2022}
+{REIS, Joe; HOUSLEY, Matt. \textbf{Fundamentals of Data Engineering}. [S.l.]:
+  O'Reilly Media, 2022.}
+
+
+\bibitem[Souza 2025]{souza2025}
+\abntrefinfo{Souza}{Souza}{2025}
+{SOUZA, J.~P.
+\textbf{Comparativo entre abordagens ETL e ELT em dados de futebol}.
+Dissertação (Mestrado) --- Universidade de Tecnologia, 2025.}
+
+
+\bibitem[StatsBomb Open Data 2019]{statsbomb}
+\abntrefinfo{StatsBomb\ldots}{StatsBomb\ldots}{2019}
+{STATSBOMB Open Data. 2019.
+\url{https://github.com/statsbomb/open-data}.
+Acesso em: 10/02/2025.}
+
+
+\bibitem[{The PostgreSQL Global Development Group} 2024]{postgresql}
+\abntrefinfo{{The PostgreSQL Global Development Group}}{{The PostgreSQL Global
+  Development Group}}{2024}
+{{The PostgreSQL Global Development Group}. \textbf{PostgreSQL: The World's
+  Most Advanced Open Source Relational Database}. 2024.
+Dispon{\'\i}vel em: \url{https://www.postgresql.org/}. Acesso em: 02 fev 2026.}
+
+
+\bibitem[Wieringa 2014]{wieringa2014}
+\abntrefinfo{Wieringa}{Wieringa}{2014}
+{WIERINGA, Roel~J. \textbf{Design Science Methodology for Information Systems
+  and Software Engineering}. Berlin, Heidelberg: Springer, 2014.}
+
+
+\end{thebibliography}

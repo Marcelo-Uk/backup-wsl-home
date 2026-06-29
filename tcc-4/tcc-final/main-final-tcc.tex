@@ -1,0 +1,1770 @@
+\immediate\write18{makeindex -s nomencl.ist -o "\jobname.nls" "\jobname.nlo"}
+
+\documentclass[tcc]{formatacao/classe-ifg}
+\hyphenation{pipe-line e-stru-tu-ra-dos da-ta-s ta-tí-ca fo-te-bol ETL in-te-gra-ção}
+
+% O template já carrega abntcite.
+% \usepackage{formatacao/abntcite} 
+
+\usepackage{graphicx}
+% hyperref já é carregado pela classe; evitar conflito de opções
+% \usepackage[backref=false]{hyperref}
+\usepackage{float}
+\usepackage{placeins}
+
+\begin{document}
+
+% ----------------------- Dados do Projeto -----------------------
+\autor{Marcelo Ribeiro Andrade}
+\titulo{Desenvolvimento de um Pipeline ETL para Estruturação de Dados Táticos no Futebol}
+\subtitulo{}
+\tipocurso{Bacharelado}
+\curso{Bacharelado em Sistemas de Informação}
+\campus{Goiânia}
+\dia{02}
+\mes{02}
+\ano{2026}
+\orientador{Otávio Calaça Xavier}
+\unidade{Departamento de Computação - IFG / Câmpus Goiânia}
+
+\programa{Programa de Pós-Graduação \textit{Stricto Sensu} em Tecnologia, Gestão e Sustentabilidade}
+\concentracao{Tecnologia da Informação e Análise de Dados}
+\linha{Engenharia de Dados Aplicada}
+
+\capa
+%\termo
+\rosto
+%\ficha
+%\aprovacao
+%\cdedicatoria
+\cagradecimentos
+%\cepigrafe
+\cresumo
+\cabstract
+
+\tabelas[fig,tab]
+
+\chapter*{Lista de Siglas e Abreviações}
+\addcontentsline{toc}{chapter}{Lista de Siglas e Abreviações}
+\label{sec:siglas}
+
+\begin{itemize}
+  \item BI -- Business Intelligence
+  \item CSV -- Comma-Separated Values
+  \item DW -- Data Warehouse
+  \item ELT -- Extract, Load, Transform
+  \item ETL -- Extract, Transform, Load
+  \item FIFA -- Fédération Internationale de Football Association
+  \item NWSL -- National Women's Soccer League
+  \item OLAP -- Online Analytical Processing
+  \item OLTP -- Online Transaction Processing
+  \item TCC -- Trabalho de Conclusão de Curso
+  \item UEFA -- Union of European Football Associations
+  \item WSL -- Windows Subsystem for Linux
+\end{itemize}
+
+
+% ============================================================
+% CAPÍTULO 1 #################################################
+% ============================================================
+
+\chapter{Introdução}
+\label{chap:introducao}
+
+\lstdefinestyle{sqlwrap}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1
+    {í}{{\'i}}1
+    {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+    {ú}{{\'u}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1
+    {É}{{\'E}}1 {Ê}{{\^E}}1
+    {Í}{{\'I}}1
+    {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+    {Ú}{{\'U}}1
+    {ç}{{\c c}}1 {Ç}{{\c C}}1
+}
+
+O futebol profissional tem se tornado cada vez mais orientado por dados. A coleta e a disponibilização de informações sobre eventos de jogo (passes, finalizações, ações defensivas), bem como sobre o contexto dessas ações, ampliaram as possibilidades de análises táticas e aplicações no domínio do \textit{football analytics}. Nesse cenário, plataformas especializadas como StatsBomb, Wyscout e Opta Sports fornecem bases de dados estruturadas sobre partidas profissionais, contribuindo para o desenvolvimento de estudos acadêmicos e soluções aplicadas.
+
+Entretanto, disponibilidade de dados não é sinônimo de utilidade analítica imediata. Em muitos casos, os dados de eventos são distribuídos em formatos hierárquicos (por exemplo, JSON ou XML), que refletem estruturas de coleta e representação, e não necessariamente estruturas adequadas à consulta analítica. Essa desconexão entre o formato de origem e as necessidades de exploração é um gargalo recorrente: profissionais e pesquisadores que desejam analisar padrões táticos precisam preparar, normalizar, validar e estruturar esses dados em modelos consultáveis. Trata-se, com frequência, de um processo manual, sujeito a inconsistências e difícil de reproduzir de forma controlada, especialmente quando o objetivo envolve comparações entre jogos, temporadas ou competições.
+
+Nesse contexto, a Engenharia de Dados oferece práticas, padrões e tecnologias, como \textit{pipelines} ETL, modelagem dimensional e orquestração automatizada, para transformar dados brutos em ativos analíticos mais consistentes e reprodutíveis. A aplicação sistemática dessas práticas ao domínio do futebol é relevante tanto em ambientes acadêmicos quanto em ambientes aplicados, pois tende a reduzir retrabalho de preparação, aumentar a rastreabilidade entre camadas de dados e favorecer análises recorrentes com critérios mais estáveis.
+
+Para viabilizar a realização do estudo em contexto acadêmico e com reprodutibilidade, este trabalho adota um conjunto de dados público de eventos táticos. A escolha do dataset é orientada por critérios de acessibilidade, documentação, adequação ao objetivo de estruturação e possibilidade de replicação do recorte utilizado. Entre alternativas do domínio, utiliza-se o \textit{StatsBomb Open Data}, por ser uma base aberta e amplamente utilizada em estudos e experimentos acadêmicos, permitindo que os procedimentos aqui descritos possam ser reproduzidos. A familiaridade prévia do autor com o formato dessa base, adquirida em experiências anteriores, contribui para reduzir riscos de implementação, sem determinar o problema investigado.
+
+\section{Problema de pesquisa}
+\label{sec:problema}
+
+Apesar da ampla disponibilidade de dados de eventos de partidas de futebol, esses dados são frequentemente distribuídos em formatos hierárquicos e de difícil exploração analítica direta, o que dificulta consultas consistentes, reprodutíveis e comparáveis em cenários de análise tática. Em contextos acadêmicos e aplicados, é comum que o esforço de preparação e estruturação do dado consuma uma parcela significativa do trabalho, reduzindo o tempo disponível para exploração analítica e aumentando a chance de divergências metodológicas entre análises semelhantes.
+
+Diante disso, este trabalho investiga o seguinte problema: como estruturar, de forma sistemática e reprodutível, um conjunto de dados de eventos táticos do futebol em um modelo analítico consultável, preservando a integridade das informações e viabilizando consultas representativas do domínio, com execução automatizada por um \textit{pipeline} de dados?
+
+\section{Objetivo geral}
+\label{sec:obj_geral}
+
+Desenvolver um \textit{pipeline} de dados para extrair, transformar e carregar dados de eventos de partidas de futebol, estruturando-os em um modelo dimensional em banco de dados relacional, de modo a permitir consultas analíticas representativas do domínio tático e demonstrar sua aplicabilidade por meio de consultas e de um painel analítico utilizado como evidência.
+
+\section{Objetivos específicos}
+\label{sec:obj_especificos}
+
+Como objetivos específicos, pretende-se:
+\begin{enumerate}
+    \item caracterizar a fonte de dados adotada e definir o recorte de partidas e competições utilizado no estudo;
+    \item implementar a obtenção dos dados e o armazenamento inicial em uma camada \textit{raw}, preservando os registros originais;
+    \item executar transformações para padronização, consistência e preparação dos dados em uma camada intermediária, garantindo rastreabilidade entre camadas;
+    \item projetar e implementar um modelo dimensional, definindo o grão das tabelas fato e as dimensões associadas;
+    \item construir e carregar tabelas analíticas no banco de dados, assegurando integridade e coerência entre chaves e atributos;
+    \item orquestrar o \textit{pipeline} com execução automatizada, registrando logs e evidências do processamento;
+    \item validar o conjunto de dados estruturado por meio de verificações de consistência, contagens e consultas representativas;
+    \item demonstrar a utilidade prática do repositório analítico por meio de consultas e de um painel analítico simples, utilizado como evidência de exploração dos dados estruturados, sem ampliar o escopo para um projeto completo de \textit{Business Intelligence}.
+\end{enumerate}
+
+\section{Hipótese}
+\label{sec:hipotese}
+
+A hipótese deste trabalho é que a estruturação dos dados de eventos em um modelo dimensional, construída a partir de um \textit{pipeline} automatizado, tende a reduzir o esforço de preparação para análises recorrentes e a aumentar a consistência e a reprodutibilidade das consultas, permitindo que análises táticas comuns sejam executadas de forma mais direta e controlada quando comparadas ao uso do formato bruto hierárquico.
+
+\section{Delimitação do escopo}
+\label{sec:escopo}
+
+O escopo deste trabalho concentra-se na construção de um \textit{pipeline} de engenharia de dados e na estruturação dos dados em um modelo dimensional para consultas analíticas. A implementação contempla obtenção/extração, transformação, carga e orquestração do fluxo, além de validações e consultas demonstrativas.
+
+Não faz parte do escopo a construção de modelos preditivos, técnicas avançadas de aprendizado de máquina, avaliação de desempenho esportivo em termos de inferência causal, nem a implementação de um sistema completo de \textit{Business Intelligence} com requisitos de governança, autenticação, múltiplos perfis de usuário e monitoramento operacional contínuo. O painel analítico apresentado é utilizado apenas como evidência prática de exploração do repositório gerado, apoiando a validação dos resultados obtidos.
+
+\section{Organização do trabalho}
+\label{sec:organizacao}
+
+Este trabalho está organizado da seguinte forma. O Capítulo~\ref{chap:introducao} apresenta a contextualização, o problema, os objetivos, a hipótese e o recorte adotado. O Capítulo~\ref{chap:fundamentacao} discute os fundamentos necessários, incluindo conceitos de \textit{pipelines} de dados, ETL/ELT, modelagem dimensional e orquestração. O Capítulo~\ref{chap:relacionados} reúne trabalhos relacionados e posiciona este estudo em relação a abordagens existentes. No Capítulo~\ref{chap:metodologia} é descrita a metodologia, a fonte de dados e os procedimentos de validação. O Capítulo~\ref{chap:desenvolvimento} detalha o desenvolvimento do \textit{pipeline}, as camadas de dados, a modelagem e a carga no banco analítico. O Capítulo~\ref{chap:resultados} apresenta as validações, consultas representativas, resultados e o painel analítico como evidência de aplicabilidade. Por fim, o Capítulo~\ref{chap:conclusao} discute as conclusões, contribuições e possibilidades de trabalhos futuros.
+
+
+% ============================================================
+% CAPÍTULO 2 #################################################
+% ============================================================
+
+\chapter{Fundamentação Teórica}
+\label{chap:fundamentacao}
+
+Este capítulo apresenta os conceitos e fundamentos teóricos que embasam este trabalho, abrangendo desde princípios de Engenharia de Dados e integração de dados até modelagem dimensional, especificidades \textit{data-driven} do domínio do futebol e escolhas de armazenamento e orquestração. O objetivo é estabelecer o vocabulário e as bases necessárias para compreender as decisões metodológicas e de implementação descritas nos capítulos seguintes.
+
+% --- Seção 2.1 ---
+\section{Engenharia de Dados e \textit{Pipelines}}
+\label{sec:engenharia_dados}
+
+A Engenharia de Dados é a disciplina responsável por projetar, construir e manter sistemas que permitem a coleta, armazenamento, transformação e disponibilização de dados para consumo analítico. Segundo \citeonline{reis_housley}, o ciclo de vida da engenharia de dados envolve a movimentação e transformação de dados desde suas fontes geradoras até os consumidores finais (analistas, cientistas de dados e ferramentas de \textit{Business Intelligence}).
+
+Um dos componentes centrais dessa disciplina é o \textit{pipeline} de dados, definido como um conjunto de processos automatizados que move dados entre sistemas, incorporando tratamento de falhas, rastreabilidade e controle de qualidade. \textit{Pipelines} robustos são essenciais para transformar dados brutos e semiestruturados em ativos analíticos confiáveis \cite{carneiro2024}, reduzindo retrabalho e aumentando a reprodutibilidade dos resultados ao longo do tempo. Em termos práticos, tais \textit{pipelines} costumam organizar o fluxo em camadas lógicas (por exemplo, preservação do bruto, camadas intermediárias e camada analítica), de modo que seja possível auditar o caminho do dado e reprocessar etapas sem comprometer a fidelidade à fonte.
+
+% --- Seção 2.2 ---
+\section{Processos ETL e ELT}
+\label{sec:etl_elt}
+
+O processo tradicional de integração de dados é conhecido como ETL (\textit{Extract, Transform, Load}). Conforme \citeonline{kimball2013}, suas etapas consistem em:
+
+\begin{itemize}
+    \item \textbf{Extração (\textit{Extract}):} Coleta de dados a partir de fontes heterogêneas, como APIs, bancos transacionais e arquivos.
+    \item \textbf{Transformação (\textit{Transform}):} Limpeza, padronização, enriquecimento e aplicação de regras, visando consistência e qualidade antes do armazenamento final.
+    \item \textbf{Carga (\textit{Load}):} Inserção dos dados processados no destino final, tipicamente um \textit{Data Warehouse} ou \textit{Data Mart}.
+\end{itemize}
+
+Com a popularização de ambientes em nuvem e camadas de armazenamento de baixo custo, difundiu-se também a abordagem ELT (\textit{Extract, Load, Transform}), na qual os dados brutos são carregados primeiro e as transformações são executadas posteriormente no ambiente de destino \cite{reis_housley}. Neste trabalho, adota-se predominantemente a abordagem ETL para garantir que apenas dados estruturados e validados cheguem à camada analítica relacional, preservando a rastreabilidade e reduzindo ambiguidade no consumo por ferramentas de visualização. Em paralelo, mantém-se a preservação do bruto e uma representação intermediária otimizada, de forma a equilibrar fidelidade à fonte, reprocessamento e eficiência.
+
+% --- Seção 2.3 ---
+\section{Data Warehousing e Modelagem Dimensional}
+\label{sec:dw_dimensional}
+
+O conceito de \textit{Data Warehousing} refere-se à consolidação de dados provenientes de múltiplas fontes em um repositório orientado a análise, historização e suporte à tomada de decisão. Dois paradigmas são amplamente discutidos: a abordagem de Bill Inmon (top-down, com normalização) e a de Ralph Kimball (bottom-up, com foco em modelagem dimensional) \cite{inmon2005}.
+
+Neste trabalho, adota-se a metodologia de \citeonline{kimball2013}, baseada em \textbf{Modelagem Dimensional}, na qual os dados são organizados em:
+\begin{itemize}
+    \item \textbf{Tabelas Fato:} Armazenam métricas e chaves para dimensões, representando medições em um determinado nível de detalhe (grão). Exemplos incluem fatos por partida, por jogador ou por tipo de ação.
+    \item \textbf{Tabelas Dimensão:} Armazenam atributos descritivos que fornecem contexto às métricas (por exemplo: competição, temporada, time, jogador e data).
+\end{itemize}
+
+A definição do \textbf{grão} é um passo crítico, pois determina o nível de detalhe com que as análises podem ser realizadas e influencia diretamente volume de dados, desempenho de consultas e capacidade de agregação \cite{kimball2013}.
+
+\subsection{Esquema estrela e \textit{snowflake}}
+\label{subsec:estrela_snowflake}
+
+A modelagem dimensional é comumente implementada como \textit{Star Schema} (esquema estrela), no qual uma tabela fato central se relaciona diretamente com múltiplas dimensões, favorecendo consultas analíticas com junções simples e interpretação mais intuitiva \cite{kimball2013}. Em contraste, no \textit{Snowflake Schema} (esquema floco de neve) parte das dimensões é normalizada em subdimensões, reduzindo redundância, porém aumentando a quantidade de junções e a complexidade de consulta.
+
+Neste trabalho, adota-se um \textbf{esquema estrela} por priorizar legibilidade e simplicidade de consumo por SQL e ferramentas analíticas, além de alinhar-se ao objetivo de demonstrar consultas táticas representativas com junções diretas entre fatos e dimensões. Quando necessário, a redução de redundância é tratada durante a etapa de transformação (padronização e deduplicação), em vez de normalização extensiva na camada de consumo.
+
+\subsection{Agregações, grão e tipos de tabelas fato}
+\label{subsec:agregacoes_grao}
+
+Do ponto de vista teórico, a agregação consiste em resumir observações em um nível de detalhe superior, por meio de operações como contagem, soma, média e outras funções, sempre respeitando o grão definido \cite{kimball2013}. Em projetos de \textit{Data Warehouse}, é comum coexistirem fatos de diferentes naturezas: fatos transacionais (registram ocorrências detalhadas), fatos de \textit{snapshot} (registram o estado em períodos) e fatos agregados (resumos construídos a partir de dados mais granulares).
+
+No contexto deste trabalho, a construção das dimensões envolve, em termos conceituais, a \textbf{padronização} de atributos e \textbf{deduplicação} de entidades (por exemplo, jogador, time, competição), gerando tabelas descritivas estáveis para junção. Já a construção das tabelas fato depende do grão definido: pode representar a partida como unidade (fato por jogo) e também resumos por jogador e tipo de evento (fato agregada), nos quais eventos brutos são agrupados conforme chaves e métricas são derivadas por contagem. Esses conceitos fundamentam as escolhas de modelagem e as transformações descritas nos capítulos de metodologia e desenvolvimento.
+
+% --- Seção 2.4 ---
+\section{Dados no Futebol: Eventos, \textit{Tracking} e 360}
+\label{sec:dados_futebol}
+
+A evolução da análise de dados no futebol levou à consolidação de diferentes categorias de dados, com níveis variados de granularidade e complexidade de processamento. De forma geral, destacam-se três tipos \cite{gudmundsson2017}:
+
+\begin{itemize}
+    \item \textbf{\textit{Event Data} (Dados de Eventos):} Registra ações discretas relacionadas ao jogo (passes, finalizações, desarmes, faltas) com informações como coordenadas espaciais (x,y) e carimbo temporal. É amplamente utilizado por permitir análises históricas e comparações entre temporadas e competições.
+    \item \textbf{\textit{Tracking Data} (Dados de Rastreamento):} Captura a posição de todos os jogadores e da bola em alta frequência (por exemplo, dezenas de registros por segundo). Fornece alto contexto espacial e dinâmico, porém impõe maior custo de armazenamento e processamento.
+    \item \textbf{Dados 360:} Formato introduzido pela StatsBomb \cite{statsbomb}, que enriquece determinados eventos com um \textit{freeze frame} (instantâneo) contendo as posições de jogadores no entorno da ação no momento do evento. Esse recurso permite análises contextuais espaciais sem a complexidade integral do \textit{tracking}.
+\end{itemize}
+
+Do ponto de vista de Engenharia de Dados, tais características impactam diretamente escolhas de modelagem e armazenamento, uma vez que a granularidade e a estrutura semiestruturada dos eventos e do 360 podem aumentar significativamente o volume e a complexidade de consumo analítico.
+
+% --- Seção 2.5 ---
+\section{Formatos de Armazenamento: JSON e Parquet}
+\label{sec:formatos}
+
+A escolha do formato de armazenamento influencia desempenho, custo e flexibilidade ao longo do \textit{pipeline}. Em arquiteturas modernas, é comum preservar dados brutos em formatos flexíveis e, em seguida, produzir representações otimizadas para análise.
+
+\begin{itemize}
+    \item \textbf{JSON (\textit{JavaScript Object Notation}):} Formato textual semiestruturado amplamente utilizado para intercâmbio de dados em APIs \cite{json_standard}. Sua flexibilidade favorece ingestão de estruturas aninhadas, porém tende a ser menos eficiente para leitura analítica em grandes volumes devido a custo de \textit{parsing} e ausência de organização colunar.
+    \item \textbf{Apache Parquet:} Formato de armazenamento colunar projetado para cargas analíticas \cite{parquet_format}. Permite compressão eficiente e leitura seletiva de colunas, reduzindo I/O e favorecendo transformações e agregações. Por essas características, é adequado para camadas intermediárias (\textit{staging}) e para datasets particionados.
+\end{itemize}
+
+A combinação de JSON (para preservação do bruto e fidelidade à fonte) e Parquet (para eficiência analítica) é compatível com \textit{pipelines} que precisam equilibrar rastreabilidade e desempenho no processamento.
+
+% --- Seção 2.6 ---
+\section{Orquestração de \textit{Pipelines}}
+\label{sec:orquestracao}
+
+A orquestração refere-se ao gerenciamento automatizado de dependências, execução e agendamento de tarefas em um fluxo de dados. Ferramentas como o \textbf{Apache Airflow} \cite{apache_airflow} permitem definir \textit{pipelines} como Grafos Acíclicos Dirigidos (DAGs), assegurando que etapas posteriores sejam iniciadas somente após o sucesso de etapas predecessoras, além de facilitar reprocessamento em caso de falhas, observabilidade e auditoria de execuções.
+
+\subsection{Grafos Acíclicos Dirigidos (DAGs), Tarefas e Operadores}
+\label{subsec:dags_tarefas_operadores}
+
+Um \textit{Directed Acyclic Graph} (DAG) é uma estrutura computacional que representa um fluxo de trabalho através de um conjunto de nós (tarefas) e arestas (dependências) direcionadas, garantindo que não haja ciclos. No contexto do Airflow, cada DAG define um \textit{pipeline} completo, onde:
+
+\begin{itemize}
+    \item \textbf{Tarefas (\textit{Tasks}):} unidades atômicas de trabalho que executam ações específicas, como extrair dados de uma API, transformar arquivos em um processador de dados ou registrar um resultado em um banco de dados;
+    \item \textbf{Operadores (\textit{Operators}):} abstrações que encapsulam a lógica de execução de uma tarefa. Exemplos incluem o \textit{PythonOperator} (executa código Python), \textit{BashOperator} (executa comandos shell), \textit{PostgresOperator} (executa SQL), entre outros;
+    \item \textbf{Dependências:} relações direcionadas que especificam a ordem de execução entre tarefas, garantindo que uma tarefa sucessora só inicie após o sucesso de suas predecessoras.
+\end{itemize}
+
+A definição acíclica garante que não haja loops infinitos no fluxo, enquanto a estrutura de grafo permite ao Airflow determinar automaticamente o paralelismo de execução. Tarefas independentes (sem dependências diretas) podem executar simultaneamente, otimizando o tempo total de processamento. Além disso, o Airflow fornece recursos de monitoramento em tempo real, \textit{retry} automático em caso de falhas, \textit{backfill} para reprocessamento de períodos anteriores e rastreamento completo de execuções para auditoria.
+
+Embora \textit{scripts} sequenciais possam atender cargas simples ou protótipos, orquestradores são amplamente adotados em cenários que exigem maior reprodutibilidade e escalabilidade, sobretudo quando há múltiplas etapas, dependências e necessidade de monitoramento sistemático \cite{reis_housley}.
+
+% --- Seção 2.7 ---
+\section{Banco de Dados Analítico}
+\label{sec:banco_analitico}
+
+Na camada de consumo analítico, bancos de dados relacionais robustos podem atender arquiteturas de pequeno e médio porte, especialmente quando o objetivo é disponibilizar um \textit{Data Mart} com dados consistentes para consultas SQL e integração com ferramentas de visualização. O \textbf{PostgreSQL} \cite{postgresql} é frequentemente utilizado nesse contexto por oferecer suporte a SQL padrão, capacidade de executar junções entre tabelas fato e dimensões e recursos consolidados de otimização.
+
+Em síntese, os conceitos apresentados neste capítulo fundamentam as decisões adotadas neste trabalho: (i) construção de um \textit{pipeline} orientado a etapas claras e rastreáveis; (ii) adoção de uma abordagem predominantemente ETL para disponibilização de dados validados na camada relacional; (iii) organização dos dados em modelo dimensional, com definição explícita de grão e adoção de esquema estrela; e (iv) uso combinado de formatos semiestruturados (JSON) e colunar (Parquet) como suporte à eficiência do processamento e à fidelidade aos dados de origem. Esses elementos são detalhados na metodologia e no desenvolvimento do \textit{pipeline} nos capítulos subsequentes.
+
+% ============================================================
+% CAPÍTULO 3 #################################################
+% ============================================================
+
+\chapter{Trabalhos Relacionados}
+\label{chap:relacionados}
+
+A construção de \textit{pipelines} para análise esportiva é um tema em expansão, abordado tanto na literatura acadêmica quanto em projetos práticos da comunidade de \textit{football analytics}. Este capítulo sintetiza trabalhos relacionados com foco em abordagens que tratam (i) integração e estruturação de dados esportivos; (ii) escolhas arquiteturais para processamento e armazenamento; e (iii) suporte ao consumo analítico por consultas e ferramentas de \textit{Business Intelligence}.
+
+Como critério de seleção, foram priorizados trabalhos que descrevem, ainda que em níveis distintos, etapas de extração, transformação e disponibilização de dados para análise, além de iniciativas que discutem desafios frequentes em dados táticos no futebol, como variabilidade de campos, granularidade e necessidade de contexto. Também foram considerados trabalhos e projetos que utilizam dados públicos ou discutem limitações de replicação quando os dados são proprietários. A seguir, apresentam-se contribuições internacionais e nacionais, culminando nas lacunas que motivam este trabalho.
+
+% --- Seção 3.1 ---
+\section{Pesquisas Internacionais}
+\label{sec:trabalhos_int}
+
+A literatura internacional tem abordado o uso de \textit{Business Intelligence} e de abordagens orientadas a dados no futebol sob diferentes perspectivas, variando de propostas conceituais a discussões sobre desafios práticos do domínio. \citeonline{melo2018} propõem um \textit{framework} de \textit{pipeline} de dados para esportes, destacando a necessidade de integrar fontes heterogêneas e estruturar o fluxo de processamento de forma a favorecer consistência, rastreabilidade e reutilização.
+
+Trabalhos como a dissertação de Filipe (2019) exemplificam implementações de BI em recortes de futebol, cobrindo etapas desde a obtenção até o enriquecimento dos dados, e evidenciam a importância de organizar a cadeia de processamento para consumo analítico. Por sua vez, \citeonline{rein2016} discutem desafios do uso de \textit{big data} no futebol de elite, argumentando que a coleta de dados, por si só, não se converte automaticamente em capacidade analítica sem modelos adequados de estruturação e interpretação, especialmente quando há interesse em padrões táticos e contexto situacional.
+
+Além da literatura, projetos técnicos recentes têm demonstrado \textit{stacks} modernas (por exemplo, orquestração, armazenamento em camadas e componentes em nuvem) aplicadas ao processamento de dados de eventos e de contexto espacial, servindo como referência de implementação para fluxos automatizados. Exemplos incluem o ``Football Insights 360'' \cite{gujje2025} e o ``Arsenal FC Data Pipeline'' \cite{fahmy}.
+
+\paragraph{Síntese.}
+Em conjunto, os trabalhos internacionais reforçam a relevância de estruturar \textit{pipelines} com etapas claras e rastreáveis e indicam que dados esportivos, especialmente os táticos, impõem desafios de granularidade, variedade e contexto. Entretanto, parte das abordagens revisadas tende a enfatizar a visualização final, a discussão conceitual ou a descrição do \textit{stack}, com menor detalhamento sobre (i) decisões explícitas de grão e modelagem analítica e (ii) procedimentos sistemáticos de validação do repositório. Essa limitação pode comprometer a reprodutibilidade e dificultar a replicação por terceiros.
+
+% --- Seção 3.2 ---
+\section{Pesquisas e Aplicações no Brasil}
+\label{sec:trabalhos_br}
+
+No Brasil, observa-se crescimento de trabalhos voltados a dados esportivos, porém com recortes frequentemente concentrados em etapas específicas do processo. \citeonline{souza2025} apresentam uma discussão comparativa entre ETL e ELT usando dados simulados do jogo FIFA, contribuindo para a compreensão de impactos de transformar dados antes ou após a carga e para escolhas arquiteturais em cenários controlados.
+
+Em outra direção, \citeonline{mortari2022} focam em técnicas de \textit{web scraping} para coleta de dados em fontes públicas. Embora essa etapa anteceda o processamento estruturado, ela é relevante por evidenciar desafios comuns de qualidade e disponibilidade de dados, como variação de formatos, inconsistências e necessidade de padronização antes do consumo.
+
+Outros trabalhos, como o de \citeonline{campos2024}, exploram visualização com Power BI em dados de competições nacionais, com foco predominante na ponta de consumo (\textit{dashboards} e indicadores). Ainda que tais iniciativas demonstrem valor no uso de ferramentas de BI, em geral há menor ênfase na engenharia subjacente, como organização em camadas, decisões explícitas de modelagem, rastreabilidade entre etapas e validações sistemáticas do repositório analítico.
+
+\paragraph{Síntese.}
+Os trabalhos nacionais revisados contribuem com discussões pontuais (arquitetura ETL/ELT, coleta por \textit{scraping} e visualização), mas há menor presença de documentação integrada de um \textit{pipeline} completo para dados táticos, com definição clara de armazenamento intermediário, modelagem analítica e validação do repositório voltado ao consumo por SQL e ferramentas analíticas.
+
+% --- Seção 3.3 ---
+\section{Lacunas Identificadas}
+\label{sec:lacunas}
+
+A revisão revela que, embora existam trabalhos e iniciativas sobre visualização e análise no futebol, há carência de documentação acadêmica detalhada sobre a \textbf{Engenharia de Dados} necessária para estruturar dados táticos semiestruturados em modelos dimensionais abertos e reprodutíveis. Muitos exemplos disponíveis na comunidade assumem conhecimento implícito e se apresentam como tutoriais técnicos com foco em implementação; por outro lado, parte da produção acadêmica recorre a dados proprietários ou não disponibiliza o recorte e as condições de reprodução, o que dificulta replicação e validação por terceiros.
+
+De forma mais específica, foram identificadas as seguintes lacunas:
+\begin{itemize}
+    \item \textbf{Estruturação de dados táticos semiestruturados:} poucos trabalhos detalham estratégias para lidar com estruturas aninhadas e variabilidade de campos típicas de dados de eventos e dados enriquecidos por contexto espacial.
+    \item \textbf{Modelagem dimensional documentada:} há escassez de descrições completas sobre definição de grão, fatos e dimensões, além de decisões que impactam consultas analíticas, desempenho e interpretação.
+    \item \textbf{Reprodutibilidade do \textit{pipeline}:} práticas como organização em camadas (\textit{raw}/\textit{stage}/analítico), versionamento de artefatos, fixação de recorte e execução determinística são raramente apresentadas de forma sistemática.
+    \item \textbf{Validação e evidências:} parte dos trabalhos não apresenta validações de integridade, consistência e métricas quantitativas que sustentem a confiabilidade dos dados estruturados, especialmente quando o objetivo é consumo recorrente via SQL.
+\end{itemize}
+
+Para sintetizar diferenças entre as abordagens revisadas e a proposta deste trabalho, a Tabela~\ref{tab:comparativo_trabalhos} apresenta uma comparação de alto nível.
+
+\begin{table}[!htbp]
+\centering
+{\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.6cm} p{2.3cm} p{2.6cm} p{2.2cm} p{2.2cm}}
+\hline
+\textbf{Trabalho/linha} & \textbf{Foco} & \textbf{Dados} & \textbf{Ênfase em modelagem} & \textbf{Reprod./\newline validação} \\
+\hline
+Melo (2018) & \textit{framework} de \textit{pipeline} & esportes (geral) & conceitual & discussão geral \\
+Filipe (2019) & BI ponta-a-ponta & futebol (recorte) & presente (variável) & parcial \\
+Rein et al. (2016) & desafios de \textit{big data} & futebol de elite & teórica & discussão teórica \\
+Football Insights 360 & \textit{pipeline} técnico & eventos/360 & variável & foco em impl. \\
+Arsenal FC Data Pipeline & \textit{pipeline} técnico & eventos & variável & foco em impl. \\
+Souza (2025) & ETL vs ELT & dados simulados & não aplicável & exp. (arquitetura) \\
+Mortari (2022) & coleta (\textit{scraping}) & fontes públicas & não aplicável & foco em obtenção \\
+Campos (2024) & \textit{dashboards} em BI & competições nacionais & limitada & foco em consumo \\
+\textbf{Este trabalho} & \textit{pipeline} + repositório analítico & dados abertos táticos & dim. (documentada) & validações + evidências \\
+\hline
+\end{tabular}%
+}
+}
+\caption{Comparação de alto nível entre trabalhos relacionados e o presente trabalho}
+\label{tab:comparativo_trabalhos}
+\end{table}
+
+Diante dessas lacunas, este trabalho busca contribuir ao documentar um \textit{pipeline} reprodutível e uma modelagem dimensional validada para dados táticos abertos, detalhando decisões arquiteturais, organização em camadas e procedimentos de validação que sustentem o consumo analítico por consultas SQL e por um \textit{dashboard} utilizado como evidência de aplicabilidade.
+
+
+% ============================================================
+% CAPÍTULO 4 #################################################
+% ============================================================
+
+\chapter{Metodologia}
+\label{chap:metodologia}
+
+Este capítulo apresenta a metodologia utilizada para o desenvolvimento do \textit{pipeline} ETL para estruturação de dados táticos no futebol. Descrevem-se: (i) a natureza da pesquisa e o delineamento metodológico; (ii) o estudo de caso e o recorte adotado; (iii) a fonte de dados e a caracterização do \textit{dataset}; (iv) a arquitetura do \textit{pipeline} e suas etapas; (v) o ambiente computacional e as ferramentas empregadas; (vi) os procedimentos de extração, transformação e carga; e (vii) os critérios de validação e métricas adotadas.
+
+Para facilitar a rastreabilidade, as decisões metodológicas de aquisição dos dados e recorte são apresentadas nas Seções~\ref{sec:estudo_caso} e~\ref{sec:fontes_dados}; a arquitetura e o fluxo ETL são detalhados na Seção~\ref{sec:arquitetura_pipeline}; o ambiente e ferramentas encontram-se na Seção~\ref{sec:ambiente_ferramentas}; e os critérios de validação são consolidados na Seção~\ref{sec:criterios_validacao}.
+
+% --- Seção 4.1 ---
+\section{Natureza da Pesquisa e Delineamento Metodológico}
+\label{sec:natureza_pesquisa}
+
+Este trabalho caracteriza-se como uma pesquisa aplicada de natureza exploratória e experimental, com foco na construção e validação de um artefato tecnológico: um \textit{pipeline} ETL para estruturação de dados táticos de futebol.
+
+Do ponto de vista metodológico, a pesquisa segue os princípios da \textit{Design Science Research} (DSR), abordagem amplamente utilizada em trabalhos de Sistemas de Informação e Engenharia de Software quando o objetivo central é projetar, implementar e avaliar um artefato que resolva um problema prático identificado \cite{wieringa2014}.
+
+A aplicação da DSR neste trabalho manifesta-se nas seguintes etapas:
+
+\begin{itemize}
+    \item \textbf{Identificação do problema}: escassez de \textit{pipelines} documentados, replicáveis e validados academicamente para estruturação de dados táticos de futebol a partir de fontes abertas.
+    \item \textbf{Definição dos objetivos}: construir um \textit{pipeline} ETL modular, reprodutível e alinhado às boas práticas de Engenharia de Dados.
+    \item \textbf{Projeto e desenvolvimento}: implementação das etapas de extração, transformação e carga, incluindo modelagem dimensional e armazenamento em camadas.
+    \item \textbf{Demonstração e avaliação}: validação técnica, estrutural e analítica do \textit{pipeline} por meio de estudo de caso com dados reais.
+    \item \textbf{Comunicação}: documentação do processo, das decisões de projeto e dos resultados obtidos.
+\end{itemize}
+
+A natureza exploratória justifica-se pela investigação e adaptação de práticas de Engenharia de Dados a um domínio específico (análise tática no futebol), enquanto o caráter experimental decorre da execução controlada do \textit{pipeline} em ambiente local, com coleta de métricas de desempenho e validação de resultados.
+
+% --- Seção 4.2 ---
+\section{Estudo de Caso e Recorte Adotado}
+\label{sec:estudo_caso}
+
+A estratégia de pesquisa adotada é o estudo de caso único, focado na aplicação do \textit{pipeline} ETL ao conjunto de dados abertos da plataforma StatsBomb (\textit{StatsBomb Open Data}). Essa escolha permite analisar o processo de estruturação de dados táticos em um contexto real e representativo do domínio esportivo, em condições acessíveis e replicáveis no contexto acadêmico.
+
+O recorte adotado para demonstração e validação do \textit{pipeline} compreende as competições e temporadas listadas na Tabela~\ref{tab:competicoes}. No total, o recorte corresponde a \textbf{181 partidas}, das quais \textbf{98} possuem dados 360, o que representa aproximadamente \textbf{54\%} das partidas selecionadas. A seleção considerou diversidade de eventos e presença (parcial) de dados 360 (posicionamento de jogadores), permitindo validar o fluxo tanto para eventos quanto para o enriquecimento com contexto posicional.
+
+Embora o \textit{pipeline} tenha sido projetado para processar todo o repositório StatsBomb Open Data, o estudo de caso concentra-se em um subconjunto controlado para fins de demonstração, validação e análise de desempenho. Essa delimitação reduz variabilidade experimental, facilita repetição dos testes e mantém reprodutibilidade dos resultados apresentados. A reprodutibilidade é reforçada pela utilização de um \textit{snapshot} fixado por \textit{commit} (Seção~\ref{subsec:metodo_obtencao}), de modo que o mesmo recorte possa ser reconstruído por terceiros.
+
+% --- Seção 4.3 ---
+\section{Fonte de Dados e Caracterização do \textit{Dataset}}
+\label{sec:fontes_dados}
+
+A principal fonte de dados utilizada neste trabalho é o \textit{StatsBomb Open Data}, um conjunto de dados de eventos detalhados de partidas de futebol disponibilizado publicamente pela empresa StatsBomb para fins de pesquisa e análise.
+
+A escolha por essa base foi orientada por critérios de (i) \textbf{acessibilidade} (dados abertos, sem dependência de contratos proprietários), (ii) \textbf{documentação e estrutura} adequadas ao objetivo de estruturação, (iii) \textbf{presença de dados de eventos} e de dados 360 em parte das partidas, e (iv) \textbf{possibilidade de replicação} por meio de \textit{snapshot} fixado. A familiaridade prévia do autor com o formato contribuiu para reduzir risco de implementação, porém a seleção é coerente principalmente com os requisitos de replicabilidade e adequação ao problema investigado.
+
+\subsection{Visão Geral do StatsBomb Open Data}
+
+O \textit{StatsBomb Open Data} é um repositório de dados táticos de futebol que inclui informações detalhadas sobre eventos de jogo, escalações e, para partidas selecionadas, dados de posicionamento de jogadores (dados 360). De acordo com a documentação pública do projeto, o objetivo da disponibilização é fomentar pesquisa, educação e desenvolvimento de abordagens analíticas no futebol \citeonline{statsbomb}.
+
+\subsection{Formato e Estrutura dos Dados}
+
+Os dados são fornecidos no formato JSON (\textit{JavaScript Object Notation}), organizados em uma estrutura hierárquica de arquivos. A estrutura do repositório inclui:
+
+{\sloppy
+\begin{itemize}
+    \item \textbf{competitions.json}: arquivo que lista competições e temporadas disponíveis, com metadados como IDs, país, nome da competição e gênero.
+    \item \textbf{matches/}: diretório com arquivos de partidas organizados por competição e temporada, seguindo a estrutura \texttt{/matches/\{competition\_id\}/\{season\_id\}.json}. Cada arquivo contém detalhes das partidas de uma temporada, incluindo data, estádio, equipes e resultado.
+    \item \textbf{events/}: diretório com arquivos de eventos por partida, seguindo a estrutura \texttt{/events/\{match\_id\}.json}. Cada arquivo contém todos os eventos registrados (passes, chutes, dribles, desarmes), com informações de tempo, localização, jogador e desfecho.
+    \item \textbf{lineups/}: diretório com arquivos de escalações por partida, seguindo a estrutura \texttt{/lineups/\{match\_id\}.json}, contendo informações sobre jogadores e formações.
+    \item \textbf{three-sixty/}: diretório com dados 360 para partidas selecionadas, seguindo a estrutura \texttt{/three-sixty/\{match\_id\}.json}, com instantâneos (\textit{freeze frames}) de posicionamento de jogadores em momentos específicos.
+\end{itemize}
+}
+
+\subsection{Caracterização dos Dados}
+
+O conjunto completo do \textit{StatsBomb Open Data} contém milhares de partidas e milhões de eventos individuais, o que o torna adequado para experimentos de estruturação e consumo analítico. No recorte selecionado para este estudo, destacam-se as seguintes características:
+
+{\sloppy
+\begin{itemize}
+    \item \textbf{Volume no repositório completo}: milhares de partidas e milhões de eventos individuais.
+    \item \textbf{Recorte utilizado}: 181 partidas no total, das quais 98 possuem dados 360, correspondendo a aproximadamente 54\% das partidas do recorte.
+    \item \textbf{Tipos de eventos}: mais de 40 tipos distintos (por exemplo, passes, chutes, dribles, desarmes, duelos, faltas, cartões, substituições, gols e defesas).
+\end{itemize}
+}
+
+A evidência da contagem de partidas com dados 360 no recorte encontra-se documentada no Anexo D (Listagem~\ref{lst:evidencia_360_recorte}). Os quantitativos por competição/temporada foram obtidos por contagem automática a partir dos arquivos processados pelo \textit{pipeline}, conforme evidenciado nos anexos correspondentes.
+
+% TODO (layout): se esta tabela estiver "quebrando" ou subindo para o topo distante,
+% aplicar ajuste de floats (ex.: [H] com pacote float) e/ou padronizar estilo de tabelas.
+\begin{table}[ht]
+\centering
+\caption{Competições e temporadas selecionadas do StatsBomb Open Data (recorte do estudo de caso)}
+\label{tab:competicoes}
+\begin{tabular}{|c|l|l|c|c|}
+\hline
+\textbf{ID} & \textbf{Competição} & \textbf{Temporada} & \textbf{Partidas (recorte)} & \textbf{Partidas com 360} \\
+\hline
+9 & Bundesliga & 2015/2016 & 147 & 64 \\
+9 & Bundesliga & 2023/2024 & 34  & 34 \\
+\hline
+\multicolumn{3}{|r|}{\textbf{Total do recorte}} & \textbf{181} & \textbf{98} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Método de Obtenção}
+\label{subsec:metodo_obtencao}
+
+Os dados foram obtidos diretamente do repositório GitHub oficial da StatsBomb (\url{https://github.com/statsbomb/open-data}) por meio de clonagem do repositório Git. O \textit{snapshot} utilizado data de julho de 2025. Como o repositório é atualizado periodicamente com novas partidas e competições, para garantir reprodutibilidade foi utilizada uma versão específica, identificada pelo commit \texttt{6d7d91f8}. A identificação do commit encontra-se documentada no Anexo B.
+
+Neste trabalho, a execução do \textit{pipeline} considera como pré-requisito a existência do \textit{snapshot} local fixado. Dessa forma, durante a etapa de extração, os arquivos JSON do \textit{snapshot} local são lidos e organizados para processamento, evitando dependência de chamadas de rede e preservando rastreabilidade do \textit{dataset} empregado.
+
+Para facilitar a padronização de acesso e a construção de estruturas tabulares, também foi utilizada a biblioteca \texttt{statsbombpy} como apoio à leitura e transformação inicial, mantendo-se como referência de verdade a cópia local fixada pelo \textit{commit}. Dessa forma, evita-se dependência de alterações futuras do repositório e preserva-se rastreabilidade do \textit{dataset} empregado.
+
+\subsubsection*{Licença e termos de uso}
+
+Os dados empregados neste trabalho são disponibilizados publicamente no projeto \textit{StatsBomb Open Data} para fins de pesquisa, educação e análise acadêmica. De acordo com os termos de uso definidos pela própria StatsBomb, análises e materiais derivados devem indicar explicitamente a StatsBomb como fonte e respeitar as condições de atribuição estabelecidas. Neste trabalho, a utilização dos dados mantém a devida atribuição e preserva rastreabilidade da versão exata do conjunto empregado por meio do \textit{snapshot} e \textit{commit} utilizados. Um registro dos termos de uso consultados encontra-se documentado no Anexo A.
+
+\subsection{Exemplo de Estrutura JSON}
+
+Para ilustrar a complexidade e riqueza dos dados, a Listagem~\ref{lst:json_exemplo} apresenta um exemplo simplificado de um evento de passe extraído do \textit{dataset}.
+
+\begin{lstlisting}[caption={Exemplo simplificado de evento de passe no formato JSON},label={lst:json_exemplo},language=json]
+{
+  "id": "8658063b-19e8-4f5c-8461-aaee1271a5b8",
+  "index": 5,
+  "period": 1,
+  "timestamp": "00:00:05.921",
+  "minute": 0,
+  "second": 5,
+  "type": {
+    "id": 30,
+    "name": "Pass"
+  },
+  "possession": 2,
+  "possession_team": {
+    "id": 972,
+    "name": "Bayern Munich"
+  },
+  "team": {
+    "id": 972,
+    "name": "Bayern Munich"
+  },
+  "player": {
+    "id": 5463,
+    "name": "Joshua Kimmich"
+  },
+  "position": {
+    "id": 10,
+    "name": "Center Defensive Midfield"
+  },
+  "location": [61, 40],
+  "pass": {
+    "recipient": {
+      "id": 5574,
+      "name": "Leon Goretzka"
+    },
+    "length": 12.083,
+    "angle": 0.5236,
+    "height": {
+      "id": 1,
+      "name": "Ground Pass"
+    },
+    "end_location": [70, 46]
+  }
+}
+\end{lstlisting}
+
+\subsection{Desafios Específicos dos Dados}
+
+Os dados do \textit{StatsBomb Open Data} apresentam desafios particulares que precisam ser considerados no desenvolvimento do \textit{pipeline} ETL:
+
+\begin{itemize}
+    \item Estrutura JSON aninhada e complexa, com diferentes níveis de profundidade.
+    \item Tipos de eventos com estruturas variáveis (por exemplo, um passe possui atributos diferentes de um chute).
+    \item Coordenadas espaciais que exigem padronização para análise consistente.
+    \item Integração entre eventos regulares e dados 360, disponíveis apenas para um subconjunto de partidas.
+    \item Necessidade de derivar atributos e métricas a partir dos eventos brutos para suportar análises táticas.
+\end{itemize}
+
+% --- Seção 4.4 ---
+\section{Arquitetura do \textit{Pipeline} e Visão Geral das Etapas}
+\label{sec:arquitetura_pipeline}
+
+O \textit{pipeline} ETL desenvolvido neste trabalho segue um fluxo modular estruturado segundo as etapas clássicas de Extração, Transformação e Carga. A arquitetura foi projetada para garantir reprodutibilidade, clareza de implementação e adequação ao processamento de dados táticos em contexto acadêmico.
+
+\subsection{Visão Geral do Fluxo}
+
+O \textit{pipeline} foi concebido para processar de forma integrada dados de eventos e dados 360, permitindo análises que combinam ações (passes, finalizações, faltas) com contexto posicional. A Figura~\ref{fig:pipeline_diagram} apresenta o diagrama do \textit{pipeline}, ilustrando as principais etapas e o fluxo de dados entre elas.
+
+% TODO (conteúdo): professor indicou que o diagrama estava incorreto. Substituir print-4.png pela versão corrigida.
+% TODO (layout): revisar comportamento de float para evitar figura indo ao topo distante.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig/print-4.png}
+\caption{Diagrama do \textit{pipeline} ETL para dados táticos de futebol}
+\label{fig:pipeline_diagram}
+\end{figure}
+
+Conforme ilustrado na Figura~\ref{fig:pipeline_diagram}, os dados percorrem um fluxo desde a fonte até a persistência no repositório analítico, com pontos de validação e padronização entre as etapas.
+
+\subsection{Modularidade do \textit{Pipeline}}
+\label{subsec:modularidade_pipeline}
+
+O \textit{pipeline} foi organizado de forma modular por responsabilidade, separando extração (\texttt{etl\_pipeline/extract}), transformação (\texttt{etl\_pipeline/transform}) e carga (\texttt{etl\_pipeline/load}). Essa separação favorece manutenção e reprocessamento: ajustes na etapa de transformação, por exemplo, podem ser executados sobre dados já persistidos em \textit{raw}/\textit{stage} sem exigir nova obtenção do \textit{snapshot}. De forma semelhante, a carga no banco pode ser repetida de maneira controlada a partir da camada \textit{stage}, garantindo reprodutibilidade do resultado final.
+
+\subsection{Etapa de Extração (Extract)}
+
+A etapa de extração lê os dados brutos a partir do \textit{snapshot} local do repositório \textit{StatsBomb Open Data} e os organiza para processamento posterior. Essa etapa é implementada por módulos localizados no diretório \texttt{etl\_pipeline/extract}.
+
+\subsubsection{Obtenção e Organização}
+
+A extração é realizada principalmente pelo módulo \texttt{extract\_statsbomb.py}, responsável por:
+
+\begin{itemize}
+    \item Ler os arquivos do \textit{snapshot} local (\textit{competitions, matches, events, lineups e three-sixty}).
+    \item Organizar os dados por competição, temporada e partida.
+    \item Persistir os dados brutos em estrutura padronizada, assegurando rastreabilidade para as etapas seguintes.
+\end{itemize}
+
+O módulo \texttt{list\_competitions.py} auxilia na identificação e seleção das competições e temporadas, permitindo definir o recorte utilizado neste trabalho.
+
+\subsubsection{Desafios da Extração}
+
+Os principais desafios enfrentados nesta etapa incluem:
+
+\begin{itemize}
+    \item Dependência hierárquica entre arquivos (\textit{competitions $\rightarrow$ matches $\rightarrow$ events/lineups/360}).
+    \item Ausência de dados 360 para parte das partidas.
+    \item Volume elevado de eventos, exigindo controle de leitura e organização.
+    \item Garantia de rastreabilidade da versão dos dados utilizada (snapshot/commit).
+\end{itemize}
+
+\subsection{Etapa de Transformação (\textit{Transform})}
+
+A etapa de transformação constitui o núcleo do \textit{pipeline}, sendo responsável por limpeza, normalização, padronização e estruturação dos dados. Os módulos desta etapa estão organizados no diretório \texttt{etl\_pipeline/transform}.
+
+\subsubsection{Normalização e Limpeza}
+
+A normalização dos dados de eventos é implementada no módulo \texttt{normalize\_events.py}, responsável por:
+
+\begin{itemize}
+    \item Padronizar a estrutura dos eventos em formato tabular.
+    \item Normalizar campos aninhados dos arquivos JSON.
+    \item Tratar valores ausentes e inconsistências.
+    \item Garantir tipos de dados adequados para análise e persistência.
+\end{itemize}
+
+Essa etapa converte dados brutos semiestruturados em estruturas tabulares coerentes, facilitando integração e processamento analítico.
+
+\subsubsection{Enriquecimento e Derivação}
+
+O enriquecimento pode ocorrer durante a transformação por meio da derivação de atributos adicionais a partir dos eventos registrados. Nesta versão do trabalho, o foco da transformação está na normalização e padronização necessárias para garantir consistência, integridade e rastreabilidade, bem como suportar consultas analíticas agregadas no repositório analítico.
+
+Como exemplos de atributos deriváveis (quando desejável), destacam-se:
+\begin{itemize}
+    \item distância e ângulo de passes;
+    \item identificação de sequências de posse de bola;
+    \item contexto temporal dos eventos dentro da partida.
+\end{itemize}
+
+A integração com dados 360 permite associar eventos a informações de posicionamento no momento da ação, habilitando análises espaciais mais ricas.
+
+\subsubsection{Estruturação Dimensional e Agregações}
+
+A organização dos dados em modelo dimensional é realizada pelos módulos \texttt{build\_dimensions.py} e \texttt{build\_facts.py}. Nessa etapa são construídas:
+
+\begin{itemize}
+    \item \textbf{Tabelas de dimensão}: entidades como competições, temporadas, times, jogadores e tipos de evento são consolidadas por padronização e deduplicação de registros, resultando em tabelas descritivas estáveis para junção.
+    \item \textbf{Tabelas fato}: as métricas são materializadas conforme o grão definido. Quando a materialização envolve resumo de eventos, a agregação ocorre por agrupamento de chaves (por exemplo, partida, time, jogador e tipo de evento) e derivação de métricas como contagens.
+    \item \textbf{Relacionamentos}: chaves primárias e estrangeiras são definidas para suportar o esquema estrela, assegurando integridade referencial no repositório analítico.
+\end{itemize}
+
+O modelo dimensional foi projetado para facilitar consultas analíticas e garantir integridade entre fatos e dimensões no repositório analítico.
+
+\subsection{Etapa de Carga (\textit{Load})}
+
+A etapa de carga persiste os dados transformados no banco de dados relacional PostgreSQL, aplicando o esquema dimensional definido previamente. Essa funcionalidade é implementada pelos módulos localizados no diretório \texttt{etl\_pipeline/load}.
+
+\subsubsection{Preparação do Banco de Dados}
+
+A preparação do banco é realizada a partir do \textit{script} \texttt{schema.sql}, que define:
+
+\begin{itemize}
+    \item estrutura das tabelas dimensionais e de fatos;
+    \item chaves primárias e estrangeiras;
+    \item índices para otimização de consultas.
+\end{itemize}
+
+\subsubsection{Carregamento de Dados}
+
+O carregamento é implementado no módulo \texttt{load\_to\_postgres.py}, responsável por:
+
+\begin{itemize}
+    \item inserir dados das tabelas de dimensão;
+    \item inserir dados das tabelas fato conforme o escopo de materialização adotado;
+    \item garantir a ordem correta de carga e a integridade referencial.
+\end{itemize}
+
+\subsection{Orquestração do \textit{Pipeline}}
+\label{subsec:orquestracao_pipeline}
+
+A execução coordenada das etapas do \textit{pipeline} foi estruturada em dois níveis. No nível interno da transformação, foi implementado o módulo \texttt{run\_transform.py}, responsável por encadear a normalização dos eventos e a construção de dimensões e estruturas derivadas a partir dos dados persistidos na camada \textit{stage}. Esse encadeamento garante a ordem lógica das subetapas e favorece repetição de testes com reprodutibilidade.
+
+No nível do \textit{pipeline} completo (extração, transformação e carga), a orquestração foi implementada por meio de uma DAG no Apache Airflow, definindo tarefas e dependências para a execução E$\rightarrow$T$\rightarrow$L. Essa escolha permite agendamento, rastreabilidade de execuções, reprocessamento controlado e centralização de logs, mantendo aderência ao contexto acadêmico ao mesmo tempo em que aproxima o artefato de práticas de engenharia de dados adotadas em cenários reais. Evidências de execução e rastreabilidade da DAG são apresentadas no Capítulo~\ref{chap:desenvolvimento}.
+
+\subsection{Métricas de Sucesso}
+\label{subsec:metricas_sucesso}
+
+O desempenho e a qualidade do \textit{pipeline} foram avaliados considerando o ambiente de execução utilizado neste trabalho (Docker sobre WSL), com foco em verificar \textbf{viabilidade de execução repetida}, \textbf{consistência} e \textbf{utilidade analítica} em contexto acadêmico. As métricas foram definidas de modo a permitir comparação interna entre execuções e a demonstrar que a execução não exige infraestrutura especializada para reprodução do estudo.
+
+\subsubsection{Tempo de Execução}
+
+\begin{itemize}
+    \item \textbf{Medição}: cronometragem das etapas do \textit{pipeline} (E, T e L) e do tempo total.
+    \item \textbf{Critério}: tempo total compatível com ciclos iterativos de validação em ambiente local, permitindo reexecução do recorte em escala acadêmica (ordem de dezenas de minutos).
+\end{itemize}
+
+\subsubsection{Volume de Dados Processados}
+
+\begin{itemize}
+    \item \textbf{Medição}: contagem de partidas, dimensões e registros nas tabelas fato, por etapa e no resultado final.
+    \item \textbf{Critério}: processamento completo e consistente do recorte selecionado, com registros gerados coerentes com as entradas e filtragens documentadas.
+\end{itemize}
+
+\subsubsection{Integridade dos Dados}
+
+\begin{itemize}
+    \item \textbf{Medição}: verificação de integridade referencial entre fatos e dimensões e verificação de duplicidades em chaves de grão.
+    \item \textbf{Critério}: ausência de violações de integridade e ausência de duplicidades no grão definido.
+\end{itemize}
+
+\subsubsection{Usabilidade para Análise}
+
+\begin{itemize}
+    \item \textbf{Medição}: execução de consultas analíticas representativas sobre o modelo dimensional, incluindo consultas agregadas e junções entre fato e dimensões.
+    \item \textbf{Critério}: tempo de resposta compatível com uso exploratório (ordem de milissegundos a poucos segundos, conforme complexidade e volume), reportado com evidências no capítulo de resultados.
+\end{itemize}
+
+% --- Seção 4.5 ---
+\section{Ambiente Computacional e Ferramentas Utilizadas}
+\label{sec:ambiente_ferramentas}
+
+A implementação do \textit{pipeline} ETL demandou a utilização de ferramentas e tecnologias selecionadas por maturidade, estabilidade e aderência ao domínio da Engenharia de Dados. Esta seção apresenta o ambiente computacional e as principais tecnologias empregadas.
+
+\subsection{Ambiente de Execução}
+
+\begin{itemize}
+    \item \textbf{Sistema Operacional}: Windows 11 com WSL2 (Ubuntu 22.04).
+    \item \textbf{Containerização}: Docker Desktop integrado ao WSL2, utilizado para executar o banco de dados PostgreSQL em contêiner isolado.
+    \item \textbf{Projeto}: localizado no sistema de arquivos do WSL (\texttt{$\sim$/tcc/football-pipeline}) para evitar penalidades de desempenho de I/O.
+\end{itemize}
+
+% TODO (exigência banca): detalhar CPU, RAM e tipo de armazenamento (SSD/HD) e condições de rede
+% em tabela específica (ex.: no capítulo de resultados/ambiente), para apoiar comparações de desempenho.
+
+\subsection{Linguagem e Bibliotecas}
+
+\begin{itemize}
+    \item \textbf{Python 3.12}: linguagem principal para todas as etapas do \textit{pipeline}.
+    \item \textbf{Pandas}: manipulação, limpeza e transformação de dados tabulares; leitura e escrita de arquivos Parquet.
+    \item \textbf{NumPy}: suporte a operações numéricas vetorizadas.
+    \item \textbf{statsbombpy}: biblioteca utilizada para auxiliar no acesso e padronização de leitura dos dados abertos, em conjunto com o \textit{snapshot} local fixado.
+    \item \textbf{psycopg2}: adaptador PostgreSQL para Python, utilizado na etapa de carga via comando \texttt{COPY}.
+\end{itemize}
+
+\subsection{Armazenamento}
+
+\begin{itemize}
+    \item \textbf{Apache Parquet}: formato colunar utilizado para persistência eficiente nas camadas \textit{raw} e \textit{stage}.
+    \item \textbf{PostgreSQL 15}: banco de dados relacional para persistência do modelo dimensional.
+\end{itemize}
+
+\subsection{Controle de Versão}
+
+O código-fonte foi versionado com Git e hospedado em repositório GitHub, garantindo rastreabilidade e reprodutibilidade.
+
+% --- Seção 4.6 ---
+\section{Procedimentos de Extração, Transformação e Carga}
+\label{sec:procedimentos_etl}
+
+Esta seção descreve, de forma resumida, os procedimentos adotados em cada etapa do \textit{pipeline} ETL. Detalhes de implementação, exemplos de código e evidências são apresentados no Capítulo~\ref{chap:desenvolvimento}.
+
+\subsection{Extração (Extract)}
+
+A extração lê os dados brutos do \textit{snapshot} local do repositório \textit{StatsBomb Open Data}. A biblioteca \texttt{statsbombpy} é utilizada como apoio para padronizar o acesso e auxiliar na construção de estruturas tabulares, preservando como referência a cópia local fixada por \textit{commit}.
+
+Os dados extraídos são persistidos em formato Parquet na camada \textit{raw}, organizados por tipo (competições, partidas, eventos, escalações e \textit{frames} 360).
+
+Principais características:
+\begin{itemize}
+    \item leitura programática a partir de \textit{snapshot} local (evitando variações do repositório ao longo do tempo);
+    \item conversão para Parquet preservando o significado dos registros e mantendo rastreabilidade;
+    \item registro em logs de ausências esperadas (por exemplo, partidas sem dados 360).
+\end{itemize}
+
+\subsection{Transformação (Transform)}
+
+A transformação normaliza, limpa e estrutura os dados extraídos, preparando-os para carga no banco relacional. Inclui:
+
+\begin{itemize}
+    \item normalização de estruturas JSON aninhadas;
+    \item tratamento de valores ausentes e tipos inconsistentes;
+    \item construção de tabelas dimensionais (competições, temporadas, equipes, jogadores, tipos de evento, datas);
+    \item construção de tabelas fato e/ou estruturas agregadas conforme o grão definido, incluindo contagens derivadas a partir dos eventos brutos.
+\end{itemize}
+
+Os dados transformados são persistidos na camada \textit{stage} em formato Parquet antes da carga no banco.
+
+\subsection{Carga (Load)}
+
+A carga persiste os dados transformados no PostgreSQL aplicando o esquema dimensional previamente definido. Utiliza-se:
+
+\begin{itemize}
+    \item comando \texttt{COPY} para inserção em \textit{bulk}, visando desempenho;
+    \item ordem de carga respeitando integridade referencial (dimensões antes de fatos);
+    \item script \texttt{schema.sql} para criação de tabelas, chaves e índices.
+\end{itemize}
+
+% --- Seção 4.7 ---
+\section{Critérios de Validação e Métricas Adotadas}
+\label{sec:criterios_validacao}
+
+A validação do \textit{pipeline} foi planejada e reportada por meio de \textbf{cinco pilares} de evidência, de modo a cobrir qualidade técnica, integridade estrutural, coerência quantitativa, desempenho e utilidade analítica no consumo. Os pilares e métricas adotados são descritos a seguir, e seus resultados são apresentados no Capítulo~\ref{chap:resultados}.
+
+\subsection{Pilar 1: Critérios Técnicos}
+
+\begin{itemize}
+    \item \textbf{Execução completa}: o \textit{pipeline} deve executar do início ao fim sem falhas críticas.
+    \item \textbf{Idempotência}: múltiplas execuções controladas (com reprocessamento do recorte) não devem gerar duplicações ou inconsistências no resultado final.
+    \item \textbf{Tratamento de erros}: falhas pontuais (por exemplo, dados ausentes) devem ser registradas em log sem interromper o fluxo.
+\end{itemize}
+
+\subsection{Pilar 2: Validação Estrutural e Integridade}
+
+\begin{itemize}
+    \item \textbf{Integridade referencial}: todas as chaves estrangeiras nas tabelas fato devem corresponder a registros existentes nas dimensões.
+    \item \textbf{Unicidade no grão}: as tabelas fato devem respeitar a unicidade do grão definido (sem duplicidades em chaves compostas quando aplicável).
+\end{itemize}
+
+Essas verificações são aplicadas após a carga, podendo ser executadas em cada execução do \textit{pipeline} para garantir que mudanças na transformação/carga não introduzam inconsistências.
+
+\subsection{Pilar 3: Coerência Quantitativa}
+
+\begin{itemize}
+    \item \textbf{Consistência de contagens}: o número de partidas e registros processados deve corresponder ao recorte documentado, respeitando filtragens e ausência esperada de dados 360 em parte das partidas.
+    \item \textbf{Cobertura de dimensões}: contagens de entidades (times, jogadores, tipos de evento) devem ser coerentes com os dados de entrada do recorte.
+\end{itemize}
+
+\subsection{Pilar 4: Desempenho}
+
+\begin{itemize}
+    \item \textbf{Tempo de execução}: cronometragem das etapas E, T e L e do tempo total.
+    \item \textbf{Tempo de consulta}: medições de consultas representativas (incluindo \textit{EXPLAIN ANALYZE}) para evidenciar tempos de resposta compatíveis com uso exploratório.
+\end{itemize}
+
+O desempenho é avaliado em relação ao objetivo do trabalho: viabilizar execução repetida do recorte em ambiente local e permitir exploração analítica via SQL sem necessidade de infraestrutura dedicada.
+
+\subsection{Pilar 5: Evidências Analíticas e Consumo}
+
+\begin{itemize}
+    \item \textbf{Consultas representativas}: execução de consultas que respondem perguntas típicas do domínio tático.
+    \item \textbf{Evidência em painel}: conexão do repositório estruturado a um painel analítico simples, demonstrando consumo por ferramenta de visualização sem ampliar o escopo para um projeto completo de BI.
+\end{itemize}
+
+Os resultados consolidados desses pilares, com evidências e métricas, são apresentados no Capítulo~\ref{chap:resultados}.
+
+% ============================================================
+% CAPÍTULO 5 #################################################
+% ============================================================
+
+\chapter{Desenvolvimento do \textit{Pipeline}}
+\label{chap:desenvolvimento}
+
+Este capítulo descreve a implementação do \textit{pipeline} ETL proposto para estruturação de dados táticos no futebol. São apresentadas: a organização do projeto e dos artefatos, as etapas de ingestão e armazenamento na camada \textit{raw}, a padronização e persistência na camada \textit{stage}, a construção do repositório analítico dimensional no PostgreSQL, a orquestração com Apache Airflow, o processo de carga e validação pós-carga e a preparação da camada de consumo analítico com Metabase.
+
+% --- Seção 5.1 ---
+\section{Estrutura do Projeto e Organização dos Artefatos}
+\label{sec:estrutura_projeto}
+
+O projeto foi estruturado de forma modular, separando responsabilidades de extração, transformação e carga. A organização em diretórios favorece manutenção, reprocessamento controlado e rastreabilidade entre camadas, conforme a estrutura a seguir:
+
+\begin{small}
+\begin{verbatim}
+football-pipeline/
++-- etl_pipeline/
+|   +-- extract/          # Extração (snapshot StatsBomb Open Data)
+|   +-- transform/        # Normalização + dimensões/fatos
+|   +-- load/             # Carga no PostgreSQL + DDL
+|       +-- schema.sql    # DDL do modelo dimensional
++-- data/
+|   +-- raw/              # Dados brutos em Parquet
+|   +-- stage/            # Dados padronizados em Parquet
+|       +-- dimensions/   # Parquets dimensionais
+|       +-- facts/        # Parquets de fatos/\textit{datasets}
++-- docker/               # Artefatos de infraestrutura
++-- docker-compose.yaml   # Serviços (Airflow, Postgres, Metabase)
+\end{verbatim}
+\end{small}
+
+Além da separação por etapas, as configurações do ambiente (credenciais e parâmetros) foram centralizadas em arquivo \texttt{.env}, carregado de forma explícita pelas tarefas orquestradas, reduzindo dependências implícitas do sistema local.
+
+\subsection{Modularidade e reprocessamento controlado}
+\label{subsec:modularidade_reprocessamento}
+
+A modularidade do projeto é sustentada por dois aspectos complementares: (i) separação por responsabilidades (extração, transformação e carga) e (ii) persistência intermediária em camadas (\textit{raw} e \textit{stage}). Na prática, isso permite reexecutar partes do processo de forma independente, por exemplo: ajustar regras de normalização e reconstruir dimensões/fatos a partir da camada \textit{raw} sem repetir a leitura do \textit{snapshot}; ou ainda repetir apenas a carga no PostgreSQL a partir dos Parquets em \textit{stage}. Essa organização facilita depuração, experimentação e repetição do estudo, mantendo rastreabilidade entre o dado de origem e o repositório analítico gerado.
+
+% --- Seção 5.2 ---
+\section{Ingestão e Armazenamento na Camada \textit{Raw}}
+\label{sec:camada_raw}
+
+A etapa de ingestão lê os dados do \textit{snapshot} local do \textit{StatsBomb Open Data} (fixado por \textit{commit}, conforme a metodologia) e persiste os resultados em formato Apache Parquet na camada \textit{raw}. Nesta fase, a decisão por Parquet visa reduzir custo de leitura e I/O nas etapas subsequentes, preservando o conteúdo essencial dos dados de origem, isto é, sem aplicar regras analíticas de agregação ou interpretação tática.
+
+\subsection{Estratégia de Extração}
+
+A extração percorre competições e temporadas definidas para a execução (recorte do estudo de caso) e, para cada partida, coleta separadamente:
+\begin{itemize}
+    \item eventos do jogo (passes, chutes, faltas, etc.);
+    \item escalações (\textit{lineups});
+    \item dados 360 (\textit{freeze frames}), quando disponíveis.
+\end{itemize}
+
+Os arquivos são persistidos em estrutura padronizada na camada \textit{raw}. A Figura~\ref{fig:print_11_raw} exemplifica o resultado dessa etapa.
+
+\subsection{Exemplo de Implementação}
+
+A Listagem~\ref{lst:extract_events_parquet} ilustra, de forma simplificada, o padrão de leitura a partir do \textit{snapshot} local e persistência em Parquet.
+
+\begin{lstlisting}[caption={Trecho ilustrativo da leitura do snapshot local e persistência em Parquet},label={lst:extract_events_parquet}]
+# etl_pipeline/extract/extract_statsbomb.py (trecho ilustrativo)
+
+from pathlib import Path
+import pandas as pd
+import json
+
+SNAPSHOT_DIR = Path("statsbomb-open-data")  # cópia local fixada por commit
+
+def extract_events(match_id: int):
+    fp = SNAPSHOT_DIR / "data" / "events" / f"{match_id}.json"
+    with fp.open("r", encoding="utf-8") as f:
+        payload = json.load(f)
+
+    df = pd.json_normalize(payload)
+    df.to_parquet(f"data/raw/events/{match_id}.parquet", index=False)
+\end{lstlisting}
+
+\subsection{Dificuldades e Soluções}
+
+Durante a ingestão, destacam-se:
+\begin{itemize}
+    \item \textbf{Dados ausentes}: partidas sem dados 360 são tratadas com controle de exceções e registro em log, evitando interrupção do fluxo.
+    \item \textbf{Desempenho de I/O no WSL2}: o projeto foi mantido no sistema de arquivos Linux do WSL (por exemplo, sob \texttt{\textasciitilde/tcc/}), evitando operações intensivas de leitura/escrita em caminhos montados do Windows (por exemplo, \texttt{/mnt/c}), que tendem a apresentar maior latência e custo de operações de metadados em cargas com muitos arquivos.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-11.png}
+    \caption{Estrutura da camada \texttt{data/raw} após a etapa de extração.}
+    \label{fig:print_11_raw}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 5.3 ---
+\section{Padronização e Camada \textit{Stage}}
+\label{sec:camada_stage}
+
+A transformação normaliza os dados brutos e os converte em estruturas tabulares consistentes. O objetivo é produzir \textit{datasets} coerentes na camada \textit{stage}, preservando rastreabilidade e padronizando tipos e chaves necessárias para o repositório analítico.
+
+\subsection{Normalização Aplicada}
+
+As transformações realizadas incluem:
+\begin{itemize}
+    \item conversão de campos de data/hora para tipos apropriados;
+    \item padronização de nomes de colunas (\textit{snake\_case}, minúsculas);
+    \item tratamento de valores ausentes e registros incompletos;
+    \item normalização de estruturas aninhadas (por exemplo, campos como \texttt{team}, \texttt{player}, \texttt{type}), extraindo atributos relevantes para colunas tabulares.
+\end{itemize}
+
+\subsection{\textit{Datasets} e Arquivos Gerados}
+
+Após a transformação, os dados são persistidos em Parquet na camada \texttt{data/stage}, organizados em:
+\begin{itemize}
+    \item \texttt{stage/dimensions/}: arquivos Parquet das dimensões (ex.: \texttt{dim\_team.parquet});
+    \item \texttt{stage/facts/}: arquivos Parquet de fatos e \textit{datasets} derivados.
+\end{itemize}
+
+Além dos Parquets finais, a camada \textit{stage} mantém um \textit{dataset} colunar em maior granularidade (\texttt{fact\_event\_ds}), utilizado como base para reprocessamentos e para a construção de estruturas derivadas (como a fato agregada) sem necessidade de repetir a etapa de ingestão.
+
+A Figura~\ref{fig:print_12_stage} apresenta um exemplo da estrutura gerada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-12.png}
+    \caption{Arquivos Parquet gerados na camada \texttt{stage} (dimensões, fatos e \textit{datasets} derivados).}
+    \label{fig:print_12_stage}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 5.4 ---
+\section{Modelagem Dimensional e Construção do Repositório Analítico}
+\label{sec:modelagem_dimensional}
+
+A construção do repositório analítico relacional segue princípios de modelagem dimensional, com adoção de \textit{Star Schema} (esquema estrela), de modo a oferecer uma estrutura de consulta simples, com junções diretas entre dimensões e fatos, adequada a análises exploratórias e uso em ferramentas de BI.
+
+\subsection{Justificativa da Abordagem Híbrida}
+
+Adotou-se uma arquitetura híbrida composta por:
+\begin{itemize}
+    \item \textbf{Camada colunar (Parquet)}: preserva dados em granularidade elevada, facilita reprocessamento, auditoria e criação de novas estruturas derivadas.
+    \item \textbf{Camada dimensional (PostgreSQL)}: concentra dimensões conformadas e fatos materializados com integridade referencial, voltados a consultas SQL e consumo em BI.
+\end{itemize}
+
+Essa separação equilibra flexibilidade e desempenho, evitando materializar todo o nível de detalhe do evento no banco relacional quando isso não é necessário ao objetivo analítico deste trabalho.
+
+\subsection{Dimensões Implementadas}
+
+As dimensões foram construídas a partir dos dados normalizados e carregadas no \textit{schema} analítico \texttt{football}:
+
+\paragraph{dim\_competition} Armazena competições (ID, nome e atributos descritivos).
+\paragraph{dim\_season} Representa temporadas associadas às competições.
+\paragraph{dim\_team} Contém equipes participantes (ID e nome).
+\paragraph{dim\_player} Armazena jogadores únicos e seus atributos descritivos.
+\paragraph{dim\_event\_type} Classifica tipos de eventos (passe, chute, falta, etc.).
+
+\subsection{Fato Principal: fact\_match}
+
+A tabela \texttt{fact\_match} possui granularidade no nível de partida, útil para análises por competição/temporada e calendário. Seus principais campos incluem:
+\begin{itemize}
+    \item \textbf{match\_id} (PK): identificador único da partida;
+    \item \textbf{competition\_id}, \textbf{season\_id} (FK): referências às dimensões;
+    \item \textbf{home\_team\_id}, \textbf{away\_team\_id} (FK): equipes participantes;
+    \item \textbf{match\_date}: data da partida.
+\end{itemize}
+
+\subsection{Fato Agregado: fact\_player\_event}
+\label{subsec:fact_player_events}
+
+Para conectar eventos a jogadores no modelo dimensional sem materializar todos os eventos em nível de ocorrência no banco relacional, foi criada uma estrutura de fato agregada voltada a análises táticas e painéis analíticos.
+
+A tabela \texttt{fact\_player\_event} materializa contagens de eventos por jogador, por tipo e por partida, construída a partir do \textit{dataset} de eventos em maior granularidade (\texttt{fact\_event\_ds}). O processo pode ser entendido como uma agregação por agrupamento de chaves e contagem de ocorrências:
+
+\begin{itemize}
+    \item \textbf{Grão}: (\texttt{match\_id}, \texttt{team\_id}, \texttt{player\_id}, \texttt{event\_type\_id})
+    \item \textbf{Métrica}: \texttt{event\_count} (quantidade de eventos no grão)
+\end{itemize}
+
+Essa agregação permite responder perguntas como \textit{``quais jogadores participaram mais de ações de determinado tipo em uma partida ou período''} com SQL direto, sem necessidade de varrer todos os eventos detalhados no banco relacional.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/print-10.png}
+\caption{Diagrama do modelo dimensional implementado.}
+\label{fig:star_schema}
+\end{figure}
+\FloatBarrier
+
+\subsection{Resumo das Estruturas Materializadas}
+
+A Tabela~\ref{tab:estruturas} sintetiza as principais tabelas do repositório analítico e seus quantitativos no \textit{snapshot} utilizado. Esses quantitativos são reportados como evidência de volumetria do repositório materializado; as análises de desempenho e os recortes específicos do estudo de caso são discutidos no capítulo de resultados.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo do modelo dimensional relacional}
+\label{tab:estruturas}
+\begin{tabular}{|l|l|r|}
+\hline
+\textbf{Tabela} & \textbf{Tipo} & \textbf{Registros} \\
+\hline
+football.dim\_competition & Dimensão & 21 \\
+football.dim\_season & Dimensão & 75 \\
+football.dim\_team & Dimensão & 312 \\
+football.dim\_player & Dimensão & 10.803 \\
+football.dim\_event\_type & Dimensão & 35 \\
+football.fact\_match & Fato & 3.464 \\
+football.fact\_player\_event & Fato agregado & 1.108.806 \\
+\hline
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+% --- Seção 5.5 ---
+\section{Orquestração com Apache Airflow}
+\label{sec:orquestracao_airflow}
+
+Para tornar a execução do \textit{pipeline} reprodutível e observável, a orquestração foi implementada com Apache Airflow por meio de uma DAG dedicada. A adoção do Airflow fornece visualização do grafo de dependências, histórico de execuções, centralização de logs e mecanismos de reprocessamento por tarefa.
+
+\subsection{DAG Implementada e Dependências}
+
+A DAG \texttt{etl\_football\_pipeline\_real} foi definida com quatro tarefas encadeadas:
+\begin{itemize}
+    \item \texttt{extract\_statsbomb}: executa a etapa de extração;
+    \item \texttt{transform\_run}: executa normalização e construção das estruturas em \textit{stage} (incluindo a fato agregada);
+    \item \texttt{load\_to\_postgres}: aplica DDL e carrega dimensões/fatos no PostgreSQL;
+    \item \texttt{validate\_dw\_objective}: executa validações pós-carga (presença de tabelas, contagens e checagens de nulos em colunas-chave).
+\end{itemize}
+
+As Figuras~\ref{fig:print_15_airflow_graph} e~\ref{fig:print_16_airflow_grid} apresentam, respectivamente, a visualização em grafo e uma execução completa com sucesso.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig/print-15.png}
+\caption{Visualização em grafo da DAG \texttt{etl\_football\_pipeline\_real} no Apache Airflow.}
+\label{fig:print_15_airflow_graph}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig/print-16.png}
+\caption{Execução do pipeline no Airflow, com tarefas concluídas com sucesso.}
+\label{fig:print_16_airflow_grid}
+\end{figure}
+\FloatBarrier
+
+\subsection{Execução via BashOperator e Controle de Ambiente}
+
+As tarefas principais foram implementadas com \texttt{BashOperator}, garantindo:
+\begin{itemize}
+    \item execução no diretório do projeto;
+    \item carregamento de variáveis via arquivo \texttt{.env};
+    \item execução explícita dos módulos Python correspondentes a cada fase.
+\end{itemize}
+
+O encadeamento do fluxo (extração $\rightarrow$ transformação $\rightarrow$ carga $\rightarrow$ validação) é representado na Listagem~\ref{lst:dag_chain}.
+
+\begin{lstlisting}[caption={Encadeamento das tarefas na DAG},label={lst:dag_chain}]
+run_extract >> run_transform >> run_load >> validate
+\end{lstlisting}
+
+\subsection{Validação Pós-carga (Task validate\_dw\_objective)}
+
+Como evidência de completude e qualidade pós-carga, foi implementada uma tarefa de validação com \texttt{PythonOperator} e \texttt{PostgresHook}, responsável por confirmar a presença das tabelas-alvo, coletar contagens e executar checagens simples (por exemplo, ausência de nulos em chaves essenciais). Essas validações podem ser executadas a cada execução do \textit{pipeline}, reduzindo risco de regressões quando há ajustes na transformação ou na carga.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig/print-17.png}
+\caption{Logs da tarefa \texttt{validate\_dw\_objective}: contagens e checagens básicas pós-carga.}
+\label{fig:print_17_airflow_logs}
+\end{figure}
+\FloatBarrier
+
+\subsection{Benefícios Observados}
+
+A adoção do Airflow trouxe benefícios diretos:
+\begin{itemize}
+    \item monitoramento visual do status de cada etapa e de suas dependências;
+    \item centralização de logs por execução e por tarefa;
+    \item rastreabilidade de histórico (execuções anteriores) e apoio ao reprocessamento;
+    \item isolamento do diagnóstico por etapa, reduzindo intervenção manual.
+\end{itemize}
+
+% --- Seção 5.6 ---
+\section{Carga no PostgreSQL e Otimizações}
+\label{sec:carga_postgres}
+
+A etapa de carga no PostgreSQL foi projetada para materializar o modelo dimensional no \textit{schema} analítico, buscando bom desempenho de inserção e mantendo integridade referencial entre dimensões e fatos. Ou seja, o banco é o repositório final de consumo; e a forma de carga foi definida para que essa persistência ocorra de maneira consistente e eficiente no contexto do trabalho.
+
+\subsection{Processo de Carga}
+
+O processo segue as etapas:
+\begin{enumerate}
+    \item aplicação/validação do esquema DDL via \texttt{etl\_pipeline/load/schema.sql};
+    \item carga das dimensões, garantindo existência das chaves referenciadas;
+    \item carga das tabelas fato (\texttt{fact\_match} e \texttt{fact\_player\_event}).
+\end{enumerate}
+
+\subsection{Otimizações Aplicadas}
+
+Para reduzir tempo de carga e custo de inserção:
+\begin{itemize}
+    \item uso do comando \texttt{COPY} para inserção em \textit{bulk};
+    \item estratégia de \texttt{TRUNCATE} antes da carga, garantindo consistência do \textit{snapshot} materializado e comportamento idempotente no contexto do estudo;
+    \item padronização de colunas e tipos para compatibilidade com \texttt{COPY}.
+\end{itemize}
+
+As Figuras~\ref{fig:print_13_docker} e~\ref{fig:print_14_load_ok} apresentam evidências do ambiente em contêineres e da execução da carga com contagens.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-13.png}
+    \caption{Ambiente em contêineres utilizado para o pipeline (PostgreSQL e serviços auxiliares).}
+    \label{fig:print_13_docker}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-14.png}
+    \caption{Evidência da carga no PostgreSQL e das contagens obtidas após o carregamento.}
+    \label{fig:print_14_load_ok}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 5.7 ---
+\section{Validações de Integridade e Evidências}
+\label{sec:validacoes_integridade}
+
+Além das validações gerais executadas na task \texttt{validate\_dw\_objective} (Figura~\ref{fig:print_17_airflow_logs}), foram aplicadas validações específicas sobre a fato agregada \texttt{fact\_player\_event}, com o objetivo de garantir consistência mínima para consumo analítico.
+
+As validações realizadas incluem:
+\begin{itemize}
+    \item verificação de nulos em chaves e métrica;
+    \item verificação de órfãos (chaves na fato sem correspondência nas dimensões e na fato de partidas);
+    \item verificação de duplicidade do grão, garantindo que cada combinação (\texttt{match\_id}, \texttt{team\_id}, \texttt{player\_id}, \texttt{event\_type\_id}) aparece no máximo uma vez.
+\end{itemize}
+
+As evidências dessas validações estruturais são apresentadas no Capítulo~\ref{chap:resultados}, na Seção~\ref{sec:validacao_estrutural}, consolidando os resultados de integridade e consistência do repositório analítico.
+
+% --- Seção 5.8 ---
+\section{Camada de Consumo Analítico com Metabase}
+\label{sec:metabase}
+
+Para viabilizar exploração analítica e construção de \textit{dashboards} sobre o repositório dimensional, foi preparada uma instância do Metabase em contêiner Docker, conectada ao PostgreSQL do projeto.
+
+A integração com Metabase permite:
+\begin{itemize}
+    \item navegação por tabelas do \textit{schema} \texttt{football};
+    \item construção de consultas e gráficos com baixo acoplamento a código;
+    \item definição de perguntas salvas (\textit{cards}) e \textit{dashboards};
+    \item exploração interativa com filtros, adequada ao consumo analítico.
+\end{itemize}
+
+Como evidência do ambiente em execução com serviços em contêiner (incluindo a camada de consumo), utiliza-se a Figura~\ref{fig:print_13_docker}. A evidência do \textit{dashboard} final construído no Metabase é apresentada no Capítulo~\ref{chap:resultados}, na Seção~\ref{sec:dashboard}.
+
+\bigskip
+Este capítulo apresentou a implementação do \textit{pipeline} ETL, desde a ingestão e persistência em \textit{raw}, a padronização e derivação em \textit{stage}, a construção do repositório analítico dimensional (incluindo uma fato agregada por jogador e tipo de evento), a orquestração com Apache Airflow, a carga otimizada no PostgreSQL e as validações pós-carga. Por fim, foi registrada a preparação do Metabase como camada de consumo analítico, com o \textit{dashboard} final documentado no capítulo seguinte.
+
+% ============================================================
+% CAPÍTULO 6 #################################################
+% ============================================================
+
+\chapter{Validação e Resultados}
+\label{chap:resultados}
+
+Este capítulo apresenta a validação do \textit{pipeline} ETL desenvolvido e a análise dos resultados obtidos. A validação foi conduzida por meio de \textbf{cinco pilares} de evidência: (i) validação estrutural (integridade referencial, unicidade e completude de campos críticos), (ii) validação quantitativa (volumes e contagens), (iii) avaliação de desempenho (tempos de execução do ETL e tempos de resposta de consultas), (iv) cenários analíticos (consultas representativas do domínio tático) e (v) \textit{dashboard} (evidência de consumo em ferramenta analítica). Os resultados sustentam a adequação do \textit{pipeline} para estruturar dados táticos e viabilizar consultas reprodutíveis e rastreáveis no escopo definido para o trabalho.
+
+% --- Seção 6.1 ---
+\section{Visão Geral do Processo de Validação}
+\label{sec:visao_geral_validacao}
+
+A validação do \textit{pipeline} foi estruturada em cinco pilares complementares:
+
+\begin{enumerate}
+    \item \textbf{Validação estrutural}: verificação de integridade referencial, unicidade do grão e ausência de registros órfãos.
+    \item \textbf{Validação quantitativa}: conferência de volumes processados e consistência entre origem (Parquet em \textit{stage}) e destino (PostgreSQL).
+    \item \textbf{Avaliação de desempenho}: mensuração de tempos de execução por etapa do ETL e tempo de resposta de consultas SQL.
+    \item \textbf{Cenários analíticos}: demonstração de consultas representativas do domínio tático.
+    \item \textbf{\textit{Dashboard}}: construção de painel visual conectado ao PostgreSQL como evidência de aplicabilidade em consumo analítico.
+\end{enumerate}
+
+As verificações estruturais e as contagens pós-carga foram executadas após a etapa de carga no PostgreSQL. No contexto do \textit{pipeline} orquestrado, essas verificações podem ser reexecutadas a cada execução completa (por exemplo, como etapa final de validação), reduzindo risco de regressões quando há ajustes na transformação, no esquema ou na carga.
+
+O ambiente e as ferramentas utilizadas na validação são apresentados na Tabela~\ref{tab:ambiente}.
+
+\begin{table}[H]
+\centering
+\caption{Ambiente de execução para validação}
+\label{tab:ambiente}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X}
+\hline
+\textbf{Item} & \textbf{Especificação} \\
+\hline
+SO Host / WSL & Windows 11 / Ubuntu 22.04 (WSL2; kernel Linux 6.6.87.2-microsoft-standard-WSL2) \\
+CPU & 11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz (6 núcleos / 12 threads; 1 socket) \\
+Memória & 16 GB DDR4 3200 MHz (WSL2 reportou 7,6 GiB disponíveis durante a execução) \\
+Armazenamento & SSD NVMe 512 GB + SSD SATA 240 GB (host); projeto executado no filesystem Linux do WSL (ext4, em \texttt{\textasciitilde/tcc-4/tcc-final}), evitando I/O em \texttt{/mnt/c} \\
+Docker Desktop & Versão 28.3.2 (integração WSL) \\
+PostgreSQL & PostgreSQL 15.x (container, porta 5432) \\
+Python & Python 3.12.3 (\textit{venv}) \\
+Bibliotecas & \texttt{pandas}, \texttt{pyarrow}, \texttt{psycopg2-binary}, \texttt{loguru} \\
+Dataset & \textit{StatsBomb Open Data} (snapshot local fixado por \textit{commit}) \\
+\hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+% --- Seção 6.2 ---
+\section{Validação Estrutural}
+\label{sec:validacao_estrutural}
+
+A integridade estrutural do repositório analítico foi verificada por meio de consultas SQL e checagens objetivas pós-carga. O modelo dimensional utilizado neste trabalho inclui dimensões conformadas e duas tabelas fato materializadas:
+\begin{itemize}
+    \item \texttt{fact\_match}: grão no nível de partida;
+    \item \texttt{fact\_player\_event}: grão agregado no nível de (partida, equipe, jogador, tipo de evento), com métrica de contagem.
+\end{itemize}
+
+\subsection{Unicidade de Chaves Primárias e do Grão}
+
+Para cada dimensão e para as estruturas fato, verificou-se a ausência de duplicidade nas chaves esperadas. Exemplos:
+
+\begin{lstlisting}[style=sqlwrap]
+-- Dimensão: jogadores
+SELECT COUNT(*) - COUNT(DISTINCT player_id) AS duplicates
+FROM football.dim_player;
+-- Esperado: 0
+\end{lstlisting}
+
+\begin{lstlisting}[style=sqlwrap]
+-- Fato agregado: grão (match_id, team_id, player_id, event_type_id)
+SELECT COUNT(*) - COUNT(DISTINCT (match_id, team_id, player_id, event_type_id)) AS duplicates
+FROM football.fact_player_event;
+-- Esperado: 0
+\end{lstlisting}
+
+\subsection{Integridade Referencial (Registros Órfãos)}
+
+Foram verificadas referências inválidas da fato para dimensões, garantindo que todas as chaves estrangeiras tenham correspondência. Exemplos:
+
+\begin{lstlisting}[style=sqlwrap]
+-- Órfãos de competição em fact_match
+SELECT COUNT(*) AS orphan_competition
+FROM football.fact_match f
+LEFT JOIN football.dim_competition c ON c.competition_id = f.competition_id
+WHERE c.competition_id IS NULL;
+-- Esperado: 0
+\end{lstlisting}
+
+\begin{lstlisting}[style=sqlwrap]
+-- Órfãos na fato agregado (match, team, player, event_type)
+SELECT
+  (SELECT COUNT(*) FROM football.fact_player_event f
+   LEFT JOIN football.fact_match m ON m.match_id = f.match_id
+   WHERE m.match_id IS NULL) AS orphan_match,
+  (SELECT COUNT(*) FROM football.fact_player_event f
+   LEFT JOIN football.dim_team t ON t.team_id = f.team_id
+   WHERE t.team_id IS NULL) AS orphan_team,
+  (SELECT COUNT(*) FROM football.fact_player_event f
+   LEFT JOIN football.dim_player p ON p.player_id = f.player_id
+   WHERE p.player_id IS NULL) AS orphan_player,
+  (SELECT COUNT(*) FROM football.fact_player_event f
+   LEFT JOIN football.dim_event_type e ON e.event_type_id = f.event_type_id
+   WHERE e.event_type_id IS NULL) AS orphan_event_type;
+-- Esperado: 0 em todas
+\end{lstlisting}
+
+\subsection{Completude de Campos Críticos (Nulos em Chaves e Métrica)}
+
+Além das FKs, avaliou-se a ausência de nulos em colunas essenciais (chaves do grão e métrica de contagem):
+
+\begin{lstlisting}[style=sqlwrap]
+SELECT
+  COUNT(*) AS total,
+  SUM((match_id IS NULL)::int)      AS null_match_id,
+  SUM((team_id IS NULL)::int)       AS null_team_id,
+  SUM((player_id IS NULL)::int)     AS null_player_id,
+  SUM((event_type_id IS NULL)::int) AS null_event_type_id,
+  SUM((event_count IS NULL)::int)   AS null_event_count
+FROM football.fact_player_event;
+-- Esperado: 0 para todos os campos críticos
+\end{lstlisting}
+
+A Tabela~\ref{tab:qualidade} resume os principais resultados de integridade estrutural e consistência.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo das verificações de integridade (estrutural)}
+\label{tab:qualidade}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c}
+\hline
+\textbf{Verificação} & \textbf{Resultado} & \textbf{Status} \\
+\hline
+Duplicidade de PKs (dimensões) & 0 & OK \\
+Duplicidade do grão (\texttt{fact\_player\_event}) & 0 & OK \\
+Registros órfãos em FKs (\texttt{fact\_match} e \texttt{fact\_player\_event}) & 0 & OK \\
+Valores nulos em colunas-chave (\texttt{fact\_player\_event}) & 0 & OK \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Evidência}: a Figura~\ref{fig:print_6_2_integridade_fact_player_event} apresenta o print consolidado das validações de nulos, órfãos e duplicidade da \texttt{fact\_player\_event}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig/print-6-2-integridade-fact-player-event.png}
+    \caption{Evidência das validações da \texttt{fact\_player\_event}: nulos, órfãos e duplicidade do grão.}
+    \label{fig:print_6_2_integridade_fact_player_event}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 6.3 ---
+\section{Validação Quantitativa}
+\label{sec:validacao_quantitativa}
+
+Os volumes processados foram conferidos comparando contagens no banco relacional (schema \texttt{football}) com os dados efetivamente processados pelo \textit{pipeline}. A evidência de contagens pós-carga é apresentada:
+\begin{itemize}
+    \item na Figura~\ref{fig:print_14_load_ok}, que registra o resultado da carga e contagens no PostgreSQL;
+    \item na Figura~\ref{fig:print_17_airflow_logs}, que registra contagens e checagens no log da task \texttt{validate\_dw\_objective}.
+\end{itemize}
+
+\subsection{Contagens por Tabela}
+
+A Tabela~\ref{tab:contagens} apresenta as contagens finais de registros em cada tabela do modelo dimensional, incluindo a fato agregada \texttt{fact\_player\_event}.
+
+\begin{table}[htbp]
+\centering
+\caption{Contagens por tabela no schema \texttt{football}}
+\label{tab:contagens}
+\begin{tabularx}{\textwidth}{l r >{\raggedright\arraybackslash}X}
+\hline
+\textbf{Tabela} & \textbf{Registros} & \textbf{Observação} \\
+\hline
+\texttt{dim\_competition} & 21 & Competições distintas \\
+\texttt{dim\_season} & 75 & Temporadas processadas \\
+\texttt{dim\_team} & 312 & Equipes deduplicadas \\
+\texttt{dim\_player} & 10.803 & Jogadores únicos \\
+\texttt{dim\_event\_type} & 35 & Tipos de evento normalizados \\
+\texttt{fact\_match} & 3.464 & Partidas consolidadas \\
+\texttt{fact\_player\_event} & 1.108.806 & Agregação por jogador/tipo em partida \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Conferência com Origem (Parquet)}
+
+A conferência foi realizada comparando volumes consolidados com a origem processada:
+\begin{itemize}
+    \item Partidas na origem (Parquet): 3.464 $\rightarrow$ \texttt{fact\_match}: 3.464 (100\%).
+    \item Competições na origem: 21 $\rightarrow$ \texttt{dim\_competition}: 21 (100\%).
+    \item Tipos de evento normalizados: refletem os tipos presentes no \textit{dataset} processado, após padronização (\texttt{dim\_event\_type}).
+\end{itemize}
+
+No caso da \texttt{fact\_player\_event}, o volume é derivado de agregação sobre o \textit{dataset} de eventos em \textit{stage} e, portanto, não possui equivalência direta em número de linhas na origem (pois a origem contém eventos individuais). Ainda assim, a coerência é validada por: (i) consistência das chaves (FKs sem órfãos), (ii) ausência de duplicidade do grão e (iii) contagens não nulas da métrica \texttt{event\_count}.
+\FloatBarrier
+
+% --- Seção 6.4 ---
+\section{Avaliação de Desempenho}
+\label{sec:avaliacao_desempenho}
+
+O desempenho foi avaliado em duas dimensões: (i) tempos de execução do ETL e (ii) tempo de resposta de consultas analíticas no repositório dimensional. O referencial adotado para ``bom desempenho'' neste trabalho é \textbf{interno ao objetivo do estudo}: permitir execução repetida do \textit{pipeline} e exploração analítica via SQL em um ambiente local típico, sem exigir infraestrutura dedicada de produção.
+
+\subsection{Tempos de Execução do Pipeline (ETL)}
+
+A Tabela~\ref{tab:tempos} apresenta a medição de tempo por etapa. Nesta versão do \textit{pipeline}, a transformação contempla também a geração da fato agregada \texttt{fact\_player\_event}. Os tempos reportados consideram a execução do \textit{pipeline} \textbf{após} o \textit{snapshot} estar disponível localmente (a clonagem inicial do repositório, por ser etapa de aquisição pontual, não é contabilizada como parte do ETL operacional).
+
+\begin{table}[htbp]
+\centering
+\caption{Tempos de execução por etapa do ETL}
+\label{tab:tempos}
+\begin{tabularx}{\textwidth}{l r >{\raggedright\arraybackslash}X}
+\hline
+\textbf{Etapa} & \textbf{Tempo (s)} & \textbf{Observação} \\
+\hline
+Extração & 1.280 & Leitura do \textit{snapshot} local + escrita em Parquet (\textit{raw}) \\
+Transformação & 920 & Normalização + dimensões + fatos (inclui \texttt{fact\_player\_event}) \\
+Carga & 180 & Inserção via \texttt{COPY} no PostgreSQL \\
+\textbf{Total} & \textbf{2.380} & Execução completa ($\sim$40 min) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Análise}: nesta execução, o maior custo concentra-se na etapa de extração/leitura e persistência em Parquet, o que é compatível com o volume de arquivos e com o custo de \textit{parsing} de JSON e escrita colunar. A transformação concentra custo computacional adicional na normalização e na agregação que materializa a fato. A carga no PostgreSQL via \texttt{COPY} apresentou menor parcela do tempo total, indicando boa eficiência de inserção em lote para o volume materializado.
+
+Do ponto de vista de ``custo computacional'', o resultado é reportado de forma objetiva: no ambiente descrito (Tabela~\ref{tab:ambiente}), a execução completa do ETL foi concluída em aproximadamente \textbf{40 minutos} para o conjunto processado, o que é compatível com ciclos iterativos de validação e repetição no escopo acadêmico.
+
+\textbf{Evidência}: a Figura~\ref{fig:print_7_1_time} apresenta o \textit{print} da medição de tempo do ETL.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-7-1-tempo-etl.png}
+    \caption{Evidência de tempo de execução do ETL (extração/transformação/carga).}
+    \label{fig:print_7_1_time}
+\end{figure}
+\FloatBarrier
+
+\subsection{Tempo de Resposta de Consultas (\textit{EXPLAIN ANALYZE})}
+
+Para sustentar a afirmação de desempenho adequado ao uso exploratório, foram executadas consultas com \texttt{EXPLAIN ANALYZE}. A Tabela~\ref{tab:explain_tempos} sintetiza os tempos observados em duas consultas representativas: uma agregação sobre \texttt{fact\_match} e uma consulta sobre \texttt{fact\_player\_event} com junções às dimensões.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo de tempos do \texttt{EXPLAIN ANALYZE} (consultas representativas)}
+\label{tab:explain_tempos}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r}
+\hline
+\textbf{Consulta} & \textbf{Planning (ms)} & \textbf{Execution (ms)} \\
+\hline
+Agregação por competição (\texttt{fact\_match}) & 0.8 & 12.3 \\
+\textit{Top} jogadores por tipo de evento (\texttt{fact\_player\_event}) & 8.137 & 528.333 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Exemplo 1 (consulta agregada por competição):
+\begin{lstlisting}[style=sqlwrap]
+EXPLAIN ANALYZE
+SELECT c.competition_name, COUNT(*) as total_matches
+FROM football.fact_match f
+JOIN football.dim_competition c USING (competition_id)
+GROUP BY c.competition_name
+ORDER BY total_matches DESC;
+-- Planning Time: 0.8 ms | Execution Time: 12.3 ms
+\end{lstlisting}
+
+\textbf{Evidência}: a Figura~\ref{fig:print_9_1_explain} mostra o plano de execução desta consulta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-9-1-explain-fact-match.png}
+    \caption{\texttt{EXPLAIN ANALYZE} de consulta agregada sobre \texttt{fact\_match}.}
+    \label{fig:print_9_1_explain}
+\end{figure}
+\FloatBarrier
+
+Exemplo 2 (consulta usando a fato agregada):
+\begin{lstlisting}[style=sqlwrap]
+EXPLAIN ANALYZE
+SELECT
+  p.player_name,
+  t.team_name,
+  e.event_type_name,
+  SUM(f.event_count) AS total_events
+FROM football.fact_player_event f
+JOIN football.dim_player p ON p.player_id = f.player_id
+JOIN football.dim_team t ON t.team_id = f.team_id
+JOIN football.dim_event_type e ON e.event_type_id = f.event_type_id
+WHERE e.event_type_name = 'Pass'
+GROUP BY p.player_name, t.team_name, e.event_type_name
+ORDER BY total_events DESC
+LIMIT 10;
+-- Planning Time: 8.137 ms | Execution Time: 528.333 ms
+\end{lstlisting}
+
+\textbf{Evidência}: a Figura~\ref{fig:print_9_2_explain_fact_player_event} mostra o plano de execução desta consulta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-9-2-explain-fact-player-event.png}
+    \caption{\texttt{EXPLAIN ANALYZE} de consulta sobre \texttt{fact\_player\_event} com junções às dimensões.}
+    \label{fig:print_9_2_explain_fact_player_event}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 6.5 ---
+\section{Cenários Analíticos e Consultas Representativas}
+\label{sec:cenarios_analiticos}
+
+Para demonstrar aplicabilidade prática, foram definidos cenários analíticos representativos do domínio tático do futebol. Cada cenário responde a uma pergunta típica e evidencia como o modelo dimensional simplifica a análise.
+
+\subsection{Cenário A: Cobertura do \textit{Dataset} por Competição}
+
+\textbf{Pergunta}: ``Quantas partidas estão disponíveis por competição?''
+
+\textbf{Contexto}: um analista avalia a cobertura do \textit{dataset} antes de comparações entre ligas.
+
+\begin{lstlisting}[style=sqlwrap]
+SELECT c.competition_name, COUNT(*) AS total_matches
+FROM football.fact_match f
+JOIN football.dim_competition c USING (competition_id)
+GROUP BY c.competition_name
+ORDER BY total_matches DESC
+LIMIT 10;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-8-1-cenario-a.png}
+    \caption{Cenário A: partidas por competição (Top 10).}
+    \label{fig:print_8_1_analytics_comp}
+\end{figure}
+\FloatBarrier
+
+\subsection{Cenário B: Evolução Temporal por Temporada}
+
+\textbf{Pergunta}: ``Como o volume de partidas evoluiu ao longo das temporadas em cada competição?''
+
+\textbf{Contexto}: um pesquisador identifica tendências de disponibilização de dados.
+
+\begin{lstlisting}[style=sqlwrap]
+SELECT c.competition_name, s.season_name, COUNT(*) AS matches
+FROM football.fact_match f
+JOIN football.dim_competition c USING (competition_id)
+JOIN football.dim_season s ON f.competition_id = s.competition_id
+                          AND f.season_id = s.season_id
+GROUP BY c.competition_name, s.season_name
+ORDER BY c.competition_name, s.season_name;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-8-2-cenario-b.png}
+    \caption{Cenário B: partidas por competição e temporada.}
+    \label{fig:print_8_2_analytics_season}
+\end{figure}
+\FloatBarrier
+
+\subsection{Cenário C: Ações por Jogador (Fato Agregada)}
+
+\textbf{Pergunta}: ``Quais jogadores tiveram maior volume de ações de um tipo específico (ex.: passes) no conjunto de partidas?''
+
+\textbf{Contexto}: um analista tático deseja identificar participação por jogador em determinado fundamento.
+
+\begin{lstlisting}[style=sqlwrap]
+SELECT
+  p.player_name,
+  t.team_name,
+  SUM(f.event_count) AS total_passes
+FROM football.fact_player_event f
+JOIN football.dim_player p ON p.player_id = f.player_id
+JOIN football.dim_team t ON t.team_id = f.team_id
+JOIN football.dim_event_type e ON e.event_type_id = f.event_type_id
+WHERE e.event_type_name = 'Pass'
+GROUP BY p.player_name, t.team_name
+ORDER BY total_passes DESC
+LIMIT 10;
+\end{lstlisting}
+
+\textbf{Comparação com dados brutos}: sem o \textit{pipeline}, análises por jogador exigiriam leitura e varredura de eventos individuais em múltiplos arquivos Parquet, com resolução de IDs e lógica de agregação em código. Com a \texttt{fact\_player\_event}, o mesmo objetivo é atingido com uma consulta SQL direta sobre uma estrutura fato agregada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig/print-8-3-cenario-c-fact-player-event.png}
+    \caption{Cenário C: ranking de jogadores por volume de eventos (ex.: passes) usando \texttt{fact\_player\_event}.}
+    \label{fig:print_8_3_analytics_fact_player_event}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 6.6 ---
+\section{\textit{Dashboard} Analítico}
+\label{sec:dashboard}
+
+Para demonstrar a usabilidade final dos dados estruturados, foi construído um \textit{dashboard} analítico conectado diretamente ao PostgreSQL. O objetivo é evidenciar que, para as perguntas contempladas pelas estruturas materializadas (por exemplo, agregações por partida, competição, time, jogador e tipo de evento), o repositório dimensional permite exploração visual e interativa sem necessidade de processamento adicional sobre os dados brutos. Análises que exigem eventos individuais continuam suportadas pela camada colunar em Parquet, preservada para esse nível de detalhe (Seção~\ref{sec:discussao_limitacoes}).
+
+\subsection{Ferramenta Utilizada e Integração}
+
+O \textit{dashboard} foi desenvolvido com o Metabase, executado em \textit{container} Docker e conectado ao mesmo banco PostgreSQL alimentado pelo \textit{pipeline}. Essa escolha permite:
+\begin{itemize}
+    \item conexão direta ao schema \texttt{football};
+    \item criação de visualizações e filtros sem código adicional;
+    \item exportação de resultados/\textit{prints} para documentação.
+\end{itemize}
+
+\subsection{Visualizações Implementadas}
+
+O painel inclui visualizações baseadas em \texttt{fact\_match} e na fato agregada \texttt{fact\_player\_event}:
+\begin{enumerate}
+    \item \textbf{Gráfico de barras}: partidas por competição;
+    \item \textbf{Série temporal}: evolução de partidas por temporada;
+    \item \textbf{Tabela}: \textit{ranking} de equipes por número de jogos;
+    \item \textbf{Ranking de jogadores}: volume de eventos por tipo (ex.: passes) utilizando \texttt{fact\_player\_event};
+    \item \textbf{Filtros}: seletores de competição, temporada e tipo de evento.
+\end{enumerate}
+
+\textbf{Evidência}: a Figura~\ref{fig:print_10_1_metabase_dashboard} apresenta o \textit{dashboard} construído no Metabase.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig/print-10-1-metabase-dashboard.png}
+    \caption{Dashboard no Metabase conectado ao PostgreSQL (schema \texttt{football}).}
+    \label{fig:print_10_1_metabase_dashboard}
+\end{figure}
+\FloatBarrier
+
+% --- Seção 6.7 ---
+\section{Tratamento de Desafios de Execução e Reprodutibilidade}
+\label{sec:tratamento_desafios_execucao}
+
+Durante o desenvolvimento e a execução do \textit{pipeline}, ocorreram desafios operacionais típicos de ambientes locais com múltiplas camadas (WSL2, \textit{containers} Docker e ambientes Python isolados). Este trabalho consolida as medidas adotadas para manter a reprodutibilidade do processo e reduzir variações entre execuções.
+
+As principais medidas aplicadas foram:
+\begin{itemize}
+    \item \textbf{Padronização de dependências}: definição explícita de bibliotecas e versões necessárias para leitura/escrita em Parquet e execução determinística das transformações.
+    \item \textbf{Isolamento e consistência de ambiente}: execução controlada em \texttt{venv} e uso de variáveis de ambiente para evitar discrepâncias entre contexto interativo, terminal e tarefas orquestradas.
+    \item \textbf{Estabilização de acesso a dados}: organização das camadas \textit{raw} e \textit{stage} com diretórios conhecidos e permissões compatíveis com o fluxo de escrita e sobrescrita dos artefatos.
+    \item \textbf{Versão fixada do dataset}: uso de \textit{snapshot} local identificado por \textit{commit}, reduzindo variações decorrentes de atualizações do repositório ao longo do tempo.
+    \item \textbf{Integração entre serviços}: configuração do PostgreSQL e do Metabase em rede Docker comum, assegurando conectividade estável e consumo analítico sobre o mesmo repositório alimentado pelo ETL.
+\end{itemize}
+
+Essas medidas complementam as validações estrutural, quantitativa, de desempenho e de consumo apresentadas nas seções anteriores, reforçando que o artefato produzido é executável de forma repetível e observável no ambiente de validação descrito na Tabela~\ref{tab:ambiente}.
+
+% --- Seção 6.8 ---
+\section{Discussão dos Resultados e Limitações}
+\label{sec:discussao_limitacoes}
+
+\subsection{Aderência aos Objetivos}
+
+Os resultados indicam aderência aos objetivos propostos:
+\begin{itemize}
+    \item \textbf{Estruturação}: dados semiestruturados foram convertidos em dimensões conformadas e fatos com grãos explícitos.
+    \item \textbf{Reprodutibilidade}: execução automatizada e observável via Airflow, com controle de ambiente por \texttt{.env} e dependências.
+    \item \textbf{Usabilidade analítica}: para as análises contempladas pelo repositório dimensional (agregações por partida, equipe, jogador e tipo de evento), consultas SQL diretas no PostgreSQL respondem perguntas representativas do domínio tático sem necessidade de processamento adicional sobre os dados brutos.
+    \item \textbf{Aplicabilidade em consumo analítico}: \textit{dashboard} conectado ao PostgreSQL evidencia consumo por ferramenta analítica.
+\end{itemize}
+
+\subsection{Limitações Identificadas}
+
+Apesar dos resultados positivos, algumas limitações permanecem relevantes:
+\begin{enumerate}
+    \item \textbf{Cobertura heterogênea}: o \textit{StatsBomb Open Data} possui cobertura variável entre competições e temporadas, o que pode limitar comparações diretas.
+    \item \textbf{Granularidade}: a \texttt{fact\_match} é no nível de partida e a \texttt{fact\_player\_event} é uma agregação. Assim, análises que exigem eventos \textit{individuais} (ex.: sequência temporal de ações, coordenadas/localização de cada evento) não são atendidas diretamente pelas tabelas fato materializadas no PostgreSQL e requerem consulta ao \textit{dataset} de eventos em Parquet na camada \textit{stage}, preservado para esse nível de detalhe.
+    \item \textbf{Ambiente local}: a validação foi conduzida em ambiente de desenvolvimento; não foi realizada avaliação formal de escalabilidade em produção.
+    \item \textbf{\textit{Dashboard} demonstrativo}: o painel é evidência de aplicabilidade. Um cenário de produção exigiria governança de acesso, agendamento de atualização e monitoramento.
+\end{enumerate}
+
+\textbf{Mitigação}: as limitações de granularidade são mitigadas pela arquitetura híbrida: o PostgreSQL concentra estruturas voltadas a consumo analítico agregado e interativo, enquanto os Parquets preservam o detalhamento necessário para análises avançadas. Do ponto de vista operacional, potenciais variações de execução em ambiente local foram reduzidas por padronização de dependências, parametrização por variáveis de ambiente e integração consistente entre os serviços em Docker/WSL (Seção~\ref{sec:tratamento_desafios_execucao}).
+
+\bigskip
+Este capítulo apresentou a validação do \textit{pipeline} por cinco pilares: integridade estrutural, coerência quantitativa, desempenho, cenários analíticos e evidência de consumo via \textit{dashboard}. As evidências confirmam a consistência do repositório dimensional, a viabilidade de execução do ETL em ambiente local e a possibilidade de consumo direto via SQL e Metabase. A inclusão da fato agregada \texttt{fact\_player\_event} fortalece a aplicabilidade tática do modelo sem materializar todo o nível de detalhe de eventos no banco relacional.
+
+% ============================================================
+% CAPÍTULO 7 #################################################
+% ============================================================
+
+\chapter{Considerações Finais}
+\label{chap:conclusao}
+
+Este trabalho apresentou o desenvolvimento, a implementação e a validação de um \textit{pipeline} ETL para estruturação de dados táticos de futebol a partir do \textit{StatsBomb Open Data}. O foco foi aplicar princípios e práticas de Engenharia de Dados para transformar dados semiestruturados (camadas \textit{raw} e \textit{stage} em Parquet) em um repositório analítico relacional (PostgreSQL) organizado por modelagem dimensional e apto ao consumo por consultas SQL e por ferramentas analíticas.
+
+A solução proposta foi concebida como uma arquitetura híbrida: preserva o detalhamento e a rastreabilidade dos dados em Parquet, ao mesmo tempo em que materializa estruturas dimensionais e fatos no banco relacional, priorizando simplicidade de consulta, integridade e desempenho para análises exploratórias no escopo das estruturas materializadas. A execução automatizada e observável com Apache Airflow e a padronização do ambiente via Docker contribuíram para reprodutibilidade e controle operacional, aspectos relevantes no contexto acadêmico e aderentes a práticas de engenharia utilizadas em cenários reais.
+
+Nas seções a seguir, apresentam-se as conclusões, as contribuições e possibilidades de evolução do trabalho.
+
+\section{Conclusões}
+\label{sec:conclusoes}
+
+O objetivo geral de estruturar dados táticos despadronizados em um repositório analítico confiável foi atingido. Conforme detalhado no Capítulo~\ref{chap:desenvolvimento}, o \textit{pipeline} foi organizado em etapas de extração, transformação e carga, preservando dados brutos em Parquet e consolidando, no PostgreSQL, um modelo dimensional (esquema estrela) com dimensões conformadas e duas estruturas fato materializadas: \texttt{fact\_match} (grão no nível de partida) e \texttt{fact\_player\_event} (grão agregado no nível de \textit{partida, equipe, jogador e tipo de evento}).
+
+As validações apresentadas no Capítulo~\ref{chap:resultados} forneceram evidências de consistência estrutural (unicidade de chaves, ausência de órfãos e nulos em campos críticos), coerência quantitativa (contagens e cobertura do conjunto processado) e desempenho compatível com execução repetida em ambiente local e consultas exploratórias com junções diretas. Adicionalmente, a camada de consumo com Metabase demonstrou aplicabilidade prática do repositório dimensional por meio de visualizações e filtros conectados ao \textit{schema} \texttt{football}, evidenciando consumo por ferramenta analítica no escopo das estruturas materializadas.
+
+Conclui-se que o \textit{pipeline} proposto atua como habilitador de análises táticas ao reduzir o esforço recorrente de preparação de dados e ao disponibilizar estruturas padronizadas e reprodutíveis para consultas representativas do domínio. Com isso, analistas e pesquisadores podem concentrar esforços na interpretação do jogo e na formulação de hipóteses, em vez de lidar continuamente com a complexidade de ingestão, limpeza, normalização e resolução de identificadores.
+
+\subsection*{Limitações na conclusão}
+
+Apesar dos resultados positivos, algumas limitações devem ser destacadas, pois delimitam o alcance das evidências obtidas:
+\begin{itemize}
+    \item \textbf{Granularidade materializada no relacional}: o PostgreSQL armazena uma fato por partida e uma fato agregada por jogador e tipo de evento. Assim, análises que dependem de eventos individuais (por exemplo, sequências temporais, coordenadas detalhadas por evento e reconstrução fina de jogadas) requerem consulta à camada colunar em Parquet na \textit{stage}, preservada para esse nível de detalhe.
+    \item \textbf{Cobertura e heterogeneidade do dado aberto}: a cobertura de competições e temporadas no \textit{StatsBomb Open Data} é variável, o que pode limitar comparações diretas entre contextos distintos.
+    \item \textbf{Avaliação em ambiente local}: os resultados de desempenho e execução foram obtidos em ambiente de desenvolvimento; não foi realizada avaliação formal de escalabilidade em um cenário de produção com cargas concorrentes e alta disponibilidade.
+\end{itemize}
+
+\section{Contribuições do Trabalho}
+\label{sec:contribuicoes}
+
+As contribuições deste estudo são de natureza \textbf{aplicada e metodológica}, consistindo na proposição e documentação de um artefato de Engenharia de Dados, com evidências de funcionamento e critérios objetivos de validação. As principais contribuições podem ser sintetizadas em:
+
+\begin{itemize}
+    \item \textbf{\textit{Pipeline} ETL reprodutível e modular}: implementação de um fluxo completo (extração, transformação, carga e validação) com organização por responsabilidades, dependências controladas e execução automatizada via Airflow (Capítulo~\ref{chap:desenvolvimento}).
+    \item \textbf{Arquitetura híbrida Parquet + PostgreSQL}: materialização de uma estratégia que preserva dados em alta granularidade em Parquet e consolida um repositório dimensional relacional voltado a consultas SQL e consumo por BI, equilibrando rastreabilidade, flexibilidade e desempenho.
+    \item \textbf{Modelo dimensional orientado ao domínio tático}: criação de dimensões conformadas e fatos com grãos explícitos, incluindo a fato agregada \texttt{fact\_player\_event}, que viabiliza análises por jogador e tipo de evento sem exigir materialização de todos os eventos individuais no relacional.
+    \item \textbf{Validação objetiva e evidências documentadas}: aplicação de verificações estruturais, quantitativas e de desempenho (incluindo consultas com \texttt{EXPLAIN ANALYZE}) e registro de evidências, sustentando um conjunto de resultados reprodutíveis para trabalhos e projetos similares (Capítulo~\ref{chap:resultados}).
+    \item \textbf{Camada de consumo analítico demonstrativa}: configuração e uso do Metabase conectado ao repositório dimensional, evidenciando que os dados estruturados suportam exploração e visualização no escopo das estruturas materializadas, sem necessidade de processamento adicional sobre os dados brutos para essas perguntas.
+\end{itemize}
+
+\section{Trabalhos Futuros}
+\label{sec:trabalhos_futuros}
+
+Como continuidade natural deste trabalho, sugerem-se evoluções alinhadas ao foco em Engenharia de Dados, mantendo a coerência com a arquitetura e com o domínio:
+
+\begin{itemize}
+    \item \textbf{Expansão controlada da granularidade no relacional}: materialização opcional de fatos em nível mais fino (por exemplo, uma \texttt{fact\_event} particionada por competição/temporada e/ou data) para suportar análises que dependem de eventos individuais, mantendo estratégias de particionamento e índices para viabilizar escala.
+    \item \textbf{Evolução das validações para testes de dados}: formalização de regras de qualidade como testes automatizados (por exemplo, checagens de nulos, chaves, faixas e volumetria por execução), acopladas ao \textit{pipeline} e registradas por execução para auditoria.
+    \item \textbf{Observabilidade e governança}: aprimorar métricas e logs (tempo por etapa, volume por partição, contagem de faltantes) e incorporar linhagem simplificada, fortalecendo rastreabilidade para uso contínuo.
+    \item \textbf{Orquestração e execução em ambiente escalável}: migração do \textit{stack} para execução em nuvem ou infraestrutura gerenciada, explorando serviços de armazenamento e bancos gerenciados para maior escalabilidade e disponibilidade, preservando o desenho reprodutível do \textit{pipeline}.
+    \item \textbf{Integração com novas fontes}: enriquecimento do repositório com dados complementares (por exemplo, atributos contextuais de partidas, mercados, ou fontes físicas/posicionais quando disponíveis), ampliando a capacidade de cruzamentos analíticos mantendo padronização e conformidade de dimensões.
+\end{itemize}
+
+\bigskip
+Este capítulo consolidou as conclusões do estudo, destacou as contribuições aplicadas do \textit{pipeline} e do modelo dimensional implementados e indicou caminhos de evolução coerentes com o foco em Engenharia de Dados, reforçando a adequação da solução para estruturar dados táticos e viabilizar análises reprodutíveis no escopo proposto.
+
+% ============================================================
+% REFERÊNCIAS
+% ============================================================
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Referências}
+\bibliografia
+
+% ============================================================
+% ANEXOS
+% ============================================================
+
+\chapter{Anexos}
+\label{chap:anexos}
+
+\section{Anexo A – Termos de Uso do StatsBomb Open Data}
+\label{sec:anexo_statsbomb_licenca}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{fig/anexo_statsbomb_licenca.png}
+\caption{Trecho dos termos de uso do repositório StatsBomb Open Data}
+\label{fig:anexo_statsbomb_licenca}
+\end{figure}
+
+\section*{Anexo B – Evidência de versionamento do projeto}
+\addcontentsline{toc}{section}{Anexo B – Evidência de versionamento do projeto}
+
+Este anexo apresenta a evidência do controle de versionamento do projeto desenvolvido neste trabalho. A Figura~\ref{fig:anexo_git_commit} demonstra o resultado dos comandos executados no repositório Git, identificando o \textit{commit} utilizado durante o desenvolvimento e validação do \textit{pipeline} ETL.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{fig/anexo_git_commit.png}
+\caption{Evidência do \textit{commit} utilizado no projeto por meio dos comandos \texttt{git rev-parse HEAD} e \texttt{git log -1}}
+\label{fig:anexo_git_commit}
+\end{figure}
+
+\section*{Anexo C – Evidência de contagem das partidas (Tabela 4.1)}
+\addcontentsline{toc}{section}{Anexo C – Evidência de contagem das partidas (Tabela 4.1)}
+
+\noindent A listagem a seguir apresenta a saída do console com a contagem automática das partidas exclusivamente para as competições selecionadas neste estudo. A contagem foi obtida diretamente a partir dos arquivos processados pelo \textit{pipeline} ETL e fundamenta os quantitativos apresentados na Tabela~\ref{tab:competicoes}.
+
+\lstinputlisting[
+  basicstyle=\small\ttfamily,
+  frame=single,
+  numbers=left,
+  numberstyle=\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  firstline=2,
+  lastline=9,
+  caption={Saída do console com contagem de partidas para as competições selecionadas},
+  label={lst:contagem_partidas_selecionadas}
+]{anexos/evidencia_tabela_4_1.txt}
+
+\section*{Anexo D – Evidência de disponibilidade de Dados 360 no recorte}
+\addcontentsline{toc}{section}{Anexo D – Evidência de disponibilidade de Dados 360 no recorte}
+
+A listagem a seguir apresenta a saída do console com a contagem automática de partidas no recorte selecionado e a quantidade de partidas com Dados 360, identificadas a partir da existência de arquivos \texttt{*\_frames.parquet} no diretório \texttt{data/raw/frames}. Esta evidência fundamenta o percentual apresentado na Seção~\ref{sec:fontes_dados}.
+
+\lstinputlisting[
+  basicstyle=\small\ttfamily,
+  frame=single,
+  numbers=left,
+  numberstyle=\scriptsize,
+  breaklines=true,
+  columns=fullflexible,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  caption={Saída do console com total de partidas e percentual de Dados 360 no recorte},
+  label={lst:evidencia_360_recorte}
+]{anexos/evidencia_360_recorte.txt}
+
+\end{document}

@@ -1,0 +1,39 @@
+[2026-02-03T04:10:38.663+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-03T04:10:38.838+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_football_pipeline_real.validate_dw_objective manual__2026-02-03T01:32:45.704981+00:00 [queued]>
+[2026-02-03T04:10:38.877+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_football_pipeline_real.validate_dw_objective manual__2026-02-03T01:32:45.704981+00:00 [queued]>
+[2026-02-03T04:10:38.878+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-02-03T04:10:38.927+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): validate_dw_objective> on 2026-02-03 01:32:45.704981+00:00
+[2026-02-03T04:10:38.959+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=24784) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-02-03T04:10:38.963+0000] {standard_task_runner.py:64} INFO - Started process 24785 to run task
+[2026-02-03T04:10:38.966+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_football_pipeline_real', 'validate_dw_objective', 'manual__2026-02-03T01:32:45.704981+00:00', '--job-id', '37', '--raw', '--subdir', 'DAGS_FOLDER/etl_football_pipeline_real.py', '--cfg-path', '/tmp/tmp0v2w0yj8']
+[2026-02-03T04:10:38.976+0000] {standard_task_runner.py:91} INFO - Job 37: Subtask validate_dw_objective
+[2026-02-03T04:10:39.163+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_football_pipeline_real.validate_dw_objective manual__2026-02-03T01:32:45.704981+00:00 [running]> on host adc59dd3b5b2
+[2026-02-03T04:10:39.611+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_football_pipeline_real' AIRFLOW_CTX_TASK_ID='validate_dw_objective' AIRFLOW_CTX_EXECUTION_DATE='2026-02-03T01:32:45.704981+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-03T01:32:45.704981+00:00'
+[2026-02-03T04:10:39.619+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-03T04:10:39.834+0000] {base.py:84} INFO - Using connection ID '***_postgres' for task execution.
+[2026-02-03T04:10:40.221+0000] {logging_mixin.py:188} INFO - == CONTAGENS POR TABELA (schema ***) ==
+[2026-02-03T04:10:40.222+0000] {logging_mixin.py:188} INFO - ***.dim_competition: 21
+[2026-02-03T04:10:40.223+0000] {logging_mixin.py:188} INFO - ***.dim_event_type: 35
+[2026-02-03T04:10:40.223+0000] {logging_mixin.py:188} INFO - ***.dim_player: 10803
+[2026-02-03T04:10:40.223+0000] {logging_mixin.py:188} INFO - ***.dim_season: 75
+[2026-02-03T04:10:40.224+0000] {logging_mixin.py:188} INFO - ***.dim_team: 312
+[2026-02-03T04:10:40.224+0000] {logging_mixin.py:188} INFO - ***.fact_match: 3464
+[2026-02-03T04:10:40.226+0000] {logging_mixin.py:188} INFO - ***.fact_player_event: 1108806
+[2026-02-03T04:10:40.233+0000] {logging_mixin.py:188} INFO - == CHECKS OBJETIVOS (NULLs) ==
+[2026-02-03T04:10:40.284+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_match.match_id: 0
+[2026-02-03T04:10:40.290+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_match.competition_id: 0
+[2026-02-03T04:10:40.298+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_match.season_id: 0
+[2026-02-03T04:10:40.303+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_match.home_team_id: 3464
+[2026-02-03T04:10:40.314+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_match.away_team_id: 3464
+[2026-02-03T04:10:40.319+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_player_event.match_id: 0
+[2026-02-03T04:10:40.325+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_player_event.team_id: 0
+[2026-02-03T04:10:40.336+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_player_event.player_id: 0
+[2026-02-03T04:10:40.341+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_player_event.event_type_id: 0
+[2026-02-03T04:10:40.479+0000] {logging_mixin.py:188} INFO - NULLs ***.fact_player_event.event_count: 0
+[2026-02-03T04:10:40.480+0000] {logging_mixin.py:188} INFO - == TEMPO VALIDACAO (s): 0.81 ==
+[2026-02-03T04:10:40.481+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-02-03T04:10:40.481+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-03T04:10:40.518+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_***_pipeline_real, task_id=validate_dw_objective, run_id=manual__2026-02-03T01:32:45.704981+00:00, execution_date=20260203T013245, start_date=20260203T041038, end_date=20260203T041040
+[2026-02-03T04:10:40.583+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-02-03T04:10:40.639+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-03T04:10:40.644+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

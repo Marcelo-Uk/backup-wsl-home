@@ -1,0 +1,40 @@
+[2026-01-29T00:56:48.587+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-29T00:56:48.676+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T00:56:47.846597+00:00 [queued]>
+[2026-01-29T00:56:48.695+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T00:56:47.846597+00:00 [queued]>
+[2026-01-29T00:56:48.697+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-01-29T00:56:48.733+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): extract_statsbomb> on 2026-01-29 00:56:47.846597+00:00
+[2026-01-29T00:56:48.756+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_football_pipeline_real', 'extract_statsbomb', 'manual__2026-01-29T00:56:47.846597+00:00', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/etl_football_pipeline_real.py', '--cfg-path', '/tmp/tmp9s_wqig7']
+[2026-01-29T00:56:48.764+0000] {standard_task_runner.py:91} INFO - Job 12: Subtask extract_statsbomb
+[2026-01-29T00:56:48.768+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=268) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-01-29T00:56:48.769+0000] {standard_task_runner.py:64} INFO - Started process 269 to run task
+[2026-01-29T00:56:48.920+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_football_pipeline_real.extract_statsbomb manual__2026-01-29T00:56:47.846597+00:00 [running]> on host 95a0d53d6f3e
+[2026-01-29T00:56:49.252+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_football_pipeline_real' AIRFLOW_CTX_TASK_ID='extract_statsbomb' AIRFLOW_CTX_EXECUTION_DATE='2026-01-29T00:56:47.846597+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-29T00:56:47.846597+00:00'
+[2026-01-29T00:56:49.254+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-29T00:56:49.403+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-29T00:56:49.408+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        set -euo pipefail\n        cd /opt/etl/football-pipeline\n        set -a\n        source /opt/***/config/.env.football\n        set +a\n        python -u etl_pipeline/extract/extract_statsbomb.py\n        ']
+[2026-01-29T00:56:49.443+0000] {subprocess.py:86} INFO - Output:
+[2026-01-29T00:56:54.860+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-01-29T00:56:54.861+0000] {subprocess.py:93} INFO -   File "/opt/etl/football-pipeline/etl_pipeline/extract/extract_statsbomb.py", line 15, in <module>
+[2026-01-29T00:56:54.862+0000] {subprocess.py:93} INFO -     from loguru import logger
+[2026-01-29T00:56:54.862+0000] {subprocess.py:93} INFO - ModuleNotFoundError: No module named 'loguru'
+[2026-01-29T00:56:55.006+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-01-29T00:56:55.007+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-29T00:56:55.026+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-01-29T00:56:55.032+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=etl_football_pipeline_real, task_id=extract_statsbomb, run_id=manual__2026-01-29T00:56:47.846597+00:00, execution_date=20260129T005647, start_date=20260129T005648, end_date=20260129T005655
+[2026-01-29T00:56:55.056+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 12 for task extract_statsbomb (Bash command failed. The command returned a non-zero exit code 1.; 269)
+[2026-01-29T00:56:55.094+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-01-29T00:56:55.126+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-29T00:56:55.131+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

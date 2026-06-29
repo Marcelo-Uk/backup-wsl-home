@@ -1,0 +1,139 @@
+🔎 Panorama da Etapa de Extração
+
+Objetivo: Obter os dados abertos da StatsBomb (competitions → matches → events / lineups / frames) e salvá‑los no diretório data/raw de forma reprodutível para que a etapa de Transformação leia depois.
+
+Fontes / Ferramentas:
+
+    Biblioteca statsbombpy (já instalada).
+
+    Diretório de saída configurado no .env: RAW_DIR=data/raw.
+
+    PostgreSQL não é usado ainda (só salvamos em arquivos Parquet/JSON).
+
+Estratégia técnica:
+
+    Listar competições e temporadas disponíveis.
+
+    Iterar por cada par (competition_id, season_id) e coletar partidas.
+
+    Para cada match_id, extrair:
+
+        events (sb.events)
+
+        lineups (sb.lineups)
+
+        frames (freeze frames 360) – se disponíveis (sb.frames), ignorar erros se não existir.
+
+    Salvar cada “tabela” em disco:
+
+        arquivos agregados: competitions.parquet, matches.parquet
+
+        por partida: events/<match_id>_events.parquet, lineups/<match_id>_lineups.parquet, frames/<match_id>_frames.parquet
+
+    Idempotência: se o arquivo já existe, pular (evita downloads repetidos).
+
+    Logging: mensagens claras no terminal (usando loguru).
+
+Depois de validar a extração, partimos para a Transformação.
+
+------------------------
+
+✅ Passo a passo
+
+1. Garantir variáveis de ambiente
+
+Abra o .env e confirme:
+
+RAW_DIR=data/raw
+
+Crie subpastas:
+
+mkdir -p data/raw/{events,lineups,frames}
+
+2. Utilitário de paths e logging
+
+Crie etl_pipeline/utils/paths.py:
+
+# etl_pipeline/utils/paths.py
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+RAW_DIR = os.getenv("RAW_DIR", "data/raw")
+
+def ensure_dirs():
+    for sub in ["", "events", "lineups", "frames"]:
+        os.makedirs(os.path.join(RAW_DIR, sub), exist_ok=True)
+
+def raw_path(*parts) -> str:
+    """Monta caminho dentro de RAW_DIR."""
+    return os.path.join(RAW_DIR, *parts)
+
+3. Script para listar competições (opcional, ajuda a explorar)
+
+Crie etl_pipeline/extract/list_competitions.py:
+
+from statsbombpy import sb
+
+def main():
+    comps = sb.competitions()
+    # Mostrar apenas colunas principais para facilitar leitura
+    print(comps[["competition_id", "competition_name", "season_id", "season_name"]])
+
+if __name__ == "__main__":
+    main()
+
+Execute:
+
+python etl_pipeline/extract/list_competitions.py | head
+
+Anote quais competition_id / season_id você realmente quer (se quiser limitar).
+Caso não queira limitar, o script principal fará para todas as combinações.
+
+4. Script principal de extração
+
+Crie etl_pipeline/extract/extract_statsbomb.py
+
+--------------------------------------
+
+5. Executar a extração
+
+Tudo (todas as competições):
+
+source venv/bin/activate
+python etl_pipeline/extract/extract_statsbomb.py
+
+Somente competições específicas (ex.: competition_id=43, season_id=3 e competition_id=2, season_id=44):
+
+python etl_pipeline/extract/extract_statsbomb.py 43:3 2:44
+
+    A primeira execução pode demorar alguns minutos dependendo da quantidade de partidas.
+
+6. Verificar arquivos
+
+Liste alguns arquivos:
+
+ls -1 data/raw | head
+ls -1 data/raw/events | head
+
+Visualize um DataFrame rapidamente:
+
+python - <<'PY'
+import pandas as pd
+df = pd.read_parquet("data/raw/competitions.parquet")
+print(df.head())
+PY
+
+7. Versionar (exceto dados brutos)
+
+Adicione ao .gitignore para não versionar dados:
+
+data/raw/
+
+Commit:
+
+git add etl_pipeline/utils/paths.py etl_pipeline/extract/*.py .gitignore
+git commit -m "feat: extração StatsBomb (competitions, matches, events, lineups, frames)"
+
+Se quiser manter apenas metadados (ex.: lista de competições) pode copiar manualmente.

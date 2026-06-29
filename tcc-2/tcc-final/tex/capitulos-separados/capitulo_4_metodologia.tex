@@ -1,0 +1,786 @@
+\chapter{Metodologia}
+\label{chap:metodologia}
+
+Este capítulo apresenta, com detalhes, a metodologia utilizada para o desenvolvimento do pipeline ETL para estruturação de dados táticos no futebol. São descritas as fontes de dados utilizadas, a arquitetura do pipeline, o modelo dimensional implementado, as ferramentas e tecnologias adotadas, além da metodologia de validação planejada.
+
+% --- Seção 4.1 ---
+\section{Fontes de Dados Utilizadas}
+\label{sec:fontes_dados}
+
+A principal fonte de dados utilizada neste trabalho é o StatsBomb Open Data, um conjunto de dados de eventos detalhados de partidas de futebol disponibilizado gratuitamente pela empresa StatsBomb para fins de pesquisa e análise.
+
+\subsection{Visão Geral do StatsBomb Open Data}
+
+O StatsBomb Open Data é um repositório de dados táticos de futebol que inclui informações detalhadas sobre eventos de jogo, escalações e, para partidas selecionadas, dados de posicionamento de jogadores (dados 360). Conforme descrito pela própria StatsBomb (n.d.), o objetivo da disponibilização desses dados é "fomentar a pesquisa, a educação e o desenvolvimento de novas abordagens analíticas no futebol".
+
+\subsection{Formato e Estrutura dos Dados}
+
+Os dados são fornecidos no formato JSON (JavaScript Object Notation), organizados em uma estrutura hierárquica de arquivos. A estrutura completa do repositório é a seguinte:
+
+\begin{itemize}
+    \item \textbf{competitions.json}: Arquivo central que lista todas as competições e temporadas disponíveis, com metadados como IDs de competição, IDs de temporada, país, nome da competição e gênero. Este arquivo tem aproximadamente 31,5 KB (963 linhas).
+    
+    \item \textbf{matches/}: Diretório com arquivos de partidas organizados por competição, seguindo a estrutura \texttt{/matches/\{competition\_id\}/\{season\_id\}.json}. Cada arquivo contém detalhes de todas as partidas de uma temporada específica, incluindo data, estádio, equipes e resultado.
+    
+    \item \textbf{events/}: Diretório com arquivos de eventos de cada partida, seguindo a estrutura \texttt{/events/\{match\_id\}.json}. Cada arquivo contém todos os eventos registrados em uma partida, como passes, chutes, dribles e desarmes, com informações detalhadas sobre localização, jogador e resultado.
+    
+    \item \textbf{lineups/}: Diretório com arquivos de escalações de cada partida, seguindo a estrutura \texttt{/lineups/\{match\_id\}.json}. Contém informações sobre jogadores titulares, reservas e formação tática.
+    
+    \item \textbf{three-sixty/}: Diretório com dados 360 para partidas selecionadas, seguindo a estrutura \texttt{/three-sixty/\{match\_id\}.json}. Contém "instantâneos" da posição de todos os jogadores em momentos específicos do jogo.
+\end{itemize}
+
+\subsection{Caracterização dos Dados}
+
+O conjunto de dados utilizado neste trabalho apresenta as seguintes características:
+
+\begin{itemize}
+    \item \textbf{Volume}: O repositório completo contém aproximadamente 3.000+ partidas, resultando em milhões de eventos individuais.
+    
+    \item \textbf{Competições}: Inclui ligas importantes como Bundesliga, La Liga, Premier League, Copa do Mundo, Eurocopa, entre outras.
+    
+    \item \textbf{Temporadas}: Varia por competição, mas inclui dados recentes (até 2024) e históricos.
+    
+    \item \textbf{Dados 360}: Disponível para aproximadamente 20\% das partidas, oferecendo informações sobre o posicionamento de todos os jogadores em momentos específicos.
+    
+    \item \textbf{Tipos de Eventos}: Inclui mais de 40 tipos diferentes de eventos, como passes, chutes, dribles, desarmes, duelos, interrupções, faltas, cartões, substituições, gols e defesas do goleiro.
+\end{itemize}
+
+Para este trabalho, foram selecionadas cinco competições principais, conforme detalhado na Tabela \ref{tab:competicoes}.
+
+\begin{table}[h]
+\centering
+\caption{Competições utilizadas do StatsBomb Open Data}
+\label{tab:competicoes}
+\begin{tabular}{|c|l|l|c|c|}
+\hline
+\textbf{ID} & \textbf{Competição} & \textbf{Temporada} & \textbf{Partidas} & \textbf{Dados 360} \\
+\hline
+9 & Bundesliga & 2023/2024 & 306 & Sim \\
+11 & La Liga & 2023/2024 & 380 & Sim \\
+43 & FIFA World Cup & 2022 & 64 & Sim \\
+37 & UEFA Euro & 2024 & 51 & Sim \\
+72 & Copa America & 2024 & 32 & Parcial \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Método de Obtenção}
+
+Os dados foram obtidos diretamente do repositório GitHub oficial da StatsBomb (\url{https://github.com/statsbomb/open-data}), através de clonagem do repositório Git. O snapshot utilizado data de julho de 2025. O repositório é atualizado periodicamente pela StatsBomb com novas partidas e competições, mas para garantir a reprodutibilidade deste trabalho, foi utilizada uma versão específica (commit \texttt{03d3ff7}).
+
+\subsection{Exemplo de Estrutura JSON}
+
+Para ilustrar a complexidade e riqueza dos dados, a Listagem \ref{lst:json_exemplo} apresenta um exemplo simplificado de um evento de passe extraído dos dados.
+
+\begin{lstlisting}[caption={Exemplo simplificado de evento de passe no formato JSON},label={lst:json_exemplo},language=json]
+{
+  "id": "8658063b-19e8-4f5c-8461-aaee1271a5b8",
+  "index": 5,
+  "period": 1,
+  "timestamp": "00:00:05.921",
+  "minute": 0,
+  "second": 5,
+  "type": {
+    "id": 30,
+    "name": "Pass"
+  },
+  "possession": 2,
+  "possession_team": {
+    "id": 972,
+    "name": "Bayern Munich"
+  },
+  "team": {
+    "id": 972,
+    "name": "Bayern Munich"
+  },
+  "player": {
+    "id": 5463,
+    "name": "Joshua Kimmich"
+  },
+  "position": {
+    "id": 10,
+    "name": "Center Defensive Midfield"
+  },
+  "location": [61, 40],
+  "pass": {
+    "recipient": {
+      "id": 5574,
+      "name": "Leon Goretzka"
+    },
+    "length": 12.083,
+    "angle": 0.5236,
+    "height": {
+      "id": 1,
+      "name": "Ground Pass"
+    },
+    "end_location": [70, 46]
+  }
+}
+\end{lstlisting}
+
+\subsection{Desafios Específicos dos Dados}
+
+Os dados do StatsBomb apresentam desafios particulares que precisam ser considerados no desenvolvimento do pipeline ETL:
+
+\begin{itemize}
+    \item Estrutura JSON aninhada e complexa, com diferentes níveis de profundidade
+    \item Diferentes tipos de eventos com estruturas variáveis (um evento de passe tem atributos diferentes de um chute)
+    \item Coordenadas espaciais que precisam de normalização para análise consistente
+    \item Integração entre eventos regulares e dados 360, disponíveis apenas para um subconjunto de partidas
+    \item Necessidade de derivar métricas táticas a partir dos eventos brutos
+\end{itemize}
+
+% --- Seção 4.2 ---
+\section{Arquitetura do Pipeline de Dados}
+\label{sec:arquitetura_pipeline}
+
+O pipeline ETL desenvolvido para estruturação de dados táticos no futebol segue um fluxo sequencial com três etapas principais: Extração, Transformação e Carga. Esta seção detalha a arquitetura do pipeline, seus componentes e o fluxo de dados.
+
+\subsection{Visão Geral do Fluxo}
+
+O pipeline foi projetado para processar dados de eventos e dados 360 de forma integrada, permitindo análises táticas avançadas que combinam informações de eventos (passes, chutes, etc.) com o contexto posicional dos jogadores. A Figura \ref{fig:pipeline_diagram} apresenta o diagrama completo do pipeline.
+
+\begin{figure}[h]
+\centering
+% Aqui seria inserida a imagem do diagrama do pipeline
+\caption{Diagrama do pipeline ETL para dados táticos de futebol}
+\label{fig:pipeline_diagram}
+\end{figure}
+
+Conforme ilustrado na Figura \ref{fig:pipeline_diagram}, o pipeline é composto por módulos interconectados que processam os dados de forma sequencial, com pontos de validação entre as etapas principais.
+
+\subsection{Etapa de Extração (Extract)}
+
+A etapa de extração é responsável por obter os dados brutos da fonte StatsBomb e prepará-los para processamento.
+
+\subsubsection{Obtenção dos Dados}
+
+O processo de obtenção dos dados é implementado no script \texttt{extract\_data.py}, cuja função principal \texttt{fetch\_statsbomb\_data(competitions, seasons)} realiza:
+
+\begin{itemize}
+    \item Clonagem do repositório StatsBomb Open Data via Git
+    \item Alternativamente, download direto dos arquivos JSON via API GitHub
+    \item Armazenamento local dos arquivos JSON em estrutura hierárquica preservada
+\end{itemize}
+
+\subsubsection{Leitura e Parsing}
+
+A leitura e interpretação dos arquivos JSON é realizada pelo script \texttt{parse\_json.py}, que implementa as seguintes funções principais:
+
+\begin{itemize}
+    \item \texttt{load\_competitions()}: Carrega e parseia o arquivo competitions.json
+    \item \texttt{load\_matches(competition\_id, season\_id)}: Carrega partidas de uma competição/temporada
+    \item \texttt{load\_events(match\_id)}: Carrega eventos de uma partida específica
+    \item \texttt{load\_lineups(match\_id)}: Carrega escalações de uma partida
+    \item \texttt{load\_360\_data(match\_id)}: Carrega dados 360 quando disponíveis
+\end{itemize}
+
+O processo converte os JSONs em estruturas de dados Python (dicionários e listas) e posteriormente em DataFrames Pandas para manipulação mais eficiente.
+
+\subsubsection{Desafios da Extração}
+
+Os principais desafios enfrentados nesta etapa incluem:
+
+\begin{itemize}
+    \item Gerenciamento de dependências entre arquivos (competitions → matches → events/lineups/360)
+    \item Tratamento de arquivos ausentes (nem todas as partidas têm dados 360)
+    \item Validação da integridade dos JSONs (alguns podem estar corrompidos ou incompletos)
+    \item Gerenciamento de memória ao carregar grandes volumes de dados
+\end{itemize}
+
+\subsection{Etapa de Transformação (Transform)}
+
+A etapa de transformação é o núcleo do pipeline, onde os dados brutos são processados, limpos, enriquecidos e estruturados para análise.
+
+\subsubsection{Normalização e Limpeza}
+
+O script \texttt{transform\_data.py} implementa as funções de normalização e limpeza:
+
+\begin{itemize}
+    \item \texttt{normalize\_events(events\_df)}: Padroniza estrutura de eventos
+    \item \texttt{normalize\_coordinates(events\_df)}: Converte coordenadas para formato padrão
+    \item \texttt{clean\_player\_names(df)}: Padroniza nomes de jogadores
+    \item \texttt{handle\_missing\_values(df)}: Trata valores ausentes
+\end{itemize}
+
+O processo inclui expansão de campos JSON aninhados em colunas planas, padronização de tipos de dados, correção de inconsistências e remoção de duplicatas e dados inválidos.
+
+\subsubsection{Enriquecimento e Derivação}
+
+O script \texttt{enrich\_data.py} implementa as funções de enriquecimento e derivação:
+
+\begin{itemize}
+    \item \texttt{calculate\_event\_metrics(events\_df)}: Calcula métricas por evento
+    \item \texttt{derive\_tactical\_features(events\_df, threesixty\_df)}: Deriva características táticas
+    \item \texttt{calculate\_possession\_chains(events\_df)}: Identifica sequências de posse
+    \item \texttt{add\_temporal\_context(events\_df)}: Adiciona contexto temporal
+\end{itemize}
+
+Nesta etapa são calculadas métricas derivadas (distância de passes, ângulos, etc.), integrados dados de eventos com dados 360 para contexto posicional, identificados padrões táticos (pressão, linhas de passe, etc.) e agregados eventos em sequências significativas.
+
+\subsubsection{Estruturação Dimensional}
+
+O script \texttt{dimensional\_transform.py} implementa as funções para estruturação dimensional:
+
+\begin{itemize}
+    \item \texttt{create\_fact\_events(events\_df)}: Cria tabela fato de eventos
+    \item \texttt{create\_dim\_player(events\_df, lineups\_df)}: Cria dimensão de jogadores
+    \item \texttt{create\_dim\_team(events\_df)}: Cria dimensão de equipes
+    \item \texttt{create\_dim\_match(matches\_df)}: Cria dimensão de partidas
+    \item \texttt{create\_dim\_event\_type(events\_df)}: Cria dimensão de tipos de eventos
+    \item \texttt{create\_dim\_location(events\_df)}: Cria dimensão de localização
+\end{itemize}
+
+Esta etapa transforma os dados normalizados em estrutura dimensional (Star Schema), gera chaves surrogate para dimensões, cria hierarquias dimensionais e prepara tabelas para carga no banco de dados.
+
+\subsubsection{Desafios da Transformação}
+
+Os principais desafios desta etapa incluem:
+
+\begin{itemize}
+    \item Normalização de estruturas JSON complexas e variáveis
+    \item Tratamento de diferentes tipos de eventos com atributos específicos
+    \item Integração coerente entre dados de eventos e dados 360
+    \item Derivação de métricas táticas significativas a partir de dados brutos
+    \item Manutenção da integridade referencial entre fatos e dimensões
+\end{itemize}
+
+\subsection{Etapa de Carga (Load)}
+
+A etapa final do pipeline é responsável por armazenar os dados transformados em um banco de dados relacional, seguindo o modelo dimensional projetado.
+
+\subsubsection{Preparação do Banco de Dados}
+
+O script \texttt{setup\_database.py} implementa as funções para preparação do banco de dados:
+
+\begin{itemize}
+    \item \texttt{create\_database\_schema()}: Cria o esquema do banco de dados
+    \item \texttt{create\_tables()}: Cria as tabelas dimensionais e de fatos
+    \item \texttt{create\_indexes()}: Cria índices para otimização de consultas
+\end{itemize}
+
+O processo inclui conexão com o PostgreSQL, execução de scripts DDL para criação de tabelas, configuração de constraints e índices, e preparação de procedimentos de validação.
+
+\subsubsection{Carregamento de Dados}
+
+O script \texttt{load\_data.py} implementa as funções para carregamento de dados:
+
+\begin{itemize}
+    \item \texttt{load\_dimension\_tables(dimensions\_dict)}: Carrega tabelas de dimensão
+    \item \texttt{load\_fact\_tables(facts\_dict)}: Carrega tabelas de fatos
+    \item \texttt{validate\_loaded\_data()}: Valida integridade dos dados carregados
+\end{itemize}
+
+O processo segue a ordem correta de carregamento (dimensões primeiro, seguindo hierarquia, depois fatos), verifica a integridade referencial e realiza o commit das transações.
+
+\subsubsection{Desafios da Carga}
+
+Os principais desafios desta etapa incluem:
+
+\begin{itemize}
+    \item Gerenciamento de grandes volumes de dados (especialmente eventos)
+    \item Manutenção da integridade referencial entre tabelas
+    \item Otimização de performance para consultas analíticas
+    \item Estratégias de atualização incremental para novos dados
+\end{itemize}
+
+\subsection{Orquestração do Pipeline}
+
+A orquestração completa do pipeline é implementada no script \texttt{run\_pipeline.py}, que oferece as seguintes funções principais:
+
+\begin{itemize}
+    \item \texttt{run\_full\_pipeline(config)}: Executa o pipeline completo
+    \item \texttt{run\_extract\_only(config)}: Executa apenas a etapa de extração
+    \item \texttt{run\_transform\_only(config)}: Executa apenas a etapa de transformação
+    \item \texttt{run\_load\_only(config)}: Executa apenas a etapa de carga
+\end{itemize}
+
+O processo inclui configuração de parâmetros (competições, temporadas, etc.), execução sequencial das etapas, logging de progresso e erros, e medição de métricas de desempenho.
+
+\subsection{Métricas de Sucesso}
+\label{subsec:metricas_sucesso}
+
+O desempenho e a qualidade do pipeline são avaliados através das seguintes métricas:
+
+\subsubsection{Tempo de Execução}
+
+\begin{itemize}
+    \item \textbf{Medição}: Cronometragem de cada etapa e do pipeline completo
+    \item \textbf{Ferramenta}: Módulo \texttt{time} do Python e logs de execução
+    \item \textbf{Objetivo}: Processamento completo em menos de 30 minutos para 10 partidas
+\end{itemize}
+
+\subsubsection{Volume de Dados Processados}
+
+\begin{itemize}
+    \item \textbf{Medição}: Contagem de registros em cada etapa do pipeline
+    \item \textbf{Ferramenta}: Contadores internos e queries SQL
+    \item \textbf{Objetivo}: Processamento de 100\% dos eventos disponíveis sem perdas
+\end{itemize}
+
+\subsubsection{Integridade e Conformidade}
+
+\begin{itemize}
+    \item \textbf{Medição}: Validação da integridade referencial e conformidade com o modelo
+    \item \textbf{Ferramenta}: Scripts de validação e constraints do banco de dados
+    \item \textbf{Objetivo}: Zero violações de integridade referencial
+\end{itemize}
+
+\subsubsection{Ausência de Erros}
+
+\begin{itemize}
+    \item \textbf{Medição}: Monitoramento de exceções e erros durante a execução
+    \item \textbf{Ferramenta}: Sistema de logging e tratamento de exceções
+    \item \textbf{Objetivo}: Zero falhas críticas, tratamento adequado de exceções não-críticas
+\end{itemize}
+
+\subsubsection{Usabilidade para Análise}
+
+\begin{itemize}
+    \item \textbf{Medição}: Avaliação da facilidade de consulta e análise dos dados processados
+    \item \textbf{Ferramenta}: Conjunto de queries analíticas pré-definidas
+    \item \textbf{Objetivo}: Execução de consultas analíticas complexas em menos de 5 segundos
+\end{itemize}
+
+% --- Seção 4.3 ---
+\section{Modelagem dos Dados}
+\label{sec:modelagem_dados}
+
+Esta seção apresenta a modelagem dimensional adotada para estruturar os dados táticos de futebol, detalhando o esquema estrela implementado, as tabelas fato e dimensões, e as vantagens desta abordagem.
+
+\subsection{Justificativa da Abordagem Dimensional}
+
+A modelagem dimensional foi escolhida para este projeto devido à sua eficácia comprovada para análises multidimensionais e consultas analíticas complexas. Conforme destacado por Kimball \& Ross (2013), o modelo dimensional oferece vantagens significativas para dados que precisam ser analisados por múltiplas perspectivas, como é o caso dos dados táticos de futebol.
+
+As principais razões para a adoção do modelo dimensional neste contexto são:
+
+\begin{itemize}
+    \item \textbf{Intuitividade}: A estrutura de fatos e dimensões reflete naturalmente como analistas táticos pensam sobre o jogo (eventos que ocorrem em determinados momentos, locais, envolvendo certos jogadores, etc.)
+    
+    \item \textbf{Performance}: O esquema estrela otimiza consultas analíticas complexas, permitindo agregações e filtragens eficientes
+    
+    \item \textbf{Flexibilidade}: Facilita a adição de novas dimensões ou métricas sem reestruturação completa do modelo
+    
+    \item \textbf{Consistência}: Promove uma visão unificada dos dados, com dimensões conformadas que podem ser reutilizadas em diferentes análises
+\end{itemize}
+
+\subsection{Diagrama do Esquema Estrela}
+
+A Figura \ref{fig:star_schema} apresenta o diagrama do Esquema Estrela implementado para os dados táticos de futebol.
+
+\begin{figure}[h]
+\centering
+% Aqui seria inserida a imagem do diagrama do Esquema Estrela
+\caption{Diagrama do Esquema Estrela para dados táticos de futebol}
+\label{fig:star_schema}
+\end{figure}
+
+Conforme ilustrado na Figura \ref{fig:star_schema}, o modelo dimensional implementado segue um Esquema Estrela clássico, com uma tabela fato central (Eventos) conectada a múltiplas tabelas de dimensão através de chaves estrangeiras.
+
+\subsection{Tabela Fato Principal}
+
+A tabela fato central, denominada \texttt{FACT\_EVENTS}, armazena todos os eventos táticos ocorridos durante as partidas, com granularidade no nível de evento individual. Cada linha representa um único evento (como um passe, chute, desarme, etc.) com suas métricas associadas e chaves para as dimensões relacionadas.
+
+Os principais atributos da tabela fato incluem:
+
+\begin{itemize}
+    \item \textbf{event\_id} (PK): Identificador único do evento
+    \item \textbf{match\_key} (FK): Referência à dimensão Partida
+    \item \textbf{player\_key} (FK): Referência à dimensão Jogador (executor do evento)
+    \item \textbf{team\_key} (FK): Referência à dimensão Equipe
+    \item \textbf{event\_type\_key} (FK): Referência à dimensão Tipo de Evento
+    \item \textbf{time\_key} (FK): Referência à dimensão Tempo
+    \item \textbf{location\_key} (FK): Referência à dimensão Localização
+    \item \textbf{possession\_key} (FK): Referência à dimensão Posse de Bola
+    \item \textbf{event\_timestamp}: Timestamp exato do evento
+    \item \textbf{duration\_seconds}: Duração do evento em segundos
+    \item \textbf{success\_flag}: Indicador de sucesso do evento (1=sucesso, 0=falha)
+    \item \textbf{x\_start}, \textbf{y\_start}: Coordenadas iniciais do evento
+    \item \textbf{x\_end}, \textbf{y\_end}: Coordenadas finais do evento (quando aplicável)
+    \item \textbf{distance}: Distância percorrida (em metros)
+    \item \textbf{angle}: Ângulo do movimento (em radianos)
+    \item \textbf{speed}: Velocidade estimada (em m/s)
+    \item \textbf{under\_pressure}: Indicador de pressão adversária (1=sim, 0=não)
+\end{itemize}
+
+Além disso, a tabela fato inclui métricas específicas para diferentes tipos de eventos, como comprimento de passe, Expected Goals (xG) para chutes, e tipo de duelo para eventos de duelo.
+
+\subsection{Tabelas de Dimensão}
+
+O modelo dimensional implementa as seguintes tabelas de dimensão:
+
+\subsubsection{DIM\_PLAYER (Dimensão Jogador)}
+
+Armazena informações sobre todos os jogadores envolvidos nos eventos, com atributos como:
+
+\begin{itemize}
+    \item \textbf{player\_key} (PK): Chave surrogate do jogador
+    \item \textbf{player\_id}: ID original do jogador na fonte
+    \item \textbf{player\_name}: Nome completo do jogador
+    \item \textbf{player\_nickname}: Apelido do jogador (quando disponível)
+    \item \textbf{birth\_date}: Data de nascimento
+    \item \textbf{nationality}: Nacionalidade
+    \item \textbf{height\_cm}: Altura em centímetros
+    \item \textbf{weight\_kg}: Peso em quilogramas
+    \item \textbf{preferred\_foot}: Pé preferido (direito/esquerdo/ambos)
+\end{itemize}
+
+\subsubsection{DIM\_TEAM (Dimensão Equipe)}
+
+Contém informações sobre as equipes participantes, com atributos como:
+
+\begin{itemize}
+    \item \textbf{team\_key} (PK): Chave surrogate da equipe
+    \item \textbf{team\_id}: ID original da equipe na fonte
+    \item \textbf{team\_name}: Nome da equipe
+    \item \textbf{country}: País da equipe
+    \item \textbf{domestic\_competition\_id}: ID da competição doméstica principal
+    \item \textbf{coach\_name}: Nome do técnico
+\end{itemize}
+
+\subsubsection{DIM\_MATCH (Dimensão Partida)}
+
+Armazena detalhes sobre cada partida, com atributos como:
+
+\begin{itemize}
+    \item \textbf{match\_key} (PK): Chave surrogate da partida
+    \item \textbf{match\_id}: ID original da partida na fonte
+    \item \textbf{competition\_id}: ID da competição
+    \item \textbf{season\_id}: ID da temporada
+    \item \textbf{home\_team\_key}, \textbf{away\_team\_key}: Chaves das equipes
+    \item \textbf{match\_date}: Data da partida
+    \item \textbf{match\_time}: Horário de início
+    \item \textbf{stadium}: Estádio onde ocorreu
+    \item \textbf{referee}: Árbitro principal
+    \item \textbf{home\_score}, \textbf{away\_score}: Gols das equipes
+    \item \textbf{has\_360\_data}: Indicador de disponibilidade de dados 360
+\end{itemize}
+
+\subsubsection{Outras Dimensões}
+
+O modelo inclui ainda as seguintes dimensões:
+
+\begin{itemize}
+    \item \textbf{DIM\_EVENT\_TYPE}: Classifica os diferentes tipos de eventos táticos
+    \item \textbf{DIM\_TIME}: Fornece contexto temporal para os eventos
+    \item \textbf{DIM\_LOCATION}: Representa as diferentes zonas do campo
+    \item \textbf{DIM\_POSSESSION}: Contextualiza os eventos dentro de sequências de posse
+\end{itemize}
+
+\subsection{Tabela-Resumo das Estruturas}
+
+A Tabela \ref{tab:estruturas} apresenta um resumo das principais estruturas do modelo dimensional.
+
+\begin{table}[h]
+\centering
+\caption{Resumo das estruturas do modelo dimensional}
+\label{tab:estruturas}
+\begin{tabular}{|l|l|c|c|l|}
+\hline
+\textbf{Tabela} & \textbf{Tipo} & \textbf{Registros Est.} & \textbf{Chaves} & \textbf{Principais Atributos} \\
+\hline
+FACT\_EVENTS & Fato & $\sim$3.000.000 & 7 FKs & event\_id, timestamp, coordenadas \\
+DIM\_PLAYER & Dimensão & $\sim$10.000 & - & player\_key, nome, nacionalidade \\
+DIM\_TEAM & Dimensão & $\sim$500 & - & team\_key, nome, país \\
+DIM\_MATCH & Dimensão & $\sim$3.000 & 2 FKs & match\_key, data, equipes, placar \\
+DIM\_EVENT\_TYPE & Dimensão & $\sim$50 & - & event\_type\_key, nome, categoria \\
+DIM\_TIME & Dimensão & $\sim$200 & - & time\_key, período, minuto \\
+DIM\_LOCATION & Dimensão & $\sim$100 & - & location\_key, zona, lado \\
+DIM\_POSSESSION & Dimensão & $\sim$150.000 & 1 FK & possession\_key, equipe, duração \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Vantagens da Modelagem Adotada}
+
+A modelagem dimensional adotada oferece diversas vantagens para a análise tática no futebol:
+
+\begin{itemize}
+    \item \textbf{Análise Multidimensional}: Permite analisar eventos por diferentes perspectivas (jogador, equipe, tempo, localização)
+    
+    \item \textbf{Agregações Eficientes}: Facilita cálculos de métricas agregadas como passes por zona, chutes por período, etc.
+    
+    \item \textbf{Drill-Down e Roll-Up}: Suporta navegação entre diferentes níveis de detalhe (da partida completa até eventos individuais)
+    
+    \item \textbf{Slice and Dice}: Permite filtrar e segmentar dados por qualquer combinação de dimensões
+    
+    \item \textbf{Extensibilidade}: O modelo pode ser expandido com novas dimensões ou fatos sem impactar a estrutura existente
+    
+    \item \textbf{Otimização para Consultas}: A estrutura é otimizada para consultas analíticas complexas comuns em análise tática
+\end{itemize}
+
+Esta modelagem dimensional foi projetada especificamente para atender às necessidades de análise tática no futebol, permitindo que analistas e pesquisadores explorem padrões, tendências e insights a partir dos dados estruturados de forma intuitiva e eficiente.
+
+% --- Seção 4.4 ---
+\section{Ferramentas e Tecnologias}
+\label{sec:ferramentas_tecnologias}
+
+A implementação do pipeline ETL para estruturação de dados táticos no futebol requer um conjunto específico de ferramentas e tecnologias, cada uma escolhida por suas características particulares e adequação às necessidades do projeto. Esta seção detalha as principais tecnologias utilizadas, suas versões, papéis no pipeline e justificativas para sua adoção.
+
+\subsection{Linguagens de Programação}
+
+\subsubsection{Python 3.10}
+
+\textbf{Papel no Pipeline}: Linguagem principal para desenvolvimento de todos os componentes do pipeline ETL.
+
+\textbf{Justificativa}: Python foi escolhido como linguagem principal devido à sua versatilidade, legibilidade e amplo ecossistema de bibliotecas para ciência de dados e engenharia de dados. A versão 3.10 oferece melhorias significativas em tipagem, desempenho e recursos de pattern matching, úteis para processamento de estruturas de dados complexas como as encontradas nos JSONs do StatsBomb.
+
+\subsection{Bibliotecas de Processamento de Dados}
+
+\subsubsection{Pandas 2.0.3}
+
+\textbf{Papel no Pipeline}: Manipulação, transformação e análise de dados estruturados.
+
+\textbf{Justificativa}: Pandas é a biblioteca padrão para manipulação de dados tabulares em Python, oferecendo estruturas de dados poderosas (DataFrame e Series) e uma ampla gama de funções para limpeza, transformação e análise. É particularmente eficiente para as operações de normalização e reestruturação necessárias para converter os JSONs aninhados do StatsBomb em um formato tabular adequado para o modelo dimensional.
+
+\subsubsection{NumPy 1.24.2}
+
+\textbf{Papel no Pipeline}: Computação numérica, especialmente para cálculos de métricas táticas.
+
+\textbf{Justificativa}: NumPy fornece suporte para arrays multidimensionais e funções matemáticas de alto desempenho, essenciais para cálculos de distâncias, ângulos, velocidades e outras métricas derivadas dos dados de eventos e posicionamento. Sua integração perfeita com Pandas facilita a transição entre diferentes estruturas de dados durante o processamento.
+
+\subsubsection{statsbombpy 1.10.0}
+
+\textbf{Papel no Pipeline}: Interface Python oficial para acesso aos dados do StatsBomb.
+
+\textbf{Justificativa}: Esta biblioteca, desenvolvida pela própria StatsBomb, oferece métodos otimizados para acessar e processar os dados do StatsBomb Open Data, simplificando a etapa de extração. Embora o pipeline também implemente métodos próprios de extração para maior controle, a statsbombpy é utilizada para validação e como alternativa de acesso aos dados.
+
+\subsection{Banco de Dados}
+
+\subsubsection{PostgreSQL 15.3}
+
+\textbf{Papel no Pipeline}: Sistema de gerenciamento de banco de dados relacional para armazenamento dos dados transformados.
+
+\textbf{Justificativa}: PostgreSQL foi escolhido por sua robustez, conformidade com SQL, suporte a tipos de dados avançados (incluindo JSON e arrays) e excelente desempenho para consultas analíticas complexas. Suas capacidades de indexação, particionamento e otimização de consultas são particularmente valiosas para o modelo dimensional implementado, que envolve grandes volumes de dados e junções complexas.
+
+\subsubsection{psycopg2 2.9.6}
+
+\textbf{Papel no Pipeline}: Adaptador PostgreSQL para Python, utilizado na etapa de carga.
+
+\textbf{Justificativa}: psycopg2 é o adaptador PostgreSQL mais popular para Python, oferecendo desempenho otimizado, suporte a transações e recursos avançados do PostgreSQL. É utilizado para criar o esquema do banco de dados, carregar os dados transformados e executar consultas de validação.
+
+\subsection{Orquestração e Automação}
+
+\subsubsection{Apache Airflow 2.7.1}
+
+\textbf{Papel no Pipeline}: Orquestração, agendamento e monitoramento do pipeline ETL.
+
+\textbf{Justificativa}: Airflow permite definir, agendar e monitorar fluxos de trabalho complexos como DAGs (Directed Acyclic Graphs), ideal para pipelines ETL com múltiplas etapas interdependentes. Oferece recursos avançados como retentativas automáticas, notificações de falha, paralelização e uma interface web para monitoramento. No contexto deste projeto, o Airflow gerencia a execução sequencial das etapas do pipeline, garantindo que as dependências sejam respeitadas e facilitando a execução incremental para novas partidas.
+
+\subsection{Visualização e Análise}
+
+\subsubsection{Matplotlib 3.7.2 e Seaborn 0.12.2}
+
+\textbf{Papel no Pipeline}: Visualização de dados para validação e análise exploratória.
+
+\textbf{Justificativa}: Estas bibliotecas são utilizadas para criar visualizações durante o desenvolvimento e validação do pipeline, permitindo inspeção visual dos dados em diferentes estágios do processamento. Matplotlib fornece a base para criação de gráficos personalizados, enquanto Seaborn oferece uma interface de alto nível para visualizações estatísticas mais complexas.
+
+\subsubsection{Jupyter Notebook 7.0.0}
+
+\textbf{Papel no Pipeline}: Ambiente interativo para desenvolvimento, teste e documentação.
+
+\textbf{Justificativa}: Jupyter Notebook proporciona um ambiente interativo que combina código, visualizações e documentação, ideal para o desenvolvimento iterativo e exploração de dados. Foi utilizado extensivamente durante o desenvolvimento do pipeline para testar transformações, analisar resultados intermediários e documentar decisões de design.
+
+\subsection{Controle de Versão e Colaboração}
+
+\subsubsection{Git 2.40.1}
+
+\textbf{Papel no Pipeline}: Sistema de controle de versão para o código do pipeline.
+
+\textbf{Justificativa}: Git permite o versionamento do código, facilitando o rastreamento de mudanças, colaboração entre desenvolvedores e reversão para versões anteriores quando necessário. Todo o código do pipeline é mantido em um repositório Git, garantindo a reprodutibilidade e facilitando a documentação das alterações ao longo do tempo.
+
+\subsubsection{GitHub}
+
+\textbf{Papel no Pipeline}: Plataforma para hospedagem do repositório Git e colaboração.
+
+\textbf{Justificativa}: GitHub oferece recursos adicionais como rastreamento de issues, pull requests e integração contínua, facilitando a colaboração e o gerenciamento do projeto. Também é utilizado para documentação e compartilhamento do código com a comunidade acadêmica.
+
+\subsection{Considerações sobre a Escolha de Tecnologias}
+
+A seleção de tecnologias para este pipeline foi guiada por quatro princípios fundamentais:
+
+\begin{enumerate}
+    \item \textbf{Maturidade e Estabilidade}: Todas as tecnologias escolhidas são bem estabelecidas na comunidade de engenharia de dados, com ampla documentação, suporte ativo e histórico comprovado em ambientes de produção.
+    
+    \item \textbf{Ecossistema Integrado}: As tecnologias selecionadas funcionam bem em conjunto, com integrações estabelecidas e padrões de interoperabilidade, minimizando o atrito entre diferentes componentes do pipeline.
+    
+    \item \textbf{Código Aberto}: A preferência por ferramentas de código aberto alinha-se com os princípios acadêmicos de transparência, reprodutibilidade e acessibilidade, permitindo que outros pesquisadores repliquem e expandam o trabalho.
+    
+    \item \textbf{Adequação ao Domínio}: Cada tecnologia foi avaliada especificamente por sua adequação ao domínio da análise de dados táticos no futebol, considerando as particularidades dos dados do StatsBomb e os requisitos específicos de análise tática.
+\end{enumerate}
+
+Esta combinação de tecnologias proporciona um ambiente robusto, flexível e eficiente para a implementação do pipeline ETL, permitindo processar os dados táticos do futebol de forma confiável e escalável.
+
+% --- Seção 4.5 ---
+\section{Estudo de Caso e Validação}
+\label{sec:estudo_caso_validacao}
+
+Esta seção apresenta a metodologia planejada para validação do pipeline ETL desenvolvido, detalhando os casos de uso, critérios de aceitação e procedimentos de teste que serão implementados após a construção completa do pipeline. Embora a implementação detalhada e os resultados concretos sejam apresentados em capítulos posteriores, esta seção estabelece o framework metodológico para avaliação da eficácia e qualidade do pipeline.
+
+\subsection{Metodologia de Validação}
+
+A validação do pipeline ETL para dados táticos de futebol seguirá uma abordagem em três níveis:
+
+\subsubsection{Validação Técnica}
+
+Esta etapa foca na verificação da integridade técnica do pipeline, garantindo que todos os componentes funcionem conforme esperado e que os dados sejam processados corretamente.
+
+\textbf{Procedimentos planejados:}
+\begin{itemize}
+    \item \textbf{Testes Unitários}: Validação de componentes individuais do pipeline (extratores, transformadores, carregadores)
+    \item \textbf{Testes de Integração}: Verificação da interação entre componentes
+    \item \textbf{Testes de Carga}: Avaliação do desempenho sob diferentes volumes de dados
+    \item \textbf{Validação de Integridade}: Verificação da preservação da integridade dos dados ao longo do pipeline
+\end{itemize}
+
+\textbf{Métricas de avaliação:}
+\begin{itemize}
+    \item Cobertura de testes (meta: >90\%)
+    \item Taxa de sucesso na execução do pipeline (meta: 100\%)
+    \item Tempo de processamento por partida (meta: <3 minutos)
+    \item Integridade referencial no modelo dimensional (meta: 100\%)
+\end{itemize}
+
+\subsubsection{Validação Funcional}
+
+Esta etapa avalia se o pipeline atende aos requisitos funcionais estabelecidos, focando na usabilidade dos dados processados para análise tática.
+
+\textbf{Procedimentos planejados:}
+\begin{itemize}
+    \item \textbf{Consultas Analíticas}: Implementação de um conjunto de consultas analíticas padrão para verificar se o modelo dimensional suporta os tipos de análises táticas pretendidas
+    \item \textbf{Comparação com Fontes}: Validação cruzada com os dados originais para garantir que informações críticas não foram perdidas ou distorcidas
+    \item \textbf{Derivação de Métricas}: Verificação da capacidade de derivar métricas táticas avançadas a partir dos dados processados
+\end{itemize}
+
+\textbf{Métricas de avaliação:}
+\begin{itemize}
+    \item Completude das consultas analíticas (meta: 100\% dos casos de uso suportados)
+    \item Precisão dos dados transformados (meta: >99\% de correspondência com a fonte)
+    \item Tempo de resposta para consultas analíticas complexas (meta: <5 segundos)
+\end{itemize}
+
+\subsubsection{Validação de Domínio}
+
+Esta etapa envolve a avaliação do pipeline por especialistas do domínio (analistas táticos, treinadores, pesquisadores de futebol) para verificar se os dados processados realmente agregam valor à análise tática.
+
+\textbf{Procedimentos planejados:}
+\begin{itemize}
+    \item \textbf{Revisão por Especialistas}: Apresentação dos dados processados e consultas analíticas para especialistas em análise tática
+    \item \textbf{Estudos de Caso Táticos}: Aplicação do pipeline em casos de uso reais de análise tática
+    \item \textbf{Comparação com Ferramentas Existentes}: Benchmarking contra soluções existentes de análise tática
+\end{itemize}
+
+\textbf{Métricas de avaliação:}
+\begin{itemize}
+    \item Avaliação qualitativa por especialistas (meta: aprovação positiva)
+    \item Capacidade de reproduzir análises táticas conhecidas (meta: >90\% de correspondência)
+    \item Identificação de novos insights táticos não disponíveis em ferramentas existentes
+\end{itemize}
+
+\subsection{Casos de Uso para Validação}
+
+Para garantir uma validação abrangente, o pipeline será testado com os seguintes casos de uso específicos:
+
+\subsubsection{Caso de Uso 1: Análise de Padrões de Passe}
+
+\textbf{Objetivo}: Identificar e analisar padrões de passe de equipes e jogadores individuais.
+
+\textbf{Consultas planejadas:}
+\begin{itemize}
+    \item Distribuição espacial de passes por jogador/equipe
+    \item Redes de passes entre jogadores
+    \item Passes progressivos e sua eficácia
+    \item Sequências de passes que levam a finalizações
+\end{itemize}
+
+\textbf{Dados necessários:}
+\begin{itemize}
+    \item Eventos de passe com coordenadas de origem e destino
+    \item Informações de jogadores e posições
+    \item Contexto da partida (placar, tempo)
+    \item Dados 360 para análise de opções de passe
+\end{itemize}
+
+\subsubsection{Caso de Uso 2: Análise de Pressão Defensiva}
+
+\textbf{Objetivo}: Quantificar e visualizar a pressão defensiva exercida por equipes.
+
+\textbf{Consultas planejadas:}
+\begin{itemize}
+    \item Intensidade de pressão por zona do campo
+    \item Eficácia da pressão (recuperações resultantes)
+    \item Tempo de reação após perda de posse
+    \item Vulnerabilidades a diferentes tipos de pressão
+\end{itemize}
+
+\textbf{Dados necessários:}
+\begin{itemize}
+    \item Eventos de pressão e desarmes
+    \item Dados 360 para posicionamento dos jogadores
+    \item Sequências de posse de bola
+    \item Contexto temporal e espacial
+\end{itemize}
+
+\subsubsection{Caso de Uso 3: Análise de Criação de Chances}
+
+\textbf{Objetivo}: Identificar como as equipes criam oportunidades de finalização.
+
+\textbf{Consultas planejadas:}
+\begin{itemize}
+    \item Sequências de eventos que levam a finalizações
+    \item Jogadores-chave na criação de chances
+    \item Zonas de campo mais eficazes para criação
+    \item Padrões temporais de criação de chances
+\end{itemize}
+
+\textbf{Dados necessários:}
+\begin{itemize}
+    \item Eventos de finalização e passes-chave
+    \item Métricas de Expected Goals (xG)
+    \item Contexto tático (contra-ataque, ataque posicional)
+    \item Dados de posicionamento defensivo (dados 360)
+\end{itemize}
+
+\subsection{Critérios de Aceitação}
+
+O pipeline será considerado validado e pronto para uso quando atender aos seguintes critérios:
+
+\begin{enumerate}
+    \item \textbf{Completude}: Processamento bem-sucedido de 100\% dos dados disponíveis no StatsBomb Open Data
+    
+    \item \textbf{Integridade}: Preservação da integridade referencial e semântica dos dados originais
+    
+    \item \textbf{Performance}: Execução completa do pipeline para uma temporada inteira em menos de 24 horas
+    
+    \item \textbf{Usabilidade}: Suporte a todos os casos de uso de análise tática definidos, com tempo de resposta aceitável
+    
+    \item \textbf{Extensibilidade}: Capacidade de incorporar novas fontes de dados ou métricas táticas com modificações mínimas
+    
+    \item \textbf{Reprodutibilidade}: Resultados consistentes em múltiplas execuções com os mesmos dados de entrada
+\end{enumerate}
+
+\subsection{Limitações e Trabalhos Futuros}
+
+É importante reconhecer as limitações inerentes à abordagem de validação proposta:
+
+\begin{itemize}
+    \item \textbf{Dependência de Dados Abertos}: A validação será limitada aos dados disponíveis no StatsBomb Open Data, que podem não ter a mesma granularidade ou completude de dados proprietários
+    
+    \item \textbf{Foco em Eventos}: O pipeline atual foca principalmente em dados de eventos, com integração limitada de dados 360, que não estão disponíveis para todas as partidas
+    
+    \item \textbf{Validação Subjetiva}: Alguns aspectos da validação de domínio dependem de avaliações subjetivas por especialistas
+\end{itemize}
+
+Trabalhos futuros planejados para aprimorar a validação incluem:
+
+\begin{itemize}
+    \item \textbf{Expansão para Dados de Tracking}: Adaptação do pipeline para incorporar dados completos de rastreamento (tracking data), quando disponíveis
+    
+    \item \textbf{Benchmarking Quantitativo}: Desenvolvimento de métricas quantitativas mais robustas para comparação com outras soluções
+    
+    \item \textbf{Validação Cruzada}: Implementação de validação cruzada com outras fontes de dados táticos para verificar a generalização do pipeline
+    
+    \item \textbf{Automação de Testes}: Desenvolvimento de uma suite de testes automatizados mais abrangente para validação contínua
+\end{itemize}
+
+A metodologia de validação proposta busca garantir que o pipeline ETL desenvolvido não apenas funcione tecnicamente, mas também agregue valor real à análise tática no futebol. Os resultados detalhados da implementação desta metodologia serão apresentados em capítulos subsequentes, após a implementação completa do pipeline.

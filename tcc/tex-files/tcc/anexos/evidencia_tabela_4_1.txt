@@ -1,0 +1,76 @@
+ competition_id  season_id                                       competition    season  partidas partidas_com_360 perc_360
+              2         27                          England - Premier League 2015/2016       380                          
+             12         27                                   Italy - Serie A 2015/2016       380                          
+             11         27                                   Spain - La Liga 2015/2016       380                          
+              7         27                                  France - Ligue 1 2015/2016       377                          
+              9         27                           Germany - 1. Bundesliga 2015/2016       306                          
+             37         90                 England - FA Women's Super League 2020/2021       131                          
+           1238        108                       India - Indian Super league 2021/2022       115                          
+             37          4                 England - FA Women's Super League 2018/2019       108                          
+             37         42                 England - FA Women's Super League 2019/2020        87                          
+             43        106                    International - FIFA World Cup      2022        64                          
+             43          3                    International - FIFA World Cup      2018        64                          
+             72        107                 International - Women's World Cup      2023        64                          
+           1267        107                   Africa - African Cup of Nations      2023        52                          
+             72         30                 International - Women's World Cup      2019        52                          
+             55        282                                Europe - UEFA Euro      2024        51                          
+             55         43                                Europe - UEFA Euro      2020        51                          
+             11         26                                   Spain - La Liga 2014/2015        38                          
+              2         44                          England - Premier League 2003/2004        38                          
+             11         23                                   Spain - La Liga 2011/2012        37                          
+             11          1                                   Spain - La Liga 2017/2018        36                          
+             49          3                   United States of America - NWSL      2018        36                          
+             11         90                                   Spain - La Liga 2020/2021        35                          
+             11         21                                   Spain - La Liga 2009/2010        35                          
+              9        281                           Germany - 1. Bundesliga 2023/2024        34                          
+             11          2                                   Spain - La Liga 2016/2017        34                          
+             11          4                                   Spain - La Liga 2018/2019        34                          
+             11         42                                   Spain - La Liga 2019/2020        33                          
+             11         22                                   Spain - La Liga 2010/2011        33                          
+              7        235                                  France - Ligue 1 2022/2023        32                          
+             11         24                                   Spain - La Liga 2012/2013        32                          
+            223        282                      South America - Copa America      2024        32                          
+             11         41                                   Spain - La Liga 2008/2009        31                          
+             11         25                                   Spain - La Liga 2013/2014        31                          
+             53        106                        Europe - UEFA Women's Euro      2022        31                          
+             53        315                        Europe - UEFA Women's Euro      2025        31                          
+             11         40                                   Spain - La Liga 2007/2008        28                          
+              7        108                                  France - Ligue 1 2021/2022        26                          
+             11         39                                   Spain - La Liga 2006/2007        26                          
+             11         38                                   Spain - La Liga 2005/2006        17                          
+             11         37                                   Spain - La Liga 2004/2005         7                          
+             43         51                    International - FIFA World Cup      1974         6                          
+             44        107    United States of America - Major League Soccer      2023         6                          
+             43        272                    International - FIFA World Cup      1970         6                          
+             43         54                    International - FIFA World Cup      1986         3                          
+             35         75                       Europe - UEFA Europa League 1988/1989         3                          
+             43        269                    International - FIFA World Cup      1958         2                          
+             16         71                         Europe - Champions League 1971/1972         1                          
+             16         76                         Europe - Champions League 1999/2000         1                          
+             16         37                         Europe - Champions League 2004/2005         1                          
+             16         27                         Europe - Champions League 2015/2016         1                          
+             16         26                         Europe - Champions League 2014/2015         1                          
+             16         25                         Europe - Champions League 2013/2014         1                          
+             16         24                         Europe - Champions League 2012/2013         1                          
+             16         23                         Europe - Champions League 2011/2012         1                          
+             16         22                         Europe - Champions League 2010/2011         1                          
+             16         21                         Europe - Champions League 2009/2010         1                          
+             16          4                         Europe - Champions League 2018/2019         1                          
+             16          2                         Europe - Champions League 2016/2017         1                          
+             16          1                         Europe - Champions League 2017/2018         1                          
+             12         86                                   Italy - Serie A 1986/1987         1                          
+             11        278                                   Spain - La Liga 1973/1974         1                          
+             16         44                         Europe - Champions League 2003/2004         1                          
+             16         41                         Europe - Champions League 2008/2009         1                          
+             16         39                         Europe - Champions League 2006/2007         1                          
+             43         55                    International - FIFA World Cup      1990         1                          
+             16        276                         Europe - Champions League 1970/1971         1                          
+             16        277                         Europe - Champions League 1972/1973         1                          
+             43        270                    International - FIFA World Cup      1962         1                          
+             81         48                      Argentina - Liga Profesional 1997/1998         1                          
+             81        275                      Argentina - Liga Profesional      1981         1                          
+             87         84                              Spain - Copa del Rey 1983/1984         1                          
+            116         68 North and Central America - North American League      1977         1                          
+             87        279                              Spain - Copa del Rey 1977/1978         1                          
+             87        268                              Spain - Copa del Rey 1982/1983         1                          
+           1470        274                International - FIFA U20 World Cup      1979         1                          

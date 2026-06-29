@@ -1,0 +1,140 @@
+\babel@toc {brazil}{}\relax 
+\edef \SavedTocDepth {\the \value {tocdepth}}
+\setcounter {tocdepth}{-10}
+\contentsline {chapter}{Lista de Tabelas}{6}{Doc-Start}%
+\setcounter {tocdepth}{\SavedTocDepth }
+\contentsline {chapter}{Lista de Siglas e Abreviações}{11}{Doc-Start}%
+\contentsline {chapter}{\numberline {1}Introdução}{12}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Problema de pesquisa}{13}{section.2}%
+\contentsline {section}{\numberline {1.2}Objetivo geral}{13}{section.3}%
+\contentsline {section}{\numberline {1.3}Objetivos específicos}{13}{section.4}%
+\contentsline {section}{\numberline {1.4}Hipótese}{14}{section.13}%
+\contentsline {section}{\numberline {1.5}Delimitação do escopo}{14}{section.14}%
+\contentsline {section}{\numberline {1.6}Organização do trabalho}{15}{section.15}%
+\contentsline {chapter}{\numberline {2}Fundamentação Teórica}{16}{chapter.16}%
+\contentsline {section}{\numberline {2.1}Engenharia de Dados e \textit {Pipelines}}{16}{section.17}%
+\contentsline {section}{\numberline {2.2}Processos ETL e ELT}{17}{section.18}%
+\contentsline {section}{\numberline {2.3}Data Warehousing e Modelagem Dimensional}{17}{section.19}%
+\contentsline {subsection}{\numberline {2.3.1}Esquema estrela e \textit {snowflake}}{18}{subsection.20}%
+\contentsline {subsection}{\numberline {2.3.2}Agregações, grão e tipos de tabelas fato}{18}{subsection.21}%
+\contentsline {section}{\numberline {2.4}Dados no Futebol: Eventos, \textit {Tracking} e 360}{19}{section.22}%
+\contentsline {section}{\numberline {2.5}Formatos de Armazenamento: JSON e Parquet}{19}{section.23}%
+\contentsline {section}{\numberline {2.6}Orquestração de \textit {Pipelines}}{20}{section.24}%
+\contentsline {subsection}{\numberline {2.6.1}Grafos Acíclicos Dirigidos (DAGs), Tarefas e Operadores}{20}{subsection.25}%
+\contentsline {section}{\numberline {2.7}Banco de Dados Analítico}{21}{section.26}%
+\contentsline {chapter}{\numberline {3}Trabalhos Relacionados}{22}{chapter.27}%
+\contentsline {section}{\numberline {3.1}Pesquisas Internacionais}{22}{section.28}%
+\contentsline {paragraph}{Síntese.}{23}{section*.29}%
+\contentsline {section}{\numberline {3.2}Pesquisas e Aplicações no Brasil}{23}{section.30}%
+\contentsline {paragraph}{Síntese.}{24}{section*.31}%
+\contentsline {section}{\numberline {3.3}Lacunas Identificadas}{24}{section.32}%
+\contentsline {chapter}{\numberline {4}Metodologia}{26}{chapter.34}%
+\contentsline {section}{\numberline {4.1}Natureza da Pesquisa e Delineamento Metodológico}{26}{section.35}%
+\contentsline {section}{\numberline {4.2}Estudo de Caso e Recorte Adotado}{27}{section.36}%
+\contentsline {section}{\numberline {4.3}Fonte de Dados e Caracterização do \textit {Dataset}}{28}{section.37}%
+\contentsline {subsection}{\numberline {4.3.1}Visão Geral do StatsBomb Open Data}{28}{subsection.38}%
+\contentsline {subsection}{\numberline {4.3.2}Formato e Estrutura dos Dados}{28}{subsection.39}%
+\contentsline {subsection}{\numberline {4.3.3}Caracterização dos Dados}{29}{subsection.40}%
+\contentsline {subsection}{\numberline {4.3.4}Método de Obtenção}{29}{subsection.42}%
+\contentsline {subsection}{\numberline {4.3.5}Exemplo de Estrutura JSON}{30}{subsection.44}%
+\contentsline {subsection}{\numberline {4.3.6}Desafios Específicos dos Dados}{31}{subsection.89}%
+\contentsline {section}{\numberline {4.4}Arquitetura do \textit {Pipeline} e Visão Geral das Etapas}{31}{section.90}%
+\contentsline {subsection}{\numberline {4.4.1}Visão Geral do Fluxo}{32}{subsection.91}%
+\contentsline {subsection}{\numberline {4.4.2}Modularidade do \textit {Pipeline}}{32}{subsection.93}%
+\contentsline {subsection}{\numberline {4.4.3}Etapa de Extração (Extract)}{32}{subsection.94}%
+\contentsline {subsubsection}{\numberline {4.4.3.1}Obtenção e Organização}{33}{subsubsection.95}%
+\contentsline {subsubsection}{\numberline {4.4.3.2}Desafios da Extração}{33}{subsubsection.96}%
+\contentsline {subsection}{\numberline {4.4.4}Etapa de Transformação (\textit {Transform})}{33}{subsection.97}%
+\contentsline {subsubsection}{\numberline {4.4.4.1}Normalização e Limpeza}{33}{subsubsection.98}%
+\contentsline {subsubsection}{\numberline {4.4.4.2}Enriquecimento e Derivação}{34}{subsubsection.99}%
+\contentsline {subsubsection}{\numberline {4.4.4.3}Estruturação Dimensional e Agregações}{34}{subsubsection.100}%
+\contentsline {subsection}{\numberline {4.4.5}Etapa de Carga (\textit {Load})}{34}{subsection.101}%
+\contentsline {subsubsection}{\numberline {4.4.5.1}Preparação do Banco de Dados}{35}{subsubsection.102}%
+\contentsline {subsubsection}{\numberline {4.4.5.2}Carregamento de Dados}{35}{subsubsection.103}%
+\contentsline {subsection}{\numberline {4.4.6}Orquestração do \textit {Pipeline}}{35}{subsection.104}%
+\contentsline {subsection}{\numberline {4.4.7}Métricas de Sucesso}{35}{subsection.105}%
+\contentsline {subsubsection}{\numberline {4.4.7.1}Tempo de Execução}{36}{subsubsection.106}%
+\contentsline {subsubsection}{\numberline {4.4.7.2}Volume de Dados Processados}{36}{subsubsection.107}%
+\contentsline {subsubsection}{\numberline {4.4.7.3}Integridade dos Dados}{36}{subsubsection.108}%
+\contentsline {subsubsection}{\numberline {4.4.7.4}Usabilidade para Análise}{36}{subsubsection.109}%
+\contentsline {section}{\numberline {4.5}Ambiente Computacional e Ferramentas Utilizadas}{36}{section.110}%
+\contentsline {subsection}{\numberline {4.5.1}Ambiente de Execução}{36}{subsection.111}%
+\contentsline {subsection}{\numberline {4.5.2}Linguagem e Bibliotecas}{37}{subsection.112}%
+\contentsline {subsection}{\numberline {4.5.3}Armazenamento}{37}{subsection.113}%
+\contentsline {subsection}{\numberline {4.5.4}Controle de Versão}{37}{subsection.114}%
+\contentsline {section}{\numberline {4.6}Procedimentos de Extração, Transformação e Carga}{37}{section.115}%
+\contentsline {subsection}{\numberline {4.6.1}Extração (Extract)}{37}{subsection.116}%
+\contentsline {subsection}{\numberline {4.6.2}Transformação (Transform)}{38}{subsection.117}%
+\contentsline {subsection}{\numberline {4.6.3}Carga (Load)}{38}{subsection.118}%
+\contentsline {section}{\numberline {4.7}Critérios de Validação e Métricas Adotadas}{38}{section.119}%
+\contentsline {subsection}{\numberline {4.7.1}Pilar 1: Critérios Técnicos}{39}{subsection.120}%
+\contentsline {subsection}{\numberline {4.7.2}Pilar 2: Validação Estrutural e Integridade}{39}{subsection.121}%
+\contentsline {subsection}{\numberline {4.7.3}Pilar 3: Coerência Quantitativa}{39}{subsection.122}%
+\contentsline {subsection}{\numberline {4.7.4}Pilar 4: Desempenho}{39}{subsection.123}%
+\contentsline {subsection}{\numberline {4.7.5}Pilar 5: Evidências Analíticas e Consumo}{40}{subsection.124}%
+\contentsline {chapter}{\numberline {5}Desenvolvimento do \textit {Pipeline}}{41}{chapter.125}%
+\contentsline {section}{\numberline {5.1}Estrutura do Projeto e Organização dos Artefatos}{41}{section.126}%
+\contentsline {subsection}{\numberline {5.1.1}Modularidade e reprocessamento controlado}{42}{subsection.127}%
+\contentsline {section}{\numberline {5.2}Ingestão e Armazenamento na Camada \textit {Raw}}{42}{section.128}%
+\contentsline {subsection}{\numberline {5.2.1}Estratégia de Extração}{42}{subsection.129}%
+\contentsline {subsection}{\numberline {5.2.2}Exemplo de Implementação}{42}{subsection.130}%
+\contentsline {subsection}{\numberline {5.2.3}Dificuldades e Soluções}{43}{subsection.147}%
+\contentsline {section}{\numberline {5.3}Padronização e Camada \textit {Stage}}{44}{section.149}%
+\contentsline {subsection}{\numberline {5.3.1}Normalização Aplicada}{44}{subsection.150}%
+\contentsline {subsection}{\numberline {5.3.2}\textit {Datasets} e Arquivos Gerados}{44}{subsection.151}%
+\contentsline {section}{\numberline {5.4}Modelagem Dimensional e Construção do Repositório Analítico}{45}{section.153}%
+\contentsline {subsection}{\numberline {5.4.1}Justificativa da Abordagem Híbrida}{45}{subsection.154}%
+\contentsline {subsection}{\numberline {5.4.2}Dimensões Implementadas}{46}{subsection.155}%
+\contentsline {paragraph}{dim\_competition}{46}{section*.156}%
+\contentsline {paragraph}{dim\_season}{46}{section*.157}%
+\contentsline {paragraph}{dim\_team}{46}{section*.158}%
+\contentsline {paragraph}{dim\_player}{46}{section*.159}%
+\contentsline {paragraph}{dim\_event\_type}{46}{section*.160}%
+\contentsline {subsection}{\numberline {5.4.3}Fato Principal: fact\_match}{46}{subsection.161}%
+\contentsline {subsection}{\numberline {5.4.4}Fato Agregado: fact\_player\_event}{46}{subsection.162}%
+\contentsline {subsection}{\numberline {5.4.5}Resumo das Estruturas Materializadas}{47}{subsection.164}%
+\contentsline {section}{\numberline {5.5}Orquestração com Apache Airflow}{48}{section.166}%
+\contentsline {subsection}{\numberline {5.5.1}DAG Implementada e Dependências}{48}{subsection.167}%
+\contentsline {subsection}{\numberline {5.5.2}Execução via BashOperator e Controle de Ambiente}{49}{subsection.170}%
+\contentsline {subsection}{\numberline {5.5.3}Validação Pós-carga (Task validate\_dw\_objective)}{49}{subsection.173}%
+\contentsline {subsection}{\numberline {5.5.4}Benefícios Observados}{50}{subsection.175}%
+\contentsline {section}{\numberline {5.6}Carga no PostgreSQL e Otimizações}{50}{section.176}%
+\contentsline {subsection}{\numberline {5.6.1}Processo de Carga}{50}{subsection.177}%
+\contentsline {subsection}{\numberline {5.6.2}Otimizações Aplicadas}{50}{subsection.181}%
+\contentsline {section}{\numberline {5.7}Validações de Integridade e Evidências}{51}{section.184}%
+\contentsline {section}{\numberline {5.8}Camada de Consumo Analítico com Metabase}{52}{section.185}%
+\contentsline {chapter}{\numberline {6}Validação e Resultados}{53}{chapter.186}%
+\contentsline {section}{\numberline {6.1}Visão Geral do Processo de Validação}{53}{section.187}%
+\contentsline {section}{\numberline {6.2}Validação Estrutural}{54}{section.194}%
+\contentsline {subsection}{\numberline {6.2.1}Unicidade de Chaves Primárias e do Grão}{55}{subsection.195}%
+\contentsline {subsection}{\numberline {6.2.2}Integridade Referencial (Registros Órfãos)}{55}{subsection.206}%
+\contentsline {subsection}{\numberline {6.2.3}Completude de Campos Críticos (Nulos em Chaves e Métrica)}{56}{subsection.230}%
+\contentsline {section}{\numberline {6.3}Validação Quantitativa}{57}{section.243}%
+\contentsline {subsection}{\numberline {6.3.1}Contagens por Tabela}{57}{subsection.244}%
+\contentsline {subsection}{\numberline {6.3.2}Conferência com Origem (Parquet)}{58}{subsection.246}%
+\contentsline {section}{\numberline {6.4}Avaliação de Desempenho}{58}{section.247}%
+\contentsline {subsection}{\numberline {6.4.1}Tempos de Execução do Pipeline (ETL)}{59}{subsection.248}%
+\contentsline {subsection}{\numberline {6.4.2}Tempo de Resposta de Consultas (\textit {EXPLAIN ANALYZE})}{60}{subsection.251}%
+\contentsline {section}{\numberline {6.5}Cenários Analíticos e Consultas Representativas}{62}{section.279}%
+\contentsline {subsection}{\numberline {6.5.1}Cenário A: Cobertura do \textit {Dataset} por Competição}{62}{subsection.280}%
+\contentsline {subsection}{\numberline {6.5.2}Cenário B: Evolução Temporal por Temporada}{63}{subsection.289}%
+\contentsline {subsection}{\numberline {6.5.3}Cenário C: Ações por Jogador (Fato Agregada)}{64}{subsection.299}%
+\contentsline {section}{\numberline {6.6}\textit {Dashboard} Analítico}{65}{section.314}%
+\contentsline {subsection}{\numberline {6.6.1}Ferramenta Utilizada e Integração}{65}{subsection.315}%
+\contentsline {subsection}{\numberline {6.6.2}Visualizações Implementadas}{66}{subsection.316}%
+\contentsline {section}{\numberline {6.7}Tratamento de Desafios de Execução e Reprodutibilidade}{66}{section.323}%
+\contentsline {section}{\numberline {6.8}Discussão dos Resultados e Limitações}{67}{section.324}%
+\contentsline {subsection}{\numberline {6.8.1}Aderência aos Objetivos}{67}{subsection.325}%
+\contentsline {subsection}{\numberline {6.8.2}Limitações Identificadas}{68}{subsection.326}%
+\contentsline {chapter}{\numberline {7}Considerações Finais}{69}{chapter.331}%
+\contentsline {section}{\numberline {7.1}Conclusões}{69}{section.332}%
+\contentsline {section}{\numberline {7.2}Contribuições do Trabalho}{70}{section.334}%
+\contentsline {section}{\numberline {7.3}Trabalhos Futuros}{71}{section.335}%
+\contentsline {chapter}{Referências}{73}{section*.336}%
+\contentsline {chapter}{Referências}{73}{chapter.337}%
+\contentsline {chapter}{\numberline {9}Anexos}{75}{chapter.338}%
+\contentsline {section}{\numberline {9.1}Anexo A – Termos de Uso do StatsBomb Open Data}{75}{section.339}%
+\contentsline {section}{Anexo B – Evidência de versionamento do projeto}{75}{section*.341}%
+\contentsline {section}{Anexo C – Evidência de contagem das partidas (Tabela 4.1)}{76}{section*.343}%
+\contentsline {section}{Anexo D – Evidência de disponibilidade de Dados 360 no recorte}{76}{section*.353}%
+\contentsfinish 

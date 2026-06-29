@@ -1,0 +1,19 @@
+\babel@toc {brazil}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1}{\ignorespaces Comparação de alto nível entre trabalhos relacionados e o presente trabalho}}{23}{table.caption.31}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2}{\ignorespaces Competições e temporadas selecionadas do StatsBomb Open Data (recorte do estudo de caso)}}{27}{table.caption.39}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3}{\ignorespaces Resumo do modelo dimensional relacional}}{43}{table.caption.149}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4}{\ignorespaces Ambiente de execução para validação}}{49}{table.caption.177}%
+\contentsline {table}{\numberline {5}{\ignorespaces Resumo das verificações de integridade (estrutural)}}{51}{table.caption.182}%
+\contentsline {table}{\numberline {6}{\ignorespaces Contagens por tabela no schema \texttt {football}}}{51}{table.caption.186}%
+\contentsline {table}{\numberline {7}{\ignorespaces Tempos de execução por etapa do ETL}}{53}{table.caption.190}%
+\contentsline {table}{\numberline {8}{\ignorespaces Resumo de tempos do \texttt {EXPLAIN ANALYZE} (consultas representativas)}}{54}{table.caption.193}%
+\contentsline {table}{\numberline {9}{\ignorespaces Quadro de evidências: problemas, etapas e correções aplicadas}}{60}{table.caption.213}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsfinish 

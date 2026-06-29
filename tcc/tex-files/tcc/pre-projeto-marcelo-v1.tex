@@ -1,0 +1,245 @@
+\immediate\write18{makeindex -s nomencl.ist -o "\jobname.nls" "\jobname.nlo"}
+
+\documentclass[preprojetot]{formatacao/classe-ifg}
+\hyphenation{pipe-line e-stru-tu-ra-dos da-ta-s ta-tí-ca fo-te-bol ETL in-te-gra-ção}
+
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{bib/bibliografia.bib}
+
+\usepackage{graphicx}
+\usepackage[backref=false]{hyperref} 
+\usepackage{float}
+
+\begin{document}
+
+% ----------------------- Dados do Projeto -----------------------
+\autor{Marcelo Ribeiro Andrade}
+\titulo{Desenvolvimento de um Pipeline de Dados para Análise Tática no Futebol}
+\subtitulo{}
+\tipocurso{Graduação}
+\curso{Bacharelado em Sistemas de Informação}
+\campus{Goiânia}
+\dia{18}
+\mes{07}
+\ano{2025}
+\orientador{Otávio Calaça Xavier}
+\unidade{Departamento de Computação - IFG / Câmpus Goiânia}
+
+\programa{Programa de Pós-Graduação \textit{Stricto Sensu} em Tecnologia, Gestão e Sustentabilidade}
+\concentracao{Tecnologia da Informação e Análise de Dados}
+\linha{Engenharia de Dados Aplicada}
+
+\capa
+\termo
+\rosto
+\ficha
+\aprovacao
+\cdedicatoria
+\cagradecimentos
+\cepigrafe
+\cresumo
+\cabstract
+
+\tabelas[fig,tab,alg,cod]
+
+% ----------------------- Início do Conteúdo -----------------------
+
+\chapter{Introdução}
+
+A evolução tecnológica e a democratização do acesso aos dados têm transformado diversas áreas do conhecimento. No contexto esportivo, especialmente no futebol, o uso de dados para análises táticas tornou-se fundamental para o aprimoramento do desempenho de equipes e jogadores. Nos últimos anos, clubes de elite passaram a investir em tecnologia para monitorar e interpretar informações geradas durante as partidas, evidenciando a importância de uma abordagem data-driven \cite{kimball2013}.
+
+A disponibilidade de dados abertos, como os fornecidos pela StatsBomb \cite{statsbomb}, abriu novas possibilidades para pesquisadores e profissionais do esporte. Entretanto, o tratamento desses dados exige processos complexos de Extração, Transformação e Carga (ETL) para que sejam convertidos em informações úteis para análises estratégicas \cite{ponniah2010}. Este projeto visa desenvolver um pipeline de dados robusto e escalável que integre diferentes fontes de dados do futebol (eventos, lineups, partidas e dados 360), permitindo a criação de dashboards e análises que possam servir de apoio para as equipes técnicas.
+
+Além disso, a ferramenta proposta possibilitará que analistas e treinadores acessem, de forma prática, visualizações interativas e em tempo real dos dados coletados. Isso permitirá a identificação imediata de falhas táticas, ajustes estratégicos e avaliação de desempenho individual e coletivo, contribuindo para um processo decisório mais ágil e embasado \cite{sampaio2013}.
+
+\section{Contextualização e Relevância do Tema}
+
+O futebol, enquanto fenômeno global, tem atraído atenção não apenas pelo aspecto competitivo, mas também pelo potencial de inovação tecnológica. A análise tática detalhada permite identificar padrões de jogo, pontos fortes e áreas de melhoria, contribuindo para a evolução das estratégias de treinamento e para a performance em campo \cite{hughes2005}. Dessa forma, a criação de um pipeline de dados que possibilite a integração e o processamento de informações táticas representa uma ferramenta valiosa para treinadores, analistas e pesquisadores.
+
+Além disso, a ferramenta proposta permitirá que analistas e treinadores obtenham insights práticos de forma rápida e intuitiva. Por meio de dashboards interativos, será possível visualizar mapas de calor, redes de passes e estatísticas de desempenho em tempo real, facilitando a identificação de falhas táticas e a tomada de decisões estratégicas durante ou após as partidas. Essa abordagem data-driven pode auxiliar na personalização de treinamentos, na definição de estratégias de jogo e na avaliação do desempenho individual e coletivo, promovendo uma melhoria contínua no desempenho esportivo.
+
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+
+Desenvolver um pipeline de dados eficiente e escalável que integre, transforme e modele dados táticos do futebol, viabilizando a geração de visualizações interativas para auxiliar na análise e tomada de decisões estratégicas por treinadores e analistas.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+    \item Levantar e selecionar conjuntos de dados públicos relacionados ao futebol, com foco em eventos, formações, partidas e dados espaciais.
+    \item Projetar e implementar um processo ETL utilizando Python para extração, transformação e carga dos dados.
+    \item Realizar a modelagem dimensional dos dados para otimizar o armazenamento e a análise.
+    \item Criar dashboards interativos com visualizações como mapas de calor, redes de passes e gráficos comparativos.
+    \item Validar o pipeline por meio de estudo de caso com base em partidas reais.
+    \item Coletar feedback de usuários (analistas e treinadores) sobre usabilidade e utilidade da ferramenta.
+\end{itemize}
+
+\section{Problema de Pesquisa e Hipóteses}
+
+Diante da necessidade de transformar grandes volumes de dados brutos em insights táticos, este projeto busca responder à seguinte questão:
+\begin{quote}
+    \textbf{Como desenvolver um pipeline de dados eficiente que integre, transforme e modele dados táticos do futebol, proporcionando visualizações que auxiliem na tomada de decisões estratégicas?}
+\end{quote}
+
+Como hipótese, assume-se que a implementação de um pipeline ETL bem estruturado, aliado à modelagem dimensional dos dados, permitirá identificar padrões de jogo e oferecer insights relevantes para a otimização do desempenho das equipes, contribuindo para decisões técnicas mais assertivas \cite{kimball2013,ponniah2010}.
+
+\chapter{Revisão de Literatura}
+
+Nesta seção serão abordados os principais conceitos teóricos e estudos que fundamentam o projeto.
+
+\section{Engenharia de Dados e Processos ETL}
+
+A Engenharia de Dados envolve o design, a implementação e a manutenção de sistemas que capturam, armazenam e processam grandes volumes de dados provenientes de fontes diversas. Os processos de Extração, Transformação e Carga (ETL) são fundamentais para a construção de data warehouses robustos e para a garantia de integridade dos dados \cite{kimball2013,ponniah2010, inmon2005}. Esses processos permitem a transformação de dados brutos em informações estruturadas e confiáveis para a tomada de decisão.
+
+\section{Modelagem Dimensional e Data Warehousing}
+
+A modelagem dimensional utiliza tabelas fato e tabelas de dimensão para organizar os dados de forma a suportar análises agregadas e consultas ad hoc. Conforme destacado por Kimball e Ross \cite{kimball2013}, essa abordagem facilita a compreensão dos dados e torna a análise mais intuitiva, sendo amplamente utilizada em projetos de Business Intelligence (BI). Estudos demonstram que modelos dimensionais bem implementados contribuem para a identificação de padrões de desempenho e para a melhoria dos processos decisórios em tempo real \cite{ponniah2010}.
+
+\section{Análise de Dados no Futebol}
+
+A aplicação de técnicas de análise de dados no futebol ganhou destaque com a popularização de estatísticas avançadas, que medem a eficiência dos passes, o posicionamento em campo e as interações entre jogadores. Hughes e Franks \cite{hughes2005} demonstram que a análise quantitativa pode revelar padrões táticos importantes, enquanto Lago-Pe\~nas e Dellal \cite{lago2010} investigam como fatores contextuais influenciam o desempenho técnico dos jogadores, ressaltando a importância dos dados para a formulação de estratégias.
+
+\section{Trabalhos Relacionados}
+
+Além dos estudos citados, pesquisas recentes têm explorado a aplicação de pipelines de dados em contextos esportivos. Gudmundsson e Horton \cite{gudmundsson2017} revisaram técnicas de análise espaço-temporal em esportes coletivos, e Bunker e Thabtah \cite{bunker2019} desenvolveram um framework de machine learning para previsão de resultados esportivos. Adicionalmente, Melo et al. \cite{melo2018} propuseram um framework específico para a criação de pipelines de dados voltados para a análise esportiva, evidenciando a aplicabilidade dessa abordagem para a melhoria da performance de equipes.
+
+\chapter{Conceitos e Definições}
+
+Para fundamentar o desenvolvimento do pipeline, definem-se os seguintes termos:
+
+\begin{itemize}
+    \item \textbf{Pipeline de Dados:} Conjunto de processos automatizados que extrai, transforma e carrega dados de diversas fontes para um repositório centralizado, facilitando o acesso e a análise \cite{kimball2013}.
+    \item \textbf{ETL (Extração, Transformação e Carga):} Processo que envolve a coleta de dados brutos, sua conversão para um formato adequado e o armazenamento em um banco de dados ou data warehouse, conforme discutido por Kimball et al. \cite{kimball2013, inmon2005}.
+    \item \textbf{Modelagem Dimensional:} Técnica que organiza os dados em tabelas fato e dimensões, facilitando consultas e análises agregadas \cite{kimball2013}.
+    \item \textbf{Dashboard Interativo:} Interface visual que permite a exploração e análise de dados por meio de gráficos, tabelas e mapas, possibilitando a filtragem e segmentação das informações.
+    \item \textbf{Dados 360:} Conjunto de informações que capturam diferentes perspectivas de um evento esportivo, como posicionamento e movimentação dos jogadores, oferecendo uma visão completa do jogo.
+\end{itemize}
+
+\chapter{Metodologia}
+
+A metodologia adotada contempla o desenvolvimento de um pipeline de dados estruturado em etapas distintas, conforme descrito a seguir.
+
+\section{Fontes de Dados Utilizadas}
+
+Os dados utilizados neste projeto serão obtidos da plataforma \textbf{StatsBomb}, que disponibiliza gratuitamente conjuntos de dados de partidas de futebol, incluindo informações de eventos, formações táticas (lineups), metadados das partidas e dados 360° de posicionamento dos jogadores. Os arquivos estão disponíveis no formato JSON e serão organizados nas seguintes pastas:
+
+\begin{itemize}
+    \item \texttt{data/events/} – Contém os eventos de jogo (passes, chutes, faltas etc.).
+    \item \texttt{data/lineups/} – Informações sobre a formação inicial das equipes e substituições.
+    \item \texttt{data/matches/} – Metadados das partidas (equipes, campeonato, local etc.).
+    \item \texttt{data/three-sixty/} – Dados espaciais com o posicionamento dos jogadores no momento dos eventos.
+\end{itemize}
+
+Esses dados foram extraídos do repositório oficial da StatsBomb no GitHub: \url{https://github.com/statsbomb/open-data} (acesso em 10/02/2025).
+
+
+\section{Arquitetura do Pipeline de Dados}
+
+O pipeline será composto pelas seguintes fases:
+
+\begin{enumerate}
+    \item \textbf{Extração:} Desenvolvimento de scripts em Python para leitura dos arquivos JSON localizados nas pastas \texttt{/data/events/}, \texttt{/data/lineups/}, \texttt{/data/matches/} e \texttt{/data/three-sixt/}. Nesta fase, serão utilizadas as bibliotecas \texttt{pandas} e \texttt{json} para a manipulação dos dados \cite{statsbomb}.
+    \item \textbf{Transformação:} Os dados extraídos serão normalizados e estruturados. As estruturas aninhadas dos arquivos JSON serão convertidas em tabelas relacionais, permitindo a criação de um modelo dimensional. Serão criadas tabelas fato para os eventos das partidas e tabelas de dimensão para jogadores, equipes, partidas, competições e períodos.
+    \item \textbf{Carga:} Os dados transformados serão inseridos em um banco de dados relacional (PostgreSQL), permitindo consultas eficientes e a criação de dashboards interativos. Nesta etapa, serão implementadas rotinas de validação e limpeza para assegurar a qualidade dos dados.
+\end{enumerate}
+
+\subsection{Diagrama do Pipeline}
+A Figura~\ref{fig:pipeline} ilustra o diagrama do fluxo do pipeline de dados proposto.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{pipeline.png}
+    \caption{Diagrama ilustrativo do pipeline de dados. Fonte: Estuary, \url{https://estuary.dev/static/2b62a488f1be6f28cedfce1ed1d5e93d/55640/0e21e6_01_data_pipeline_architecture_what_is_data_pipeline_ee0a14d0a6.png} (acesso em 10/02/2025).}
+    \label{fig:pipeline}
+\end{figure}
+
+\subsection{Métricas de Sucesso}
+Para avaliar o sucesso do pipeline, serão consideradas as seguintes métricas:
+
+\begin{itemize}
+    \item \textbf{Tempo Médio de Execução do ETL:} Medir o tempo necessário para extrair, transformar e carregar os dados. Essa métrica será obtida registrando-se os tempos de início e fim das operações ETL e calculando a média em diferentes execuções.
+    \item \textbf{Precisão e Confiabilidade das Visualizações:} Avaliar a clareza, exatidão e utilidade dos dashboards gerados. Será aplicada uma análise quantitativa (por exemplo, comparando os dados apresentados com os dados originais) e qualitativa (por meio de questionários e entrevistas com os usuários).
+    \item \textbf{Feedback Qualitativo dos Usuários:} Coletar opiniões e sugestões de treinadores e analistas que utilizarão os dashboards, por meio de entrevistas ou questionários, para validar a usabilidade e relevância das informações apresentadas.
+\end{itemize}
+
+\section{Modelagem dos Dados}
+
+A modelagem dimensional adotada neste projeto seguirá o conceito de tabelas fato e tabelas de dimensão:
+
+\begin{itemize}
+    \item \textbf{Tabela Fato:} Consolida os eventos de jogo, contendo informações como tempo, tipo de evento, equipe e identificadores dos jogadores envolvidos.
+    \item \textbf{Tabelas de Dimensão:} Armazenam dados descritivos de jogadores, equipes, partidas, competições e períodos, facilitando análises agregadas e comparativas.
+\end{itemize}
+
+\section{Ferramentas e Tecnologias}
+
+Serão utilizadas as seguintes ferramentas:
+\begin{itemize}
+    \item \textbf{Python:} Utilizado para desenvolver scripts de ETL, contando com bibliotecas como \texttt{pandas} e \texttt{json}.
+    \item \textbf{PostgreSQL:} Banco de dados relacional para armazenar os dados transformados.
+    \item \textbf{Dash/Plotly:} Ferramenta para a criação de dashboards interativos.
+    \item \textbf{Apache Airflow:} Para orquestração e monitoramento das tarefas ETL, garantindo a execução periódica.
+\end{itemize}
+
+\section{Estudo de Caso e Validação}
+
+Para validar o pipeline, será selecionada uma partida (ou conjunto de partidas) para a realização de um estudo de caso. Serão gerados mapas de calor, redes de passes e gráficos comparativos que demonstrarão como os dados integrados podem revelar padrões táticos e influenciar a tomada de decisões. Serão aplicados critérios de avaliação baseados nas métricas descritas na seção anterior, com especial atenção à acurácia na identificação de padrões e à usabilidade dos dashboards, conforme feedback dos usuários.
+
+\chapter{Cronograma e Plano de Trabalho}
+
+\section{Cronograma Detalhado}
+
+O cronograma foi organizado em meses completos e distribuído em macro-entregas trimestrais, detalhando entregas específicas para cada fase do projeto, conforme a tabela abaixo:
+
+\begin{table}[H]
+    \centering
+    \caption{Cronograma de Atividades Detalhado (Macro-entregas Trimestrais)}
+    \begin{tabular}{|p{8cm}|p{3cm}|}
+        \hline
+        \textbf{Atividade e Entregáveis} & \textbf{Prazo (Meses)} \\ \hline
+        Levantamento dos dados, revisão de literatura, definição da metodologia e elaboração do planejamento detalhado. \newline
+        \textbf{Entrega:} Relatório de levantamento e plano de projeto. & 1º a 3º mês \\ \hline
+        Desenvolvimento e testes dos scripts de extração e transformação (ETL). \newline
+        \textbf{Entrega:} Protótipo inicial do pipeline no 4º mês, com testes preliminares e ajustes realizados até o 6º mês. & 4º a 6º mês \\ \hline
+        Elaboração do relatório parcial e preparação para a qualificação (TCC I). \newline
+        \textbf{Entrega:} Relatório para qualificação e apresentação da proposta. & 6º mês \\ \hline
+        Modelagem dos dados, criação do banco de dados, implementação dos dashboards interativos e realização de testes com dados reais. \newline
+        \textbf{Entrega:} Início dos testes com dados reais no 7º mês, finalizados e documentados até o 9º mês, com apresentação de dashboards preliminares. & 7º a 9º mês \\ \hline
+        Realização do estudo de caso, validação dos resultados, coleta de feedback dos usuários e redação final do projeto. \newline
+        \textbf{Entrega:} Estudo de caso completo, relatório de validação, feedback dos usuários e versão final do projeto (TCC). & 10º a 12º mês \\ \hline
+        Defesa do TCC. \newline
+        \textbf{Entrega:} Apresentação final do projeto para a banca avaliadora. & 12º mês \\ \hline
+    \end{tabular}
+\end{table}
+
+
+\section{Riscos e Estratégias de Mitigação}
+
+Os principais riscos identificados e suas estratégias de mitigação são:
+\begin{itemize}
+    \item \textbf{Qualidade dos Dados:} Inconsistências ou lacunas podem comprometer a análise. \textbf{Mitigação:} Implementação de rotinas de validação, limpeza e tratamento de exceções \cite{kimball2013}.
+    \item \textbf{Complexidade da Integração:} A heterogeneidade das fontes pode dificultar a integração. \textbf{Mitigação:} Desenvolvimento modular do pipeline com testes unitários para cada componente \cite{ponniah2010}.
+    \item \textbf{Desempenho do Banco de Dados:} O volume de dados pode afetar a performance das consultas. \textbf{Mitigação:} Otimização das consultas, uso de índices e monitoramento constante do desempenho.
+\end{itemize}
+
+\chapter{Contribuições e Impacto Esperado}
+
+Este projeto pretende contribuir de forma significativa:
+\begin{itemize}
+    \item \textbf{Acadêmica:} Fornecer uma metodologia replicável para a integração e análise de dados esportivos, ampliando o conhecimento na área de Engenharia de Dados aplicada ao futebol \cite{kimball2013,ponniah2010}.
+    \item \textbf{Técnica:} Desenvolver um pipeline ETL robusto e escalável que sirva de referência para futuros projetos de análise tática e sistemas de apoio à decisão.
+    \item \textbf{Prática:} Criar dashboards interativos que auxiliem treinadores e analistas na identificação de padrões de jogo, contribuindo para a evolução das estratégias esportivas \cite{hughes2005,lago2010}.
+    \item \textbf{Social:} Incentivar a cultura data-driven no esporte, promovendo a adoção de tecnologias avançadas e elevando o nível competitivo das equipes.
+\end{itemize}
+
+\chapter{Considerações Finais e Perspectivas Futuras}
+
+O desenvolvimento deste pipeline de dados representa um avanço significativo na integração de informações complexas e na geração de insights táticos no futebol. Além de fornecer uma ferramenta robusta para a análise de partidas, o projeto abre caminho para melhorias futuras, como a integração de dados em tempo real e a aplicação de modelos preditivos para antecipar situações de jogo.
+
+A expectativa é que, ao final do projeto, a eficácia do pipeline seja demonstrada por meio de estudos de caso e feedback dos usuários. Perspectivas futuras incluem a adaptação do sistema para outras modalidades esportivas e a integração com tecnologias de inteligência artificial para recomendações em tempo real.
+
+\chapter{Referências}
+\printbibliography
+
+\end{document}
